@@ -4,8 +4,6 @@
      1e-06    8.155   0.7358   16.304
      1e-04    8.160   0.7361   15.849
      1e-03    8.203   0.7389   14.186
-/home/claude/work/pipeline/paper1/checks_6_12.py:19: RuntimeWarning: divide by zero encountered in scalar divide
-  cs=lambda D:(mu-d1(D))/(D*(-d2(D)))-1
      1e-02    8.747   0.7674   11.390
      1e-02    9.238   0.7841   10.879
      2e-02  no dust point

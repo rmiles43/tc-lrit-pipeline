@@ -1,11 +1,16 @@
 """Paper I revision: (1) phase selection by counting weight at the dust point and causal limit;
 (2) when the cosmic Newtonian ratio y_H = pi(1-Om_L)/sqrt(Om_L) falls through coexistence D_m (TC-LRIT II);
 (3) droplet N_min under the geometric factor g in sigma = g s M^3; (4) merging rate and the droplet-mass ceiling."""
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np, os
 from scipy.optimize import brentq
 here=os.path.dirname(os.path.abspath(__file__))
 src=os.path.join(here,'../paper3/a0/tm.py')
-if not os.path.exists(src): src='/home/claude/work/a0/tm.py'
+if not os.path.exists(src): src=WORK+'/a0/tm.py'
 exec(open(src).read().split('if __name__')[0])
 e=np.e
 print("(1) ln Z per element, closed vs open, strips 6 wide")
@@ -18,7 +23,7 @@ s=(-Dm+np.sqrt(Dm**2+4*np.pi**2))/(2*np.pi); OmLc=s*s
 z=( (OmL0/OmLc-OmL0)/0.315 )**(1/3)-1
 print(f"(2) naive y_H = D_m at Omega_L = {OmLc:.3f}, z = {z:.2f}  (not used: TC-LRIT II maps y_H to D_H through the adopted law)")
 try:
-    sd=os.path.join(here,'../shared/sparc_data') if os.path.exists(os.path.join(here,'../shared/sparc_data')) else '/home/claude/work/sparc_data'
+    sd=os.path.join(here,'../shared/sparc_data') if os.path.exists(os.path.join(here,'../shared/sparc_data')) else WORK+'/sparc_data'
     cwd=os.getcwd(); os.chdir(sd); hs=open('hyb.py').read(); exec(hs[:hs.index("if __name__=='__main__'")]); yy,gg=lawH('D',L=0.8); os.chdir(cwd)
     fD=lambda OL: np.interp(np.pi*(1-OL)/np.sqrt(OL),yy,gg)-3.724
     OLc=brentq(fD,0.05,0.68); zc=((0.685/OLc-0.685)/0.315)**(1/3)-1

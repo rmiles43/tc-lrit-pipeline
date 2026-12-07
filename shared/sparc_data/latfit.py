@@ -1,6 +1,11 @@
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np, glob, os, sys
-sys.path.insert(0,'/home/claude/work')
-exec(open('/home/claude/work/qlat2.py').read())
+sys.path.insert(0,WORK)
+exec(open(WORK+'/qlat2.py').read())
 a0p=0.862e-10*3.086e19/1e6   # (km/s)^2/kpc, P6 value
 # lattice open-phase table (per-edge P3, W=6)
 try: T=np.load('latlaw.npy')

@@ -1,5 +1,10 @@
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np, sys
-sys.path.insert(0,'/home/claude/work/xr'); import traffic2 as T
+sys.path.insert(0,WORK+'/xr'); import traffic2 as T
 from scipy.optimize import brentq
 G=T.G; law=T.law
 rows=[l.split() for l in open('6c048959-SPARC_Lelli2016c.mrt') if len(l.split())==19 and l.split()[1].isdigit()]

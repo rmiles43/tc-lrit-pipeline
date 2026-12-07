@@ -1,5 +1,10 @@
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np, sys
-sys.path.insert(0,'/home/claude/work/a3d'); import jam
+sys.path.insert(0,WORK+'/a3d'); import jam
 from scipy.special import gammaincinv, gamma, gammainc
 G=4.30091e-6; aD=0.9e-10/(1e6/3.0857e19)          # (km/s)^2/kpc
 n=4.; b=gammaincinv(2*n,0.5); p=1-0.6097/n+0.05463/n**2

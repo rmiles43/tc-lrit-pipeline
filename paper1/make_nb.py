@@ -1,3 +1,8 @@
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import json
 
 cells = []
@@ -303,5 +308,5 @@ files.download('/content/paper1_results.json')''')
 
 nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
       "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
-json.dump(nb, open('/home/claude/work/p1obj/Paper1_Planck_fit_v3.ipynb', 'w'), indent=1)
+json.dump(nb, open(WORK+'/p1obj/Paper1_Planck_fit_v3.ipynb', 'w'), indent=1)
 print('written', len(cells), 'cells')

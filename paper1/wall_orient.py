@@ -5,10 +5,15 @@ perpendicular to the rows (armchair). Here a cylinder of W columns has k closed 
 Row height = sqrt(3)/2 lattice spacings, so the cost per lattice spacing of wall is f_v / (sqrt(3)/2).
 Edges on the boundary between a closed and an empty column take the fugacity of the column they are assigned to;
 both assignments are run (the left/right slanted edge at the seam belongs to the closed or to the empty column)."""
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np, os
 here=os.path.dirname(os.path.abspath(__file__))
 src=os.path.join(here,'../paper3/a0/tm.py')
-if not os.path.exists(src): src='/home/claude/work/a0/tm.py'
+if not os.path.exists(src): src=WORK+'/a0/tm.py'
 exec(open(src).read().split('if __name__')[0])
 def row_sites(W,xs,seam_closed):
     """Like tm.row but with a fugacity per column. Site i owns its left slanted edge l_i, its inner edge r_i and its top

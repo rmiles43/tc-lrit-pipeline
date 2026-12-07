@@ -1,5 +1,10 @@
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np, sys
-sys.path.insert(0,'/home/claude/work/a0')
+sys.path.insert(0,WORK+'/a0')
 import cluster2 as C2
 from scipy.optimize import brentq
 def walls(sh): S=set(sh); return len(set(g for f in sh for g in C2.nb(f))-S)
@@ -42,7 +47,7 @@ for dl in (-1,1):   # +-1 e-fold in the rate condition
     print(f"  rate condition x e^{dl:+d}: eps1 = {brentq(lambda e: bal(e)-dl,12,22):.3f}")
 # shape entropy: free energy of size-n clusters = -ln sum_shapes e^{-G_shape}; with G_shape = a*W - b n + c, use shape counts by W (exact to n=34)
 import pickle
-sc=pickle.load(open('/home/claude/work/a0/shapecount_34_1.pkl','rb'))
+sc=pickle.load(open(WORK+'/a0/shapecount_34_1.pkl','rb'))
 def bal_S(eps):
     a=eps-delta; g=a*Wm-b*nn+c
     for n_ in range(1,35):

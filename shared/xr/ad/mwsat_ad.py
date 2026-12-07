@@ -1,8 +1,13 @@
-import sys; sys.path.insert(0,'/home/claude/work/xr/ad'); import adlaw as AL
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
+import sys; sys.path.insert(0,WORK+'/xr/ad'); import adlaw as AL
 KIND=sys.argv[1]
 def setlaw(fac): AL.setlaw(0.90*fac,KIND)
 import numpy as np, traffic2 as T, mwshape as W
-sys.path.insert(0,'/home/claude/work/xr')
+sys.path.insert(0,WORK+'/xr')
 G=T.G
 base=list(W.data)
 sats=[(64,5.8,1.45,'Fritz'),(100,7.5,1.0,'CMV22'),(273,14.3,3.4,'Fritz')]

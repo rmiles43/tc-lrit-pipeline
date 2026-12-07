@@ -1,8 +1,13 @@
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 # Satellites as kink-bounded regions: energy conservation lets the wall dissolve only as many droplets as the TC phantom
 # it can deposit inside the region (r_t), so f_surv = 1 - M_ph,TC(<r_t)/M_d(<r_t) of the droplets survive (spread like the halo).
 import sys, csv, numpy as np
-sys.path.insert(0,'/home/claude/work/emerge'); sys.argv=['x','adopted']
-exec(open('/home/claude/work/emerge/sats_ad_hdr.py').read())
+sys.path.insert(0,WORK+'/emerge'); sys.argv=['x','adopted']
+exec(open(WORK+'/emerge/sats_ad_hdr.py').read())
 from scipy.integrate import cumulative_trapezoid as ctz
 J.a0=0.862e-10; G=J.G; Ms=J.Ms; kpc=J.kpc
 rows=[x for x in J.rows if x[1]=='MW']

@@ -1,3 +1,8 @@
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np, glob, sys, warnings
 from scipy.optimize import minimize_scalar
 from scipy.special import erf
@@ -20,10 +25,10 @@ def make_law(kind, L=None, slope=0.9):
     X = Dg - s
     return lambda gN: aD * np.interp(gN / aD, X, Dg)
 
-P1 = {l.split()[0]: l.split()[1:] for l in open('/home/claude/work/a3d/p1.txt')}
-P20 = {l.split()[0]: l.split()[1:] for l in open('/home/claude/work/a3d/p20.txt')}
-KROOT = '/home/claude/work/a3d_raw/atlas3d_stellar_kinematics/'
-MROOT = '/home/claude/work/mge_raw/mge_parameters_atlas3d/'
+P1 = {l.split()[0]: l.split()[1:] for l in open(WORK+'/a3d/p1.txt')}
+P20 = {l.split()[0]: l.split()[1:] for l in open(WORK+'/a3d/p20.txt')}
+KROOT = WORK+'/a3d_raw/atlas3d_stellar_kinematics/'
+MROOT = WORK+'/mge_raw/mge_parameters_atlas3d/'
 
 def load(name):
     m = np.loadtxt(MROOT + 'mge_%s.txt' % name, skiprows=1, ndmin=2)

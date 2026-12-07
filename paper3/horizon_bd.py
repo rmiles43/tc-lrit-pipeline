@@ -1,7 +1,12 @@
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np, pickle, sys
-sys.path.insert(0,'/home/claude/work/a0')
+sys.path.insert(0,WORK+'/a0')
 from scipy.optimize import brentq
-exec(open('/home/claude/work/a0/fopen2.py').read().split('for W in')[0])
+exec(open(WORK+'/a0/fopen2.py').read().split('for W in')[0])
 Dc=6*np.e; W=6; A=np.sqrt(3)/2; sw=1.20
 dg_v=2*(3*np.log(Dc/3)-fo(W,Dc/3,1.0))          # closed - open per vertex (nats), lattice, P3 per edge
 print(f"|dg| per vertex at D_c = {dg_v:.3f}")
@@ -14,7 +19,7 @@ f=lambda e: cnt(e)[0]-(lnR+cnt(e)[1]+cnt(e)[2])
 e_cnt=brentq(f,12,22); B,lz,lr=cnt(e_cnt)
 print(f"CNT horizon rule: eps1 = {e_cnt:.3f}  (paper 16.21);  B={B:.1f}  ln Zel={lz:+.2f} ln rim={lr:+.2f}  dε/dlnΓ={ (e_cnt-sw)/(2*B):.3f}")
 # ---- exact discrete cluster ladder (polyiamonds, counted by wall faces) ----
-sc=pickle.load(open('/home/claude/work/a0/shapecount_34_1.pkl','rb'))
+sc=pickle.load(open(WORK+'/a0/shapecount_34_1.pkl','rb'))
 dgf=dg_v/2.0                                      # per face: two triangles per vertex
 def G_of_n(eps):
     sig=eps-sw; ns=np.array(sorted(sc)); G=[]

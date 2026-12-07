@@ -1,9 +1,14 @@
 """Paper I revision items 7-9: strip-width convergence of D_m, the incoherent-admixture table, gravitational decoherence."""
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np, os
 from scipy.optimize import brentq
 here=os.path.dirname(os.path.abspath(__file__))
 src=os.path.join(here,'../paper3/a0/tm.py')
-if not os.path.exists(src): src='/home/claude/work/a0/tm.py'
+if not os.path.exists(src): src=WORK+'/a0/tm.py'
 exec(open(src).read().split('if __name__')[0])
 print("(8) D_m by strip width:",{W:round(Dm(W),4) for W in (3,4,5,6,7)})
 # (8) incoherent admixture: lnZ = 6 ln[(1-f)x + f(e^x-1)], x = D/3

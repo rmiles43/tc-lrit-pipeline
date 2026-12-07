@@ -1,13 +1,18 @@
 """Axisymmetric JAM (cylindrically aligned, Cappellari 2008) with an algebraic
 modified-gravity law  g = F(|g_N|) along g_N.  MGE photometry, own inclination
 and beta_z.  Data: SAURON Vrms folded into radius x angle sectors."""
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np, glob, warnings
 from scipy.interpolate import RegularGridInterpolator
 from scipy.optimize import minimize_scalar
 import fitsr, jam
 warnings.filterwarnings('ignore')
 G = 4.30091e-3; aD = jam.aD
-A = {l.split()[0]: l.split()[1:] for l in open('/home/claude/work/a3d/aniso.txt') if not l.startswith('#') and l.strip()}
+A = {l.split()[0]: l.split()[1:] for l in open(WORK+'/a3d/aniso.txt') if not l.startswith('#') and l.strip()}
 
 def load(name, nr=8, nang=4, rmin=2.5):
     m = np.loadtxt(jam.MROOT + 'mge_%s.txt' % name, skiprows=1, ndmin=2)

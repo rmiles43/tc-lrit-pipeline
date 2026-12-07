@@ -1,5 +1,10 @@
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np, slacs, slacs_pre as S, sys
-sys.path.insert(0,'/home/claude/work/a3d'); import jam
+sys.path.insert(0,WORK+'/a3d'); import jam
 from multiprocessing import Pool
 rows=[l.split() for l in open('slacs.txt') if l.split()[8]=='0']
 ds=np.arange(-0.3,0.61,0.02); tc=jam.make_law('TC')

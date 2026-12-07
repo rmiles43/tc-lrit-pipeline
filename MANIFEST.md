@@ -1,6 +1,6 @@
 # TC-LRIT I–IV: reproduction manifest
 
-Run `./setup_paths.sh` once (the scripts assume the original workspace root `/home/claude/work`), then run each command from the directory shown. Python 3 with numpy and scipy; Paper III's contraction also needs ~4 GB RAM. Paper I's Planck fit needs CLASS, Cobaya and the Planck likelihoods (run in Colab).
+Run `./setup_paths.sh` once (it builds `<repo>/.work`, or `$TCLRIT_WORK` if set; no absolute paths are used), then run each command from the directory shown. Python 3 with numpy and scipy; Paper III's contraction also needs ~4 GB RAM. Paper I's Planck fit needs CLASS, Cobaya and the Planck likelihoods (run in Colab).
 
 ## TC-LRIT I: cold dark matter
 | Table or number | Script | Command |
@@ -45,7 +45,7 @@ Run `./setup_paths.sh` once (the scripts assume the original workspace root `/ho
 | Matched SPARC comparison (chi2, BIC, subsamples) | shared/sparc_data/ic2.py, ic3.py; paper4/p4_bic.py | `python3 ic2.py tc` etc.; `python3 p4_bic.py` |
 | a0 scan, cap scan, free bulge M/L | shared/sparc_data/ic3.py | `python3 ic3.py tc 1 1.0 all`; `LCAP=1.0 python3 ic3.py tc 1 1.0 all` |
 | Milky Way walls and outer-mass fit for z_T = 0.036–0.067 | paper4/mw/zt58.py | `python3 zt58.py` |
-| Satellites: survivors, outer-first test, 72 and 69 samples | paper4/satellites/sat_local.py | `cd /home/claude/work/emerge && python3 <repo>/paper4/satellites/sat_local.py` |
+| Satellites: survivors, outer-first test, 72 and 69 samples | paper4/satellites/sat_local.py | `cd .work/emerge && python3 ../../paper4/satellites/sat_local.py` |
 | Why-now probability | paper4/whynow/whynow36.py | edit z_T, `python3 whynow36.py` |
 | Group lensing ratios, ring, edge shell | paper4/lens/wall_ratios.py | `python3 lens/wall_ratios.py 0.062` |
 | Lensing forecast with LSS covariance | paper4/lens/forecast2.py (+ lss.py, forecast.py) | `python3 lens/forecast2.py` |
@@ -53,13 +53,21 @@ Run `./setup_paths.sh` once (the scripts assume the original workspace root `/ho
 | DiskMass phantom geometry | paper4/diskmass/ | see scripts |
 | BTFR step at 2.2 R_d | paper4/btfr_step.py, btfr_rad.py | `python3 btfr_rad.py` |
 
+## Setup and paths
+No script uses an absolute path. Each defines WORK as $TCLRIT_WORK if set, otherwise <repo>/.work, and
+`./setup_paths.sh` builds that layout from the repository (symlinks into shared/, paper3/, paper4/).
+Inputs not in this repository, needed only by the scripts named: external/a3d_raw (ATLAS3D stellar kinematics,
+Cappellari et al. 2011) and external/mge_raw (ATLAS3D MGE parameters) for paper4/atlas3d/jam.py;
+external/lowz/coma.py for shared/sparc_data/coma2.py; external/sent for shared/emerge/area.py;
+external/qlat2.py for shared/sparc_data/latfit.py. setup_paths.sh reports any that are missing.
+
 ## Not reproducible from this archive
 - The CLASS linear check of TC-LRIT I (author's runs).
 - The original one-path switch barriers (z_T = 0.036): computed in an earlier session with crossover weights; scripts in shared/ do not reproduce them exactly.
 - The pre-revision lensing ratios (0.46, stacked 0.76–0.88): superseded by paper4/lens/wall_ratios.py.
 
 ## Figures
-All figures: `cd figures && python3 make_figs.py <ID>` (after `../setup_paths.sh`).
+All figures: `cd figures && python3 make_figs.py <ID>` (after `../setup_paths.sh`); they are written to `.work/figs`.
 
 | Paper | Figure | ID | File |
 |---|---|---|---|
@@ -82,7 +90,7 @@ Not reproducible: the patched-CLASS Planck run (fails validation at 0.6%; see pa
 `python3 paper1/open_band.py` → causal band of the dilute open plate, c_s² = 1 at D = 0.660 (Section 3 health table).
 `python3 paper1/wall_empty.py` → wall cost closed|empty plate, s = 17.41 nats/column at D₀ (17.51 at 6e), W = 2–6 (Section 7, "The wall to empty plate").
 `python3 paper1/wall_orient.py` → wall perpendicular to the rows: 16.2 nats/row = 18.7 per lattice spacing with closed bulk held closed (first block shows narrow strips relaxing to the open phase) (Section 7, "Orientation").
-`python3 paper1/stability_bounds.py` → phase selection by ln Z (closed lead 4.16 nats at D₀, 7.78 at 6e), D_H coexistence at Ω_Λ = 0.407 (z ≈ 0.47), N_min for g = 0.5–2, merging rates, lensing ceiling N ≈ 2 × 10⁴⁵ (Sections 3 and 7).
+`python3 paper1/stability_bounds.py` (item 2 needs external/qlat2.py) → phase selection by ln Z (closed lead 4.16 nats at D₀, 7.78 at 6e), D_H coexistence at Ω_Λ = 0.407 (z ≈ 0.47), N_min for g = 0.5–2, merging rates, lensing ceiling N ≈ 2 × 10⁴⁵ (Sections 3 and 7).
 `python3 paper1/checks_6_12.py` → D_m by strip width (3–7), incoherent-admixture table (Section 4, Step 3), gravitational decoherence estimate.
 Figures I0 (phase diagram, Fig. 1) and I4 (droplet energy per charge, Fig. 4): `cd figures && python3 make_figs.py I0 I4`. Paper I figures are now numbered I0 = Fig. 1, I1 = Fig. 2, I2 = Fig. 3, I4 = Fig. 4.
 `python3 paper1/gc_pheno.py` → (a) the closed-lattice ln Z is a sum of single-element terms for any varying D, so c₁ = 0 at tree level; (b) ghost-condensate scales L_c, T_c and entry redshift for loop-level c₁ (Section 7, "Higher-derivative terms" and "Ghost-condensate phenomenology").

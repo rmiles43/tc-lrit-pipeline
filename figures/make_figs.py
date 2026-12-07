@@ -1,6 +1,11 @@
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np, sys, os, pickle
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-W0='/home/claude/work'; OUT=W0+'/figs'
+W0=WORK; OUT=W0+'/figs'
 K1,K2,K3,K4,GR='#257de0','#f47230','#00b894','#f2a600','#8a8a8a'
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'axes.grid':True,'grid.color':'#e6e6e6','grid.linewidth':0.6,
                      'lines.linewidth':2,'legend.frameon':False,'figure.dpi':150,'axes.edgecolor':'#9a9a9a','axes.labelcolor':'#333','xtick.color':'#555','ytick.color':'#555'})

@@ -1,7 +1,12 @@
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import ajam, jam, numpy as np, sys, time
-sys.path.insert(0,'/home/claude/work/sparc_data')
-src=open('/home/claude/work/sparc_data/latfit.py').read().split("tab={}")[0]
-import os; os.chdir('/home/claude/work/sparc_data'); exec(src); os.chdir('/home/claude/work/a3d')
+sys.path.insert(0,WORK+'/sparc_data')
+src=open(WORK+'/sparc_data/latfit.py').read().split("tab={}")[0]
+import os; os.chdir(WORK+'/sparc_data'); exec(src); os.chdir(WORK+'/a3d')
 def mk(name,s):
     yy,g=law(name,s); aD=jam.aD*0.862/0.90
     return lambda gN: aD*np.interp(gN/aD,yy,g)

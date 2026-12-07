@@ -1,6 +1,11 @@
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np
 from scipy.integrate import cumulative_trapezoid as ctz
-src=open('/home/claude/work/rev6/sat_surv.py').read()
+src=open(WORK+'/rev6/sat_surv.py').read()
 src=src.split('print("N =",len(rows))')[0]
 src=src.replace("""        if mode=='TC': g=gT
         else:""","""        if mode=='TC': g=gT

@@ -1,7 +1,12 @@
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np, sys
 from scipy.optimize import brentq
-sys.path.insert(0,'/home/claude/work/xr/ad'); import endstate as E
-Ds,fo=np.load('/home/claude/work/a0/lat_fopen.npy'); mu=2/np.e
+sys.path.insert(0,WORK+'/xr/ad'); import endstate as E
+Ds,fo=np.load(WORK+'/a0/lat_fopen.npy'); mu=2/np.e
 f=lambda D: np.interp(D,Ds,fo); fp=np.gradient(fo,Ds); fpp=np.gradient(fp,Ds)
 h=lambda D: f(D)-mu*D
 Dz=brentq(h,0.3,4.4); fpz=np.interp(Dz,Ds,fp); fppz=np.interp(Dz,Ds,fpp)

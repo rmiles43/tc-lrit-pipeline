@@ -1,8 +1,13 @@
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 # Support stress of a round phantom in the flattened Milky Way potential.
 # Required: d_j sigma_ij = s_i = -rho_ph d_i Phi. Split s = grad(-P) + s_perp (Helmholtz, FFT on a grid).
 # Closure: isotropic P carries the curl-free part; traceless pi_ij = d_i a_j + d_j a_i, lap a = s_perp, carries the rest.
 # Since d.a = 0, pi is traceless and k_i k_j pi_ij = 0: it drops out of both metric potentials.
-import numpy as np, sys; sys.path.insert(0,'/home/claude/work/xr/ad')
+import numpy as np, sys; sys.path.insert(0,WORK+'/xr/ad')
 import endstate as E
 G=E.G; rr=E.r; m=E.model(0.862,'adopted'); Rw=63.0
 Mph=np.minimum(m['Mph'],np.interp(Rw,rr,m['Mph'])); rho1=np.gradient(Mph,rr)/(4*np.pi*rr**2)

@@ -1,8 +1,13 @@
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 # Step 1: entropy across a cut of length W in the plate lattice (GD conventions, tm.py), closed faces allowed.
 # Quantum part: each reciprocated link crossing the cut is a maximally entangled qubit pair, ln 2 each.
 # Classical part: mutual information between the two sides, I(X_-1; X_0) of the column Markov chain.
 import numpy as np, itertools, sys
-sys.path.insert(0,'/home/claude/work/sent')
+sys.path.insert(0,WORK+'/sent')
 mult=np.array([1.,2.,1.])
 def row_tensor(lam,eps):
     ph=np.full(7,np.exp(-eps)); ph[0]=1; ph[1]=0.5; ph[6]=1.0

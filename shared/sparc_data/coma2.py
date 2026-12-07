@@ -1,7 +1,12 @@
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np
 exec(open('latL.py').read().rsplit("if __name__",1)[0])
 yy1,g1=law('gd',0); yy2,g2=lawL(1.0)
-src=open('/home/claude/work/lowz/coma.py').read().split('print("GMP')[0]; exec(src)
+src=open(WORK+'/lowz/coma.py').read().split('print("GMP')[0]; exec(src)
 kpc_as=100e3/206265
 rows=[]
 for gname,n,t,MB,re,eps,Y,rc,vc,dchi in T:

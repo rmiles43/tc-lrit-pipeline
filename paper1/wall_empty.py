@@ -2,10 +2,15 @@
 Torus of n closed rows and m empty rows has two walls:  e^{-2F} = Tr(T_E^m T_C^n) / (lam_C^n lam_E^m),
 lam_C = x^{6W} exactly (closed bulk = 3 ln x per face, 2W faces per row), lam_E = 1.
 Computed by direct products of non-negative matrices (no eigenvectors, no cancellation). s = F/W: nats per column."""
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np, os
 here=os.path.dirname(os.path.abspath(__file__))
 src=os.path.join(here,'../paper3/a0/tm.py')
-if not os.path.exists(src): src='/home/claude/work/a0/tm.py'
+if not os.path.exists(src): src=WORK+'/a0/tm.py'
 exec(open(src).read().split('if __name__')[0])
 def wall(W,x,m=6,n=60):
     TC=row(W,x)/x**(6*W); TE=row(W,0.0)

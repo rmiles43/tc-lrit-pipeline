@@ -1,9 +1,14 @@
 """Adopted GD law (Eq. 12'): crossover single->lattice, w=1-exp(-D), deficit capped at CAP a0.
 setlaw(a0, kind) installs it (or the single-triangle law) into traffic2.T.law."""
+import os as _os
+def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _os.path.join(_os.getcwd(), 'x'))))):
+    while p != _os.path.dirname(p) and not _os.path.exists(_os.path.join(p, 'MANIFEST.md')): p = _os.path.dirname(p)
+    return p
+WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import sys, os, numpy as np
-sys.path.insert(0,'/home/claude/work/sparc_data'); sys.path.insert(0,'/home/claude/work/xr')
+sys.path.insert(0,WORK+'/sparc_data'); sys.path.insert(0,WORK+'/xr')
 import traffic2 as T
-_cwd=os.getcwd(); os.chdir('/home/claude/work/sparc_data'); import xlaw; os.chdir(_cwd)
+_cwd=os.getcwd(); os.chdir(WORK+'/sparc_data'); import xlaw; os.chdir(_cwd)
 KMS=1e6/3.0857e19      # (km/s)^2/kpc in m/s^2
 def curve(kind='adopted',cap=0.8):
     if kind=='adopted':
