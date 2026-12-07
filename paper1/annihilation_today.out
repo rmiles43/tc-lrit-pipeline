@@ -1,0 +1,3 @@
+sigma v = 2.5 x canonical: r = 4.39e-02, <sigma v>_eff today = 6.04e-27 cm^3/s (0.201 of canonical); f_eff <sigma v>_eff/m = 4.77e-28 (relic_and_s.py: 4.77e-28); CMB margin 0.7
+sigma v = 3.5 x canonical: r = 1.33e-02, <sigma v>_eff today = 2.72e-27 cm^3/s (0.091 of canonical); f_eff <sigma v>_eff/m = 2.15e-28 (relic_and_s.py: 2.14e-28); CMB margin 1.5
+sigma v = 5.0 x canonical: r = 2.38e-03, <sigma v>_eff today = 7.11e-28 cm^3/s (0.024 of canonical); f_eff <sigma v>_eff/m = 5.61e-29 (relic_and_s.py: 5.61e-29); CMB margin 5.7

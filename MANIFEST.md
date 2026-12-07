@@ -173,3 +173,9 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   The Newtonian two-fluid estimate in round18.py (7b) is superseded: it depends on its starting conditions (4.9-11.6).
   A first version of r18lib.py had the wrong sign of the s pressure term; fixed before the quoted numbers.
 - Open: effect of the item 7 boost on the residual annihilation signal (not yet assessed; paper unchanged on this).
+- Item 7 follow-up, residual annihilation today (annihilation_today.py): <sigma v>_eff = 2r/(1+r)^2 sigma v = 2.7e-27
+  and 7.1e-28 cm^3/s for 3.5 and 5 x canonical; reproduces relic_and_s.py's CMB injection (2.14e-28, 5.61e-29), so the
+  halo rate and the CMB check agree. At 6.3 GeV the CMB is the strongest limit on the total cross-section (Leane et al.
+  2018); cascade final states weaken dwarf and positron limits further (Elor et al. 2016). Margin: CMB factor 1.5-5.7.
+  Not computed: the model's own cascade photon/positron spectra; the muon-channel positrons (< 3 GeV) lie in the
+  solar-modulated range. Appendix C sentence replaced ("no detectable annihilation signal" -> margins above).
