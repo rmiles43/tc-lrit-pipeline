@@ -220,3 +220,15 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   scale (Section 6 table, Appendix B table, Figure 4 caption and axis); Appendix B collider weights with Lambda_O, and
   sigma_N ~ m_N^(2n-2)/Lambda_O^(2n) noted as evaluated at c = 1 (own coefficients c_n, computed only for O_L, raise it).
 - figures/make_figs.py I6: top-axis label "rate scale Lambda_T (TeV)"; figures/I6_sigma_TD.png regenerated (curve unchanged).
+
+## Round 19, referee item 3, Option A (2026-12-07): headline numbers with the s-decay dilution
+- paper1/optionA/run_optionA.sh reruns prior_lambda.py, data_update.py, round15.py and the Lambda_T posterior with
+  T_f = T_f0 F^(-1/3) at F = 1.12 and 1.79 (z_f unchanged). Results (F = 1.79 / 1.12): Lambda_T top 112.5 / 128.2 TeV;
+  B vs CDM 477 / 524 (three methods within 1%); floors 0.03, 0.003: 10.4-11.4, (0.98-1.08)e4; no correlations
+  (6.2-7.1)e3; without Andrade 1.5; prior median 0.032-0.034, P(>= 0.055) 0.28-0.32, plateau 0.21-0.25; ceiling
+  0.0740-0.0743; <L>/L_plateau 0.33-0.37; posterior P(T_D >= 160) 0.66-0.71 (prior 0.22-0.26), Lambda_T median 74-79 TeV
+  (54-110), T_D 188-203 GeV (128-301); floors 0.64-0.71, without Andrade 0.26-0.30; k marginalized 478-490; family
+  162-166 (164-180 at k = 6); BCG variant 159-172. Top table row T_D = T_f = 310-362 GeV: n_c/n_b 0.799-0.800,
+  m_c 6.29-6.30. The posterior script reproduces 0.72 at the undiluted T_f = 376 GeV.
+- Paper I updated: abstract (Lambda_T 65-128 TeV; Bayes factor about 500, 480-520 across F, 10 to 1e4 across floors),
+  Sections 1, 2, 6, 7, 8, Appendices A and B, status table; kappa stated as 399-467 with the dilution (485 without).

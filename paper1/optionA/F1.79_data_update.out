@@ -1,0 +1,10 @@
+(1) H19 shape: s0 = 0.0563, beta = 0.692; CDF(0.12) = 0.680 (0.68), CDF(0.39) = 0.950 (0.95)
+  groups alone at face value (estimates and limits): 0.146 (0.125-0.166); plateau 3.6 sigma below
+Baseline (Section 7, with Adhikari et al. 2025): plateau +0.0; freeze-out +1.1; T_D = 60 GeV +6.0; no transfer +6.4; CDM +14.5; undirected k = 3 +16.1 | Lambda_T marginalized vs CDM: B = 477 (quadrature), 477 (MC)
++ BCG wobbles (Harvey et al. 2019): plateau +0.0; freeze-out +0.6; T_D = 60 GeV +4.9; no transfer +8.1; CDM +12.1; undirected k = 3 +19.7 | Lambda_T marginalized vs CDM: B = 159 (quadrature), 159 (MC)
++ BCG wobbles + 11 groups (Gopika & Desai 2023), face value: plateau +0.0; freeze-out +8.0; T_D = 60 GeV +24.5; no transfer -4.6; CDM +51.3; undirected k = 3 +48.2 | Lambda_T marginalized vs CDM: B = 3.35e+10 (quadrature), 3.34e+10 (MC)
++ BCG wobbles + groups, 30% calibration scatter: plateau +0.0; freeze-out +2.7; T_D = 60 GeV +10.6; no transfer +6.2; CDM +23.9; undirected k = 3 +36.4 | Lambda_T marginalized vs CDM: B = 4.15e+04 (quadrature), 4.15e+04 (MC)
++ BCG wobbles + groups, 50% calibration scatter: plateau +0.0; freeze-out +1.6; T_D = 60 GeV +7.7; no transfer +8.0; CDM +18.0; undirected k = 3 +32.0 | Lambda_T marginalized vs CDM: B = 2.51e+03 (quadrature), 2.51e+03 (MC)
++ 11 groups at face value (no BCG wobbles): plateau +0.0; freeze-out +8.4; T_D = 60 GeV +25.6; no transfer -6.3; CDM +53.7; undirected k = 3 +44.6 | Lambda_T marginalized vs CDM: B = 1.11e+11 (quadrature), 1.1e+11 (MC)
++ groups, 30% calibration scatter (no BCG wobbles): plateau +0.0; freeze-out +3.1; T_D = 60 GeV +11.7; no transfer +4.5; CDM +26.3; undirected k = 3 +32.8 | Lambda_T marginalized vs CDM: B = 1.34e+05 (quadrature), 1.34e+05 (MC)
++ groups, 50% calibration scatter (no BCG wobbles): plateau +0.0; freeze-out +2.0; T_D = 60 GeV +8.8; no transfer +6.4; CDM +20.4; undirected k = 3 +28.4 | Lambda_T marginalized vs CDM: B = 7.89e+03 (quadrature), 7.89e+03 (MC)

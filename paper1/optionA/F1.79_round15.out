@@ -1,0 +1,21 @@
+(1) The formation temperature T_f: ceiling, prior predictive and evidence against CDM
+  massless-Phi (T -> infinity) limit: n_c/n_b = 0.8066, sigma/m = 0.0762
+  T_f =    355 GeV: Lambda_T <=  126.1 TeV; ceiling 0.0743 (analytic 0.0743); median 0.034, 68% 0.022-0.073, 90% from 0.017; P(plateau) 0.25, P(>=0.056) 0.31; B vs CDM: old 522, baseline 518 (MC 518), +H19 171; no-transfer n_c/n_b 1.027
+  T_f =    310 GeV: Lambda_T <=  112.5 TeV; ceiling 0.0740 (analytic 0.0740); median 0.032, 68% 0.022-0.073, 90% from 0.017; P(plateau) 0.21, P(>=0.056) 0.28; B vs CDM: old 480, baseline 477 (MC 476), +H19 159; no-transfer n_c/n_b 1.027
+  T_f =    404 GeV: Lambda_T <=  140.4 TeV; ceiling 0.0745 (analytic 0.0745); median 0.035, 68% 0.022-0.073, 90% from 0.017; P(plateau) 0.28, P(>=0.056) 0.34; B vs CDM: old 558, baseline 554 (MC 555), +H19 181; no-transfer n_c/n_b 1.027
+  T_f =    600 GeV: Lambda_T <=  195.2 TeV; ceiling 0.0750 (analytic 0.0750); median 0.041, 68% 0.023-0.074, 90% from 0.018; P(plateau) 0.36, P(>=0.056) 0.41; B vs CDM: old 653, baseline 649 (MC 646), +H19 207; no-transfer n_c/n_b 1.027
+  T_f =   1000 GeV: Lambda_T <=  298.8 TeV; ceiling 0.0755 (analytic 0.0755); median 0.051, 68% 0.024-0.075, 90% from 0.018; P(plateau) 0.43, P(>=0.056) 0.48; B vs CDM: old 749, baseline 743 (MC 742), +H19 233; no-transfer n_c/n_b 1.027
+  T_f =  10000 GeV: Lambda_T <= 2035.8 TeV; ceiling 0.0761 (analytic 0.0761); median 0.074, 68% 0.027-0.076, 90% from 0.020; P(plateau) 0.64, P(>=0.056) 0.67; B vs CDM: old 990, baseline 983 (MC 981), +H19 297; no-transfer n_c/n_b 1.027
+
+(2) Baseline (Section 7 + Adhikari et al. 2025): see discrete_models.out and prior_lambda.out
+
+(3) The counting family ln Z = k ln(D/c), at fixed m_c
+  (k, c) = (6, 3): a*m = 58.73 (closed form 58.65); sigma/m on the plateau 0.0731
+  (k, c) = (6, 2): a*m = 11.60 (closed form 11.59); sigma/m on the plateau 0.0029
+  (k, c) = (6, 4): a*m = 185.63 (closed form 185.38); sigma/m on the plateau 0.6191
+  (k, c) = (3, 3): a*m = 117.47 (closed form 117.31); sigma/m on the plateau 0.2760
+  (k, c) = (3, 2): a*m = 23.20 (closed form 23.17); sigma/m on the plateau 0.0116
+  (k, c) = (3, 4): a*m = 371.25 (closed form 370.75); sigma/m on the plateau 1.6418
+  baseline: B vs CDM, (6, 3) 477; k marginalized at c = 3 478; c marginalized at k = 6 164; all six 162 (MC 156); members (3, 2) 1.2, (3, 3) 4.8e+02, (3, 4) 0.00051, (6, 2) 1, (6, 3) 4.8e+02, (6, 4) 15
+  floor 0.003: B vs CDM, (6, 3) 9.8e+03; k marginalized at c = 3 9.83e+03; c marginalized at k = 6 3.37e+03; all six 3.33e+03 (MC 3.22e+03); members (3, 2) 12, (3, 3) 9.9e+03, (3, 4) 0.01, (6, 2) 1, (6, 3) 9.8e+03, (6, 4) 3.1e+02
+  floor 0.03: B vs CDM, (6, 3) 10.4; k marginalized at c = 3 10.3; c marginalized at k = 6 3.91; all six 3.82 (MC 3.75); members (3, 2) 1.1, (3, 3) 10, (3, 4) 1.1e-05, (6, 2) 1, (6, 3) 10, (6, 4) 0.32

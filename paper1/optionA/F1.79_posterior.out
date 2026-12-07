@@ -1,0 +1,6 @@
+T_f = 310 GeV: P(T_D >= 160) = 0.66 posterior, 0.22 prior; P(T_D >= T*) = 0.82
+  posterior Lambda_T median 74 TeV (68% 54-98); T_D median 188 GeV (128-264)
+  check, Monte Carlo: P(T_D >= 160) = 0.66
+  floor 0.003: P(T_D >= 160) = 0.66
+  floor 0.03: P(T_D >= 160) = 0.64
+  without Andrade et al.: P(T_D >= 160) = 0.26

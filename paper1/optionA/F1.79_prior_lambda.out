@@ -1,0 +1,17 @@
+prior: ln Lambda_T uniform on [9.19, 112.5] TeV  (T_D 15-310 GeV)
+  prior-predictive  5% quantile of sigma/m: 0.0172
+  prior-predictive 16% quantile of sigma/m: 0.0216
+  prior-predictive 50% quantile of sigma/m: 0.0324
+  prior-predictive 84% quantile of sigma/m: 0.0726
+  prior-predictive 95% quantile of sigma/m: 0.0736
+  P(sigma/m >= 0.052) = 0.300
+  P(sigma/m >= 0.055) = 0.283
+  P(sigma/m >= 0.056) = 0.278
+  P(sigma/m >= 0.072) = 0.213
+  maximum (ceiling) 0.0740
+baseline (floor 0.01): <L>/L_CDM = 477 (A) | 476 (B) | 480 (C);  2 ln B vs CDM = 12.33;  <L>/L_plateau = 0.332 (A), 0.334 (C)
+floor 0.003: <L>/L_CDM = 9.8e+03 (A) | 9.81e+03 (B) | 9.87e+03 (C);  2 ln B vs CDM = 18.38;  <L>/L_plateau = 0.332 (A), 0.334 (C)
+floor 0.03: <L>/L_CDM = 10.4 (A) | 10.4 (B) | 10.5 (C);  2 ln B vs CDM = 4.68;  <L>/L_plateau = 0.343 (A), 0.345 (C)
+no correlations: <L>/L_CDM = 6.21e+03 (A) | 6.19e+03 (B) | 6.22e+03 (C);  2 ln B vs CDM = 17.47;  <L>/L_plateau = 0.274 (A), 0.275 (C)
+without Andrade et al.: <L>/L_CDM = 1.47 (A) | 1.47 (B) | 1.47 (C);  2 ln B vs CDM = 0.77;  <L>/L_plateau = 0.853 (A), 0.854 (C)
+prior variants (baseline): T_D >= 30 GeV: 2 ln B vs CDM = 12.86;  uniform in ln T_D: 12.32
