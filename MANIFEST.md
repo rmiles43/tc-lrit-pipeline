@@ -156,3 +156,20 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   (4) COMPUTED, NOT ADOPTED in the paper (author's decision): with the distinguishable-particle 4 pi a^2 every transfer value
       halves; no transfer (0.079) would then be preferred over the plateau (0.036) by dchi2 = 4.4, and the marginalized Bayes
       factor against CDM would be 52. Paper I Appendix C instead gives five arguments for the per-pair 8 pi a^2.
+
+## Round 18 (2026-12-07): referee items 5-8
+
+- Item 6, posterior on Lambda_T (round18.py): P(T_D >= 160 GeV) = 0.72 posterior vs 26% prior; medians Lambda_T = 80 TeV
+  (56-113), T_D = 207 GeV (135-311). Checked by Monte Carlo and from the paper's own evidences (0.266 x 530/0.37 / 530).
+- Item 8, parameter count: text only (nuisance parameters Lambda_T, lambda_s, m_s, theta).
+- Item 5, rate coefficient (round18.py, round18b.py): c = 1e-5 to 3e-3 (phase space by RAMBO and by recursion; thermal
+  average by K1 quadrature and by Monte Carlo; chemical relaxation 0.61-1.52; Bose statistics 1.08). Lambda_T is the
+  rate scale (Gamma_T = T^7/Lambda_T^6); operator scale Lambda_O = c^(1/6) Lambda_T = (0.15-0.38) Lambda_T. Appendix B
+  collider weights and the condensate neutrino mass now use Lambda_O; the neutrino mass is evaluated below the crossover
+  with the lattice v(T) (v = 0 at formation), peak 2e-4 to 3e-2 eV on the plateau.
+- Item 7, s-dominated era (round18b.py, r18lib.py): linear perturbations in conformal Newtonian gauge with the decay,
+  adiabatic initial conditions; reproduces Hu & Sugiyama delta_c = -9 ln(0.62 k tau) to 0.1% without s. Boost of the
+  growing mode 0.91-1.06 except m_s = 2 GeV, tau = 1e-2 s: 1.8 at the cut-off (2.2 pressureless s, 1.4 with c_s^2 x 4).
+  The Newtonian two-fluid estimate in round18.py (7b) is superseded: it depends on its starting conditions (4.9-11.6).
+  A first version of r18lib.py had the wrong sign of the s pressure term; fixed before the quoted numbers.
+- Open: effect of the item 7 boost on the residual annihilation signal (not yet assessed; paper unchanged on this).

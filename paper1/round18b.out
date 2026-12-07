@@ -1,0 +1,41 @@
+(5) The rate coefficient
+  5a Phi_4(s = 1) by recursion = 1.3297e-07; closed form 1/(24576 pi^5) = 1.3297e-07
+  5b <sigma v> per unit K: Monte Carlo 1.269e-05, K1 quadrature 1.276e-05 (ratio 0.994)
+  5d Bose-Einstein initial states raise the rate density by 1.08 (final-state blocking of L and enhancement of H
+     largely cancel and are not included)
+  5c relaxation rate / (n <sigma v>): 0.61 (Phi alone) to 1.52 (Phi, L, H)
+  combined: c = 1.3e-05 (one flavour, Phi Phi channel, Phi alone) to 3.0e-03 (three flavours, x10 crossed, all susceptibilities, BE)
+            Lambda_O/Lambda_T = c^(1/6) = 0.15-0.38
+  5e with Lambda_T the rate scale (Sections 6-7 unchanged) and Lambda_O = c^(1/6) Lambda_T:
+     Lambda_T =  55 TeV (freeze-out  ), c = 1e-05: Lambda_O =   8.4 TeV, LHC weight (2 TeV/Lambda_O)^6 = 1.8e-04
+     Lambda_T =  55 TeV (freeze-out  ), c = 3e-03: Lambda_O =  20.9 TeV, LHC weight (2 TeV/Lambda_O)^6 = 7.6e-07
+     Lambda_T =  65 TeV (plateau low ), c = 1e-05: Lambda_O =   9.9 TeV, LHC weight (2 TeV/Lambda_O)^6 = 6.8e-05
+     Lambda_T =  65 TeV (plateau low ), c = 3e-03: Lambda_O =  24.7 TeV, LHC weight (2 TeV/Lambda_O)^6 = 2.8e-07
+     Lambda_T = 132 TeV (plateau high), c = 1e-05: Lambda_O =  20.1 TeV, LHC weight (2 TeV/Lambda_O)^6 = 9.6e-07
+     Lambda_T = 132 TeV (plateau high), c = 3e-03: Lambda_O =  50.2 TeV, LHC weight (2 TeV/Lambda_O)^6 = 4.0e-09
+     m_nu (condensate, F = 2.5 for the larger charge before s decays), Lambda_T = 65 TeV, c = 1e-05: max 2.8e-02 eV at T = 124 GeV (old evaluation: n at T_f with v = 246 GeV and Lambda_T, 3.0e-03 eV)
+     m_nu (condensate, F = 2.5 for the larger charge before s decays), Lambda_T = 65 TeV, c = 3e-03: max 1.8e-03 eV at T = 124 GeV (old evaluation: n at T_f with v = 246 GeV and Lambda_T, 3.0e-03 eV)
+     m_nu (condensate, F = 2.5 for the larger charge before s decays), Lambda_T = 132 TeV, c = 1e-05: max 3.4e-03 eV at T = 124 GeV (old evaluation: n at T_f with v = 246 GeV and Lambda_T, 3.6e-04 eV)
+     m_nu (condensate, F = 2.5 for the larger charge before s decays), Lambda_T = 132 TeV, c = 3e-03: max 2.2e-04 eV at T = 124 GeV (old evaluation: n at T_f with v = 246 GeV and Lambda_T, 3.6e-04 eV)
+     v(T_f = 376 GeV)^2 = 2.7e-156 GeV^2: no Majorana mass in the symmetric phase
+
+(7) The s-dominated era
+  7a growing x 1, decaying x 0: numerical delta(y = 10) = 16.000000, exact 16.000000
+  7a growing x 0, decaying x 1: numerical delta(y = 10) = 0.008046, exact 0.007926
+  7a growing x 1, decaying x 0.3: numerical delta(y = 10) = 16.002414, exact 16.002378
+  7b round18 (7b) boost at m_s = 2 GeV, tau = 1e-2 s, T_kd = 115 MeV, for starting slope dd/dN = 0.5, 1, 2 at entry,
+     and for a start one e-fold later:
+     k =  1.0 aH_dec: 1.92, 1.51, 1.28; later start 2.45
+     k =  4.0 aH_dec: 4.04, 3.00, 2.41; later start 4.86
+     k = 13.4 aH_dec: 7.57, 5.83, 4.85; later start 11.59
+  7c check, radiation era without s: growing-mode coefficient against Hu & Sugiyama, delta_c = -9 ln(0.62 k tau):
+     k =  1.0: -74.60 against -73.78
+     k =  4.0: -86.23 against -86.25
+     k = 13.0: -96.93 against -96.86
+  7c independent linear-GR calculation (growing-mode amplitude with s / without s, same physical scale):
+     m_s = 0.5 GeV, tau = 1e-03 s (R = 0.19, F = 1.13, k_kd = 1.4): k =  0.3: 1.03; k =  1.0: 1.01; k =  1.4: 0.96
+     m_s = 2.0 GeV, tau = 1e-03 s (R = 0.77, F = 1.52, k_kd = 4.2): k =  0.3: 0.92; k =  1.0: 0.99; k =  2.0: 1.02; k =  4.0: 1.03; k =  4.2: 1.02
+     m_s = 0.5 GeV, tau = 1e-02 s (R = 0.61, F = 1.41, k_kd = 4.5): k =  0.3: 0.91; k =  1.0: 1.02; k =  2.0: 1.01; k =  4.0: 1.03; k =  4.5: 1.02
+     m_s = 2.0 GeV, tau = 1e-02 s (R = 2.42, F = 2.68, k_kd = 13.4): k =  0.3: 0.92; k =  1.0: 0.99; k =  2.0: 1.03; k =  4.0: 1.17; k =  8.0: 1.50; k = 13.0: 1.82; k = 13.4: 1.84
+  7c sensitivity to the s sound speed (m_s = 2 GeV, tau = 1e-2 s, k = k_kd = 13.4): c_s^2 x 0, 0.25, 1, 4
+     2.20, 2.09, 1.84, 1.44

@@ -1,0 +1,33 @@
+(5) The rate coefficient c in Gamma_T = c T^7/Lambda_T^6
+  (A) <2 p1.p2>/s over massless 4-body phase space = 0.1668 (1/6 = 0.1667); energy conservation 1.4e-14
+  (B) Int x^8 K1 dx = 18432.0 (closed form 18432); <sigma v> = 1.28e-05 K T^4/Lambda^6; Gamma = n_Phi <sigma v> = 1.29e-06 K T^7/Lambda^6
+  one flavour, Phi Phi channel only       : c = 2.1e-05, Lambda_T scale factor c^(1/6) = 0.17
+  one flavour, crossed channels x3        : c = 6.2e-05, Lambda_T scale factor c^(1/6) = 0.20
+  three flavours, crossed channels x3     : c = 5.6e-04, Lambda_T scale factor c^(1/6) = 0.29
+  three flavours, crossed channels x10    : c = 1.9e-03, Lambda_T scale factor c^(1/6) = 0.35
+  c = 4e-04: plateau 65-132 TeV -> 18-36 TeV; washout 9.2 -> 2.5 TeV; freeze-out 55 -> 15 TeV; LHC weight at the plateau 2.2e-06-3.0e-08, at freeze-out 6.0e-06; condensate m_nu bound at formation 1.8e-02 eV
+  c = 1e-03: plateau 65-132 TeV -> 21-42 TeV; washout 9.2 -> 2.9 TeV; freeze-out 55 -> 17 TeV; LHC weight at the plateau 8.6e-07-1.2e-08, at freeze-out 2.4e-06; condensate m_nu bound at formation 1.1e-02 eV
+  c = 8e-03: plateau 65-132 TeV -> 29-59 TeV; washout 9.2 -> 4.1 TeV; freeze-out 55 -> 25 TeV; LHC weight at the plateau 1.1e-07-1.5e-09, at freeze-out 3.0e-07; condensate m_nu bound at formation 4.0e-03 eV
+
+(6) Posterior on the transfer scale (baseline likelihood, c = 1 labels)
+  P(T_D >= 160 GeV) = 0.72 posterior, 0.27 prior; P(T_D >= T* = 131.7 GeV) = 0.85 posterior
+  posterior Lambda_T median 80 TeV, 68% 56-113 TeV; T_D median 207 GeV, 68% 135-311 GeV
+  check, Monte Carlo: P(T_D >= 160 GeV) = 0.72
+  floor 0.003: P(T_D >= 160 GeV) = 0.72
+  floor 0.03: P(T_D >= 160 GeV) = 0.70
+  without Andrade et al.: P(T_D >= 160 GeV) = 0.31
+
+(7) The brief s-dominated era
+  m_s = 0.5 GeV, tau = 1e-03 s: max rho_s/rho_r = 0.13; boost of delta = 1.63 (power x 2.7); s-dominated for a factor 1.00 in a; affected masses below ~4e-06 M_sun (horizon at decay, T = 27.2 MeV)
+  m_s = 2.0 GeV, tau = 1e-03 s: max rho_s/rho_r = 0.48; boost of delta = 3.25 (power x 10.5); s-dominated for a factor 1.00 in a; affected masses below ~4e-06 M_sun (horizon at decay, T = 27.2 MeV)
+  m_s = 0.5 GeV, tau = 1e-02 s: max rho_s/rho_r = 0.38; boost of delta = 3.70 (power x 13.7); s-dominated for a factor 1.00 in a; affected masses below ~1e-04 M_sun (horizon at decay, T = 8.6 MeV)
+  m_s = 2.0 GeV, tau = 1e-02 s: max rho_s/rho_r = 1.37; boost of delta = 10.46 (power x 109.4); s-dominated for a factor 3.55 in a; affected masses below ~1e-04 M_sun (horizon at decay, T = 8.6 MeV)
+
+(7b) Refined: s free streams. s and the dark matter as two fluids, s with sound speed c_s^2 = (5/3) T_s/m_s,
+     T_s ~ a^-2 from the dark-bath temperature at kinetic decoupling; each mode starts at horizon entry (k = aH) or at T_kd,
+     whichever is later, with delta_s = delta_c = 1 and d(delta)/dN = 1; boost = delta_c(1 keV) with s / without s.
+     Only modes that enter after kinetic decoupling (k < k_kd = aH at T_kd) survive the kinetic-decoupling cut-off.
+  m_s = 0.5 GeV, tau = 1e-02 s, T_kd = 39 MeV (k_kd = 4.5 aH_dec): boost of delta_c  k =  0.3: 1.05; k =  1.0: 1.20; k =  2.0: 1.40; k =  4.0: 1.67; k =  4.5: 1.72
+  m_s = 2.0 GeV, tau = 1e-02 s, T_kd = 115 MeV (k_kd = 13.4 aH_dec): boost of delta_c  k =  0.3: 1.10; k =  1.0: 1.51; k =  2.0: 2.08; k =  4.0: 3.00; k =  8.0: 4.21; k = 13.0: 5.77; k = 13.4: 5.83
+  m_s = 0.5 GeV, tau = 1e-03 s, T_kd = 39 MeV (k_kd = 1.4 aH_dec): boost of delta_c  k =  0.3: 1.02; k =  1.0: 1.08; k =  1.4: 1.11
+  m_s = 2.0 GeV, tau = 1e-03 s, T_kd = 115 MeV (k_kd = 4.2 aH_dec): boost of delta_c  k =  0.3: 1.05; k =  1.0: 1.25; k =  2.0: 1.50; k =  4.0: 2.01; k =  4.2: 2.04
