@@ -1,0 +1,6 @@
+(k, c) = (6, 3): a*m = 58.65 (finite difference 58.73); sigma/m = 0.0744 at 50 km/s, 0.0729 at 1460 km/s; ratio to (6, 3) at low velocity 1.000
+(k, c) = (6, 2): a*m = 11.59 (finite difference 11.60); sigma/m = 0.0029 at 50 km/s, 0.0029 at 1460 km/s; ratio to (6, 3) at low velocity 0.039
+(k, c) = (6, 4): a*m = 185.38 (finite difference 185.63); sigma/m = 0.7432 at 50 km/s, 0.6177 at 1460 km/s; ratio to (6, 3) at low velocity 9.988
+(k, c) = (3, 3): a*m = 117.31 (finite difference 117.47); sigma/m = 0.2977 at 50 km/s, 0.2753 at 1460 km/s; ratio to (6, 3) at low velocity 4.000
+(k, c) = (3, 2): a*m = 23.17 (finite difference 23.20); sigma/m = 0.0116 at 50 km/s, 0.0116 at 1460 km/s; ratio to (6, 3) at low velocity 0.156
+(k, c) = (3, 4): a*m = 370.75 (finite difference 371.25); sigma/m = 2.9709 at 50 km/s, 1.6394 at 1460 km/s; ratio to (6, 3) at low velocity 39.924

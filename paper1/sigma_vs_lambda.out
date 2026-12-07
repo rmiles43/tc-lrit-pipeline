@@ -1,0 +1,14 @@
+equilibrium bound: Lambda_T < 132.3 TeV (T_D = T_f = 376 GeV); washout at T_D = 15 GeV: 9.2 TeV
+plateau (T_D >= 160 GeV): Lambda_T = 65-132 TeV; sphaleron freeze-out: 55.2 TeV
+  Lambda_T =   10 TeV: T_D =   16.6 GeV, sigma/m = 0.0164   (check Lambda(T_D) = 10.00)
+  Lambda_T =   20 TeV: T_D =   38.2 GeV, sigma/m = 0.0259   (check Lambda(T_D) = 20.00)
+  Lambda_T =   30 TeV: T_D =   62.1 GeV, sigma/m = 0.0311   (check Lambda(T_D) = 30.00)
+  Lambda_T =   40 TeV: T_D =   89.5 GeV, sigma/m = 0.0385   (check Lambda(T_D) = 40.00)
+  Lambda_T =   50 TeV: T_D =  117.0 GeV, sigma/m = 0.0483   (check Lambda(T_D) = 50.00)
+  Lambda_T =   55 TeV: T_D =  131.2 GeV, sigma/m = 0.0544   (check Lambda(T_D) = 55.00)
+  Lambda_T =   60 TeV: T_D =  145.6 GeV, sigma/m = 0.0628   (check Lambda(T_D) = 60.00)
+  Lambda_T =   65 TeV: T_D =  160.3 GeV, sigma/m = 0.0717   (check Lambda(T_D) = 65.00)
+  Lambda_T =   80 TeV: T_D =  205.7 GeV, sigma/m = 0.0729   (check Lambda(T_D) = 80.00)
+  Lambda_T =  100 TeV: T_D =  268.9 GeV, sigma/m = 0.0737   (check Lambda(T_D) = 100.00)
+  Lambda_T =  132 TeV: T_D =  375.2 GeV, sigma/m = 0.0744   (check Lambda(T_D) = 132.00)
+sigma/m < 0.05 for T_D < 121 GeV, i.e. Lambda_T < 51 TeV

@@ -1,0 +1,16 @@
+true sigma/m = 0.1: log10 offset from the ceiling 0.128 dex
+  (A) Fisher: N(median exclusion) = 68, N(90% power) = 139
+  (C) scaled published error 0.125 dex: N(median) = 68, N(90%) = 139
+  (C) scaled rebuilt error 0.138 dex: N(median) = 83, N(90%) = 169
+  (B) Monte Carlo power: N=20: 0.06, N=30: 0.13, N=40: 0.21, N=50: 0.32, N=60: 0.41, N=70: 0.51, N=80: 0.59, N=90: 0.68, N=100: 0.74, N=120: 0.84, N=140: 0.91, N=160: 0.95, N=180: 0.97, N=200: 0.99
+  (B) N(50% power) = 69, N(90% power) = 137
+true sigma/m = 0.12: log10 offset from the ceiling 0.208 dex
+  (A) Fisher: N(median exclusion) = 26, N(90% power) = 53
+  (C) scaled published error 0.125 dex: N(median) = 26, N(90%) = 53
+  (C) scaled rebuilt error 0.138 dex: N(median) = 32, N(90%) = 65
+  (B) Monte Carlo power: N=20: 0.25, N=30: 0.51, N=40: 0.71, N=50: 0.85, N=60: 0.94, N=70: 0.97, N=80: 0.99, N=90: 0.99, N=100: 1.00, N=120: 1.00, N=140: 1.00, N=160: 1.00, N=180: 1.00, N=200: 1.00
+  (B) N(50% power) = 30, N(90% power) = 56
+(D) the plateau, true 0.073:
+  exclude freeze-out (0.0546): Fisher N = 71; Monte Carlo N(50%) = 72
+  exclude 60 GeV (0.0306): Fisher N = 8; Monte Carlo N(50%) = 13
+  exclude CDM at the floor (0.01): Fisher N = 2; Monte Carlo N(50%) = 7
