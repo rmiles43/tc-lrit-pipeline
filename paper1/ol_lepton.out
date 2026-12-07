@@ -1,0 +1,8 @@
+(1) formation: n = 1.721e-01 GeV^3 (a); m_nu <= 3.6e-04 eV (Lambda_T = 132 TeV)
+(1) formation: n = 1.722e-01 GeV^3 (b); m_nu <= 3.6e-04 eV (Lambda_T = 132 TeV)
+(1) T_D = 160 GeV: n = 1.325e-02 GeV^3 (a); m_nu <= 2.3e-04 eV (Lambda_T = 65 TeV)
+(1) T_D = 160 GeV: n = 1.326e-02 GeV^3 (b); m_nu <= 2.3e-04 eV (Lambda_T = 65 TeV)
+(1) T*: n = 7.391e-03 GeV^3 (a); m_nu <= 2.1e-04 eV (Lambda_T = 55 TeV)
+(1) T*: n = 7.394e-03 GeV^3 (b); m_nu <= 2.1e-04 eV (Lambda_T = 55 TeV)
+(1) Galaxy today: m_nu <= 8.5e-45 eV
+(2) Lambda_W = 1.21e+15 GeV; in equilibrium above T = 2.1e+12 GeV; Gamma/H at T_f = 1.8e-10

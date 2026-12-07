@@ -1,0 +1,10 @@
+m_c = 6.331 GeV, a = 1.828 fm, E_B = 1.84 MeV; K3(threshold) = 5.26e-53 cm^6/s
+  T_dark from the s bath, T_kd = 40 MeV: bound fraction 6.97e-06 (A), 6.98e-06 (B); max Gamma/H 0.001; without dissociation 2.5e-03; T_dark = E_B/25 at bath T = 2.1 MeV; energy released per quantum X E_B/2 = 0.006 keV
+  T_dark from the s bath, T_kd = 120 MeV: bound fraction 7.86e-05 (A), 7.87e-05 (B); max Gamma/H 0.018; without dissociation 3.7e-02; T_dark = E_B/25 at bath T = 3.9 MeV; energy released per quantum X E_B/2 = 0.072 keV
+  variant: T_dark = photon T at T_kd, T_kd = 40 MeV: bound fraction 3.23e-06 (A), 3.23e-06 (B); max Gamma/H 0.001; without dissociation 1.2e-03; T_dark = E_B/25 at bath T = 1.7 MeV; energy released per quantum X E_B/2 = 0.003 keV
+  variant: T_dark = photon T at T_kd, T_kd = 120 MeV: bound fraction 4.93e-05 (A), 4.94e-05 (B); max Gamma/H 0.011; without dissociation 2.4e-02; T_dark = E_B/25 at bath T = 3.5 MeV; energy released per quantum X E_B/2 = 0.045 keV
+  halos: cluster core, n = 1 cm^-3: n = 1.00 cm^-3, fraction bound per Hubble time 4.8e-35 (3 K3 n^2: 7.2e-35); energy per quantum 4.4e-29 eV
+  halos: densest dwarf core, 1 M_sun/pc^3: n = 6.00 cm^-3, fraction bound per Hubble time 1.7e-33 (3 K3 n^2: 2.6e-33); energy per quantum 1.6e-27 eV
+  kicked quanta: 2E_B/3 = 1.23 MeV, v = 5902 km/s
+  free streaming from bath T = 1.8 MeV: 13.8 pc comoving
+  free streaming from bath T = 3.6 MeV: 7.2 pc comoving

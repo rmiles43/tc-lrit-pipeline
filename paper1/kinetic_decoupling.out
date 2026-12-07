@@ -1,0 +1,31 @@
+(i) Bose condensation of the asymmetric gas: n lambda^3 = n (2 pi/(m T_d))^1.5
+    T =     100 GeV  T_d = 100  n lambda^3 = 3.2e-06
+    T =      10 GeV  T_d = 9.31  n lambda^3 = 9.1e-08
+    T =       1 GeV  T_d = 0.833  n lambda^3 = 2.4e-09
+    T =     0.1 GeV  T_d = 0.0786  n lambda^3 = 2.3e-11
+    T =    0.01 GeV  T_d = 0.00671  n lambda^3 = 5.9e-13
+    T =   0.001 GeV  T_d = 0.000671  n lambda^3 = 1.9e-14
+    -> far below the condensation value 2.6 at every epoch while coupled; after kinetic decoupling T_d ~ a^-2,
+       n lambda^3 is constant, so the gas never condenses.
+
+(ii) kinetic decoupling from s
+    m_s =    0 MeV, lam_s = 0.0072: T_kd = 0.0527 MeV (T_d = 0.0252 MeV), k_kd = 715 h/Mpc, M_kd ~ 1.2e+03 M_sun
+    m_s =    0 MeV, lam_s = 0.0102: T_kd = 0.0373 MeV (T_d = 0.0178 MeV), k_kd = 506 h/Mpc, M_kd ~ 3.5e+03 M_sun
+    m_s =  500 MeV, lam_s = 0.0072: T_kd = 39.4 MeV (T_d = 26.4 MeV), k_kd = 6.83e+05 h/Mpc, M_kd ~ 1.4e-06 M_sun
+    m_s =  500 MeV, lam_s = 0.0102: T_kd = 38 MeV (T_d = 25.5 MeV), k_kd = 6.59e+05 h/Mpc, M_kd ~ 1.6e-06 M_sun
+    m_s = 1000 MeV, lam_s = 0.0072: T_kd = 73.5 MeV (T_d = 49.3 MeV), k_kd = 1.27e+06 h/Mpc, M_kd ~ 2.2e-07 M_sun
+    m_s = 1000 MeV, lam_s = 0.0102: T_kd = 71 MeV (T_d = 47.7 MeV), k_kd = 1.23e+06 h/Mpc, M_kd ~ 2.4e-07 M_sun
+    m_s = 2000 MeV, lam_s = 0.0074: T_kd = 117 MeV (T_d = 91.8 MeV), k_kd = 2.19e+06 h/Mpc, M_kd ~ 4.3e-08 M_sun
+    m_s = 2000 MeV, lam_s = 0.0104: T_kd = 113 MeV (T_d = 89 MeV), k_kd = 2.13e+06 h/Mpc, M_kd ~ 4.7e-08 M_sun
+    Lyman-alpha reaches k_hm ~ 66 h/Mpc; the half-mode scale of an acoustic cut-off lies a factor of a few below k_kd.
+
+(iii) Delta N_eff of a massless s
+    without the annihilation heating: 0.027;  with Phi Phi* -> ss heating (dark dof 3 -> 1): 0.116
+
+(iv) thermal w = T_dark/m of the gas from kinetic decoupling on (T_dark ~ a^-2)
+    m_s =  500 MeV, T_kd =  39.4 MeV: at decoupling 4.2e-03; a = 1e-4 7.6e-18; recombination 9.0e-20
+    m_s =  500 MeV, T_kd =  38.0 MeV: at decoupling 4.0e-03; a = 1e-4 7.8e-18; recombination 9.3e-20
+    m_s = 1000 MeV, T_kd =  73.5 MeV: at decoupling 7.8e-03; a = 1e-4 4.1e-18; recombination 4.8e-20
+    m_s = 1000 MeV, T_kd =  71.0 MeV: at decoupling 7.5e-03; a = 1e-4 4.2e-18; recombination 5.0e-20
+    m_s = 2000 MeV, T_kd = 116.9 MeV: at decoupling 1.5e-02; a = 1e-4 2.2e-18; recombination 2.6e-20
+    m_s = 2000 MeV, T_kd = 113.3 MeV: at decoupling 1.4e-02; a = 1e-4 2.2e-18; recombination 2.7e-20

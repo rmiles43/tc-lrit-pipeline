@@ -1,0 +1,16 @@
+(1) Y_eta = n_c/s = 6.912e-11
+  sigma v = 2.5 x canonical: r_inf = 4.39e-02
+  sigma v = 3.5 x canonical: r_inf = 1.33e-02
+  sigma v = 5.0 x canonical: r_inf = 2.38e-03
+(2) injection at recombination, f_eff = 0.5: Planck bound 3.2e-28 cm^3 s^-1 GeV^-1
+  2.5 x canonical: 4.77e-28 -> excluded
+  3.5 x canonical: 2.14e-28 -> allowed
+  5.0 x canonical: 5.61e-29 -> allowed
+(3) n_s/s = 7.80e-03
+  tau = 1e-03 s (T = 27.2 MeV), m_s = 0.5 GeV: rho_s/rho_rad = 0.19; entropy release 1.14 (instantaneous), 1.13 (integrated)
+  tau = 1e-03 s (T = 27.2 MeV), m_s = 2.0 GeV: rho_s/rho_rad = 0.77; entropy release 1.53 (instantaneous), 1.52 (integrated)
+  tau = 1e-02 s (T = 8.6 MeV), m_s = 0.5 GeV: rho_s/rho_rad = 0.61; entropy release 1.43 (instantaneous), 1.41 (integrated)
+  tau = 1e-02 s (T = 8.6 MeV), m_s = 2.0 GeV: rho_s/rho_rad = 2.42; entropy release 2.52 (instantaneous), 2.70 (integrated)
+(4) tau = 0.01 s at T = 8.6 MeV
+  m_s = 0.5 GeV: s -> mu mu gives tau <= 0.01 s for theta >= 1.6e-07
+  m_s = 2.0 GeV: s -> mu mu gives tau <= 0.01 s for theta >= 6.8e-08
