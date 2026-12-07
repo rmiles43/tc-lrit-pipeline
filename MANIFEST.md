@@ -122,8 +122,10 @@ annihilation_channel, dimer_check. Superseded: sigma_forecast.py (by ceiling_for
 c2_coherence.py (by transfer_pheno.py; its numbers still agree).
 
 ### Rebuild notes: where the rebuilt scripts do not reproduce the paper exactly
-- Lattice band on the plateau: +/- 0.0005 (paper: +/- 0.001); the band in Figure 4 is at most 1% (paper caption: 2%). The variants in
-  crossover.LATTICE_VARIANTS may be narrower than the lost originals.
+- Lattice band on the plateau: ACCEPTED (author's decision, 2026-12-06). The rebuilt variants in crossover.LATTICE_VARIANTS
+  (T_c = 158-161 GeV, crossover width s = 0.006-0.025, v^2 scale 0.90-0.98, T* = 129.4-134.0 GeV) give +/- 0.0005 on the plateau
+  (crossover_scan.out, 200 GeV) and a Figure 4 band of at most 1.0% (155 GeV). The paper's +/- 0.001 (lattice) and "at most 2%" are
+  kept as conservative bounds that contain the rebuilt values; this rebuild is the record of the lattice systematic.
 - Plateau separations in Section 7 ("about 85 clusters ... 125 ... 25"): not reproduced. The log-space method of the ceiling forecast
   gives 71 (freeze-out), 8-13 (60 GeV) and 2-7 (CDM at the floor); the original method is unknown.
 - Three-body recombination: with T_dark taken equal to the photon temperature at kinetic decoupling (the convention that reproduces
