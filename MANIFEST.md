@@ -269,3 +269,7 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   Window top at lambda_s = 0.020: 3.7e-7 (0.5 GeV), 5.4e-7 (0.6), 7.3e-7 (0.7), 9.6e-7 (0.8), 1e-6 above; lifetime floor
   reproduces 1.6e-7 / 7e-8. Globular-cluster cores at 1e3 GeV/cm^3 would close m_s < ~1 GeV (not adopted).
   `paper1/ns_capture.py`: the first capture estimate (three forms). Paper I text: Section 6, Appendix C, Section 7.
+- `python3 paper1/s_era_growth.py` -> s_era_growth.out (item 5): the s-era growth solvers of kd_relic_b.py (7) run down to
+  k = 0.01 (aH)_dec (1.5e3 h/Mpc): modes entering after the decays are unchanged within the +/-3% matching spread
+  (0.975-1.043, matched at two epochs); (aH)_dec = 4.7e5 h/Mpc (tau = 1e-3 s), 1.5e5 h/Mpc (1e-2 s). Paper I: Appendix C
+  ("The s population"), abstract parenthesis (item 6), Introduction (TC-LRIT described), Erickcek & Sigurdson 2011 added.
