@@ -244,3 +244,11 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
 - Step 2: requirements.txt and environment.yml (Python 3.13, numpy 2.5.3, scipy 1.18.1, matplotlib 3.11.2; CLASS
   optional). external/qlat2.py stays missing: it serves only stability_bounds.py item (2), a TC-LRIT II calculation that
   the script skips cleanly and Paper I does not cite (Paper I uses item (1)).
+- Step 3 (fresh clone): paper1/reproduce.py reruns every Paper I output and figure and compares it with the committed
+  copy. Fixed on the way: figures/make_figs.py I4 read droplet_N.py from .work/p1rev, which setup_paths.sh never built
+  (now from paper1/); rinf_check.py hung on its CMB search, so its committed output had been cut after 4 lines (search
+  removed, it is done by rinf_scan.py and rinf_scan_exact.py); stability_bounds.out held an absolute path; the
+  hand-written rinf_scan_2.0_exact.out is now made by rinf_scan_exact.py; rinf_scan.py prints no timings and checks its
+  saved map by the residual of the entropy equation. Result at 06c130c: 78 of 78 outputs identical (71 text outputs
+  byte for byte from 63 analysis scripts, 7 figures from make_figs.py and flow_I0.py, byte- or pixel-identical).
+- Release: repository github.com/rmiles43/tc-lrit-pipeline, MIT licence (LICENSE, README.md, .zenodo.json).

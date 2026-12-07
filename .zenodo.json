@@ -1,0 +1,9 @@
+{
+  "title": "TC-LRIT pipeline: code and outputs for the TC-LRIT papers I-IV",
+  "upload_type": "software",
+  "description": "Scripts, inputs and committed outputs behind the TC-LRIT papers I-IV. Every number, table and figure in TC-LRIT I is reproduced by paper1/reproduce.py in a fresh clone (see README.md and MANIFEST.md).",
+  "creators": [{"name": "Miles, Robert", "affiliation": "Independent researcher"}],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": ["dark matter", "cosmology", "reproducibility"]
+}
