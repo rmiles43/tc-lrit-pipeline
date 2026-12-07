@@ -1,0 +1,17 @@
+(9) formation and evidence at the new F range
+  F = 1.11: T_f = 363 GeV, kappa = 468, ceiling 0.0743, Lambda_T <= 128 TeV, P(plateau) 0.25, B vs CDM 525 (MC 526); interpolated: (363, 468, 129, 525, 0.0743)
+  F = 1.82: T_f = 308 GeV, kappa = 397, ceiling 0.0740, Lambda_T <= 112 TeV, P(plateau) 0.21, B vs CDM 475 (MC 473); interpolated: (309, 399, 112, 476, 0.074)
+
+(10) free streaming of kicked quanta
+  from photon T = 1.05 MeV: 22.9 pc comoving (old: 7-12 pc from 2.1-3.9 MeV)
+  from photon T = 4.18 MeV: 6.3 pc comoving (old: 7-12 pc from 2.1-3.9 MeV)
+
+(11) n lambda^3 of the gas
+  m_s = 0.5 GeV, s decoupling at 350 MeV: T = 50 MeV, T_dark = 10.6 MeV, n lambda^3 = 3.7e-11
+  m_s = 0.5 GeV, s decoupling at 350 MeV: T = 3 MeV, T_dark = 0.0383 MeV, n lambda^3 = 3.7e-11
+  m_s = 0.5 GeV, s decoupling at 200 MeV: T = 50 MeV, T_dark = 14.3 MeV, n lambda^3 = 2.4e-11
+  m_s = 0.5 GeV, s decoupling at 200 MeV: T = 3 MeV, T_dark = 0.0514 MeV, n lambda^3 = 2.4e-11
+  m_s = 2.0 GeV, s decoupling at 200 MeV: T = 50 MeV, T_dark = 10.5 MeV, n lambda^3 = 3.7e-11
+  m_s = 2.0 GeV, s decoupling at 200 MeV: T = 3 MeV, T_dark = 0.0378 MeV, n lambda^3 = 3.7e-11
+  m_s = 2.0 GeV, s decoupling at 66 MeV: T = 50 MeV, T_dark = 168 MeV, n lambda^3 = 5.8e-13
+  m_s = 2.0 GeV, s decoupling at 66 MeV: T = 3 MeV, T_dark = 0.606 MeV, n lambda^3 = 5.8e-13

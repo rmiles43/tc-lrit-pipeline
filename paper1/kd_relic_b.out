@@ -1,0 +1,33 @@
+(5) entropy release with the computed n_s/s
+  tau = 1e-03 s, m_s = 0.5 GeV: rho_s/rho_rad at decay = 0.16 (was 0.19); F = 1.12 (instantaneous), 1.11 (integrated)
+  tau = 1e-03 s, m_s = 2.0 GeV: rho_s/rho_rad at decay = 0.37 (was 0.77); F = 1.27 (instantaneous), 1.25 (integrated)
+  tau = 1e-02 s, m_s = 0.5 GeV: rho_s/rho_rad at decay = 0.51 (was 0.61); F = 1.37 (instantaneous), 1.35 (integrated)
+  tau = 1e-02 s, m_s = 2.0 GeV: rho_s/rho_rad at decay = 1.19 (was 2.42); F = 1.80 (instantaneous), 1.82 (integrated)
+  F = 1.11-1.82: T_f (GeV) 309-363  (F = 1.1-2.5: 277-364)
+  F = 1.11-1.82: kappa 399-468  (F = 1.1-2.5: 357-469)
+  F = 1.11-1.82: top of the Lambda_T range (TeV) 112-129  (F = 1.1-2.5: 103-129)
+  F = 1.11-1.82: Bayes factor vs CDM 476-525  (F = 1.1-2.5: 440-526)
+  check: T_f = 376 F^(-1/3): 308-363 GeV; kappa = 485 F^(-1/3): 397-468
+
+(6) three-body recombination with the new dark temperature (sigma v = 3.5 x canonical)
+  m_s = 0.5 GeV, T_eff A: bound fraction 9.83e-05 (A), 9.85e-05 (B); max Gamma/H 0.023; without dissociation 4.1e-02; T_dark = E_B/25 at photon T = 4.16 MeV (old 2.1-3.9 MeV)
+  m_s = 0.5 GeV, T_eff B: bound fraction 5.57e-05 (A), 5.58e-05 (B); max Gamma/H 0.012; without dissociation 2.5e-02; T_dark = E_B/25 at photon T = 3.59 MeV (old 2.1-3.9 MeV)
+  m_s = 2.0 GeV, T_eff A: bound fraction 1.00e-04 (A), 1.01e-04 (B); max Gamma/H 0.024; without dissociation 4.2e-02; T_dark = E_B/25 at photon T = 4.18 MeV (old 2.1-3.9 MeV)
+  m_s = 2.0 GeV, T_eff B: bound fraction 4.76e-07 (A), 4.77e-07 (B); max Gamma/H 0.000; without dissociation 1.8e-04; T_dark = E_B/25 at photon T = 1.05 MeV (old 2.1-3.9 MeV)
+  old (three_body.out, s-bath convention): bound fraction 7e-6 to 8e-5, Gamma/H <= 0.018
+
+(7) growth through the s era: quanta held to s until T_kd (joint) against separate fluids; boost of the growing mode
+  tau = 1e-03 s, m_s = 0.5 GeV (R = 0.16, F = 1.11, horizon at T_kd: k = 0.30 (aH)_dec): k = 0.1: 1.00 (joint), 1.00 (separate), 0.98 (joint, matched twice as late); k = 0.3: 1.00 (joint), 1.00 (separate), 0.97 (joint, matched twice as late); k = 1.0: 1.00 (joint), 1.02 (separate), 0.98 (joint, matched twice as late); k = 3.0: 0.82 (joint), 0.99 (separate), 0.82 (joint, matched twice as late)
+  tau = 1e-03 s, m_s = 2.0 GeV (R = 0.37, F = 1.25, horizon at T_kd: k = 0.30 (aH)_dec): k = 0.1: 1.06 (joint), 1.06 (separate), 1.01 (joint, matched twice as late); k = 0.3: 1.06 (joint), 1.06 (separate), 1.01 (joint, matched twice as late); k = 1.0: 1.00 (joint), 1.00 (separate), 1.00 (joint, matched twice as late); k = 3.0: 0.98 (joint), 1.03 (separate), 0.98 (joint, matched twice as late)
+  tau = 1e-02 s, m_s = 0.5 GeV (R = 0.51, F = 1.35, horizon at T_kd: k = 0.33 (aH)_dec): k = 0.1: 1.00 (joint), 1.00 (separate), 1.00 (joint, matched twice as late); k = 0.3: 1.00 (joint), 1.00 (separate), 1.00 (joint, matched twice as late); k = 1.0: 0.99 (joint), 1.00 (separate), 1.00 (joint, matched twice as late); k = 3.0: 1.04 (joint), 1.05 (separate), 1.03 (joint, matched twice as late)
+  tau = 1e-02 s, m_s = 2.0 GeV (R = 1.19, F = 1.81, horizon at T_kd: k = 0.33 (aH)_dec): k = 0.1: 1.04 (joint), 1.04 (separate), 0.99 (joint, matched twice as late); k = 0.3: 1.04 (joint), 1.04 (separate), 0.99 (joint, matched twice as late); k = 1.0: 1.01 (joint), 1.01 (separate), 1.01 (joint, matched twice as late); k = 3.0: 1.09 (joint), 1.09 (separate), 1.09 (joint, matched twice as late)
+
+(8) cut-off from free streaming of the quanta after T_kd (T_eff A and B)
+  tau = 1e-03 s, m_s = 0.5 GeV, T_eff A: k_fs = 8.2e+05 h/Mpc (= 1.73 (aH)_dec), M_fs = 2.6e-05 M_sun; horizon at T_kd k = 1.4e+05 h/Mpc, M = 1.6e-04 M_sun
+  tau = 1e-03 s, m_s = 0.5 GeV, T_eff B: k_fs = 7.1e+05 h/Mpc (= 1.50 (aH)_dec), M_fs = 4.0e-05 M_sun; horizon at T_kd k = 1.4e+05 h/Mpc, M = 1.6e-04 M_sun
+  tau = 1e-03 s, m_s = 2.0 GeV, T_eff A: k_fs = 8.2e+05 h/Mpc (= 1.74 (aH)_dec), M_fs = 2.5e-05 M_sun; horizon at T_kd k = 1.4e+05 h/Mpc, M = 1.6e-04 M_sun
+  tau = 1e-03 s, m_s = 2.0 GeV, T_eff B: k_fs = 2.1e+05 h/Mpc (= 0.44 (aH)_dec), M_fs = 1.6e-03 M_sun; horizon at T_kd k = 1.4e+05 h/Mpc, M = 1.6e-04 M_sun
+  tau = 1e-02 s, m_s = 0.5 GeV, T_eff A: k_fs = 8.8e+05 h/Mpc (= 5.90 (aH)_dec), M_fs = 2.1e-05 M_sun; horizon at T_kd k = 5.0e+04 h/Mpc, M = 3.7e-03 M_sun
+  tau = 1e-02 s, m_s = 0.5 GeV, T_eff B: k_fs = 7.6e+05 h/Mpc (= 5.09 (aH)_dec), M_fs = 3.2e-05 M_sun; horizon at T_kd k = 5.0e+04 h/Mpc, M = 3.7e-03 M_sun
+  tau = 1e-02 s, m_s = 2.0 GeV, T_eff A: k_fs = 8.8e+05 h/Mpc (= 5.93 (aH)_dec), M_fs = 2.0e-05 M_sun; horizon at T_kd k = 4.9e+04 h/Mpc, M = 3.8e-03 M_sun
+  tau = 1e-02 s, m_s = 2.0 GeV, T_eff B: k_fs = 2.2e+05 h/Mpc (= 1.48 (aH)_dec), M_fs = 1.3e-03 M_sun; horizon at T_kd k = 4.9e+04 h/Mpc, M = 3.8e-03 M_sun

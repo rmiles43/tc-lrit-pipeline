@@ -179,3 +179,22 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   2018); cascade final states weaken dwarf and positron limits further (Elor et al. 2016). Margin: CMB factor 1.5-5.7.
   Not computed: the model's own cascade photon/positron spectra; the muon-channel positrons (< 3 GeV) lie in the
   solar-modulated range. Appendix C sentence replaced ("no detectable annihilation signal" -> margins above).
+
+## Round 19 (2026-12-07): the relic s population (referee item 1)
+- kinetic_decoupling.py used s in chemical equilibrium (Boltzmann-suppressed below T_dark ~ m_s), against Appendix C's
+  fixed s number. kd_relic.py, kd_relic_b.py, kd_relic_c.py (with r18lib.gr_run_joint) redo the history:
+  - n_s/s = 6.6e-3 (m_s 0.5), 5.4e-3 (1), 3.8e-3 (2 GeV), not the relativistic 7.8e-3; instantaneous and Boltzmann
+    freeze-out agree to 13% (the Boltzmann solve must start near freeze-out: started at rate ~1e9 H it stalls).
+  - Phi stays coupled to s until s decays: gamma/H ~ 1e6-1e7 at 60 MeV; T_kd = 7.2-8.1 MeV (tau 1e-3 s), 2.4-2.9 MeV
+    (1e-2 s); Chapman-Cowling and Monte Carlo drag agree to 10-20%.
+  - Cut-off 2e-5 to 4e-3 M_sun (k 5e4-9e5 h/Mpc), horizon mass at T_kd and Phi free streaming; w 5e-5-4e-3 at T_kd,
+    2e-17-2e-16 at a = 1e-4, 2e-19-2e-18 at recombination.
+  - F = 1.1-1.8 (instantaneous and integrated agree to 2%); exact round17 calculation at F = 1.11, 1.82: T_f 308-363 GeV,
+    kappa 397-468, ceiling 0.0740-0.0743, Lambda_T top 112-128 TeV, B vs CDM 475-525.
+  - Three-body bound fraction 5e-7 to 1.0e-4 (two integrators agree), Gamma/H <= 0.024; kicked quanta 6-23 pc.
+  - Growth through the s era 0.97-1.09 on all scales above the cut-off (joint and separate fluids agree; a match at
+    a = 150 a_dec for k = 0.1 gave 1.24, unconverged). Supersedes round 18's boost of 1.8-2.2.
+  Paper I updated (abstract, Sections 2, 4, 5, 6, 8, Appendices A, C, status and code tables).
+- Open: relic_and_s.py's dark-bath temperature omits the Phi Phi* -> ss heating (3 dof -> 1); with it r_inf rises
+  ~7x and the CMB margin at 3.5-5 x canonical falls below 1 (rinf_check.py, m_s = 0.5 GeV; heated-bath limit and an
+  analytic freeze-out estimate agree). Not yet in the paper; minimum sigma v pending.
