@@ -6,7 +6,8 @@ Dimers need (i) T_dark below E_B and (ii) a formation process faster than H:
   two-body capture with emission of an s pair through |Phi|^2 s^2, bounded by the annihilation sigma v.
 Coupling-free reading: the condensate at formation has n a^3 >> 1."""
 import numpy as np
-e=np.e; mu=2/e; m=5.03; a=216/(4*np.pi*mu**4*m); EB=1/(m*a**2); C=200.
+import os as _o2, sys as _s2; _s2.path.insert(0,_o2.path.dirname(_o2.path.abspath(__file__))); import params as P
+e=np.e; mu=2/e; m=P.MC; a=216/(4*np.pi*mu**4*m); EB=1/(m*a**2); C=200.
 MPl=1.2209e19
 def gstar(T):
     for Tl,g in ((80,106.75),(4.2,86.25),(1.2,75.75),(0.2,61.75),(0.1,17.25),(5e-4,10.75)):
@@ -26,4 +27,4 @@ for T in (10,1,0.1,0.01,1e-3,1e-4,1e-5,1e-6):
 # halos today
 for lab,rho,v in (("Milky Way halo",0.4,220.),("cluster core",1e3,1000.)):
     n=rho/m*(1.9733e-14)**3; print(f"{lab}: K3 n^2 = {C*a**4/m*n**2:.0e} GeV = {C*a**4/m*n**2*1.519e24*3.156e7*1.38e10:.0e} per Hubble time; k a = {m*v/3e5/2*a:.3f}")
-nf=0.617**3/e; print(f"coupling-free reading: n a^3 at formation = {nf*a**3:.0f}; K3 n^2 = {C*a**4/m*nf**2:.0e} GeV vs H(277 GeV) = {H(277):.0e} GeV")
+nf=P.M**3/e; print(f"coupling-free reading: n a^3 at formation = {nf*a**3:.0f}; K3 n^2 = {C*a**4/m*nf**2:.0e} GeV vs H(T_f) = {H(P.TF):.0e} GeV")

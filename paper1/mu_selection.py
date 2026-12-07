@@ -1,6 +1,7 @@
 """Paper I revision: can mu be an integration constant, and how precisely must mu = 2/e hold?"""
 import numpy as np
-hbarc=1.9733e-16; M=0.617; D0=3*np.e
+import os as _o2, sys as _s2; _s2.path.insert(0,_o2.path.dirname(_o2.path.abspath(__file__))); import params as P
+hbarc=1.9733e-16; M=P.M; D0=3*np.e
 n_b0=0.2515*hbarc**3          # baryons per m^3 -> GeV^3 (Planck 2018: n_b = 0.2515 m^-3)
 m_c=D0*M; rho_L=0.685*8.098e-47*0.674**2
 print(f"n_b today = {n_b0:.2e} GeV^3, m_c = {m_c:.2f} GeV, rho_Lambda = {rho_L:.2e} GeV^4")

@@ -1,7 +1,8 @@
 """Paper I revision: where the P(X) fluid applies, higher-derivative terms, fragmentation barrier for mu < 2/e."""
 import numpy as np
+import os as _o2, sys as _s2; _s2.path.insert(0,_o2.path.dirname(_o2.path.abspath(__file__))); import params as P
 hbarc=1.9733e-16  # GeV m
-M=0.617; D0=3*np.e; Mpl=2.435e18  # reduced Planck mass, GeV
+M=P.M; D0=3*np.e; Mpl=2.435e18  # reduced Planck mass, GeV
 rho_crit=8.098e-47*0.674**2; rho_c0=0.264*rho_crit  # GeV^4
 print(f"rho_c today = {rho_c0:.2e} GeV^4")
 def sc(rho,cs2):

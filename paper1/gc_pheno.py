@@ -5,6 +5,7 @@
     Check numerically on a periodic triangular patch: random smooth D field -> ln Z minus sum of local terms = 0.
 (b) GC numbers: alpha_eff = c1 D0^2/6 maps c1 onto the alpha of omega^2 = alpha k^4/M^2 - alpha M^2 k^2/(2 Mpl^2)."""
 import numpy as np
+import os as _o2, sys as _s2; _s2.path.insert(0,_o2.path.dirname(_o2.path.abspath(__file__))); import params as P
 rng=np.random.default_rng(1); L=24
 # triangular lattice on a torus: vertices (i,j); neighbours (1,0),(0,1),(-1,1) and opposites -> 6 outgoing relations each
 X,Y=np.meshgrid(np.arange(L),np.arange(L),indexing='ij')
@@ -26,7 +27,7 @@ print(f"(a) ln Z - sum of local terms: source-owned {lnZ-local:+.2e}; symmetric 
 hbarc=1.9733e-16; Mpl=2.435e18; D0=3*np.e; s2yr=3.156e7
 H0=67.4/3.0857e19; Om,Or=0.315,9.15e-5
 from scipy.optimize import brentq
-for M in (0.617,0.268):
+for M in (P.M,):
   for c1,lab in ((1.0,"c1 = 1"),(1/(16*np.pi**2),"c1 = 1/16pi^2")):
     al=c1*D0**2/6; Lc=Mpl/M**2*hbarc; Tc=Mpl**2/(np.sqrt(al)*M**3)*6.582e-25
     thr=al*M**2/(2*Mpl**2); a_in=(1e-47/thr)**(1/3); z_in=1/a_in-1

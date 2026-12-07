@@ -1,11 +1,11 @@
-n_b today = 1.93e-48 GeV^3, m_c = 5.03 GeV, rho_Lambda = 2.52e-47 GeV^4
-(a) GR: |dmu|/mu < 2.9e-47
-(b) fragmentation at z=   30, kick <    1 km/s: |dmu|/mu < 3.7e-54
-(b) fragmentation at z=  100, kick <    1 km/s: |dmu|/mu < 1.3e-52
-(b) fragmentation at z= 1200, kick <    1 km/s: |dmu|/mu < 2.2e-49
-(b) fragmentation at z=   30, kick <   30 km/s: |dmu|/mu < 3.3e-51
-(b) fragmentation at z=  100, kick <   30 km/s: |dmu|/mu < 1.2e-49
-(b) fragmentation at z= 1200, kick <   30 km/s: |dmu|/mu < 1.9e-46
+n_b today = 1.93e-48 GeV^3, m_c = 6.33 GeV, rho_Lambda = 2.52e-47 GeV^4
+(a) GR: |dmu|/mu < 1.2e-47
+(b) fragmentation at z=   30, kick <    1 km/s: |dmu|/mu < 1.9e-54
+(b) fragmentation at z=  100, kick <    1 km/s: |dmu|/mu < 6.4e-53
+(b) fragmentation at z= 1200, kick <    1 km/s: |dmu|/mu < 1.1e-49
+(b) fragmentation at z=   30, kick <   30 km/s: |dmu|/mu < 1.7e-51
+(b) fragmentation at z=  100, kick <   30 km/s: |dmu|/mu < 5.8e-50
+(b) fragmentation at z= 1200, kick <   30 km/s: |dmu|/mu < 9.7e-47
 mu=0.72: D*=8.333, D_s=10.190
 mu=0.73: D*=8.219, D_s=9.293
 mu=0.7358: D*=8.154, D_s=8.155

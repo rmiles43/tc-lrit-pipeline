@@ -38,7 +38,8 @@ for _ in range(40):
     else: hi=m
 print(f"(8) f_c = {lo:.4f}")
 # (9) gravitational decoherence: only differential effects across one lattice spacing l = hbar c/M matter
-hbarc=1.9733e-16; M=0.617; l=hbarc/M; c=2.998e8; G=6.674e-11
+import sys; sys.path.insert(0,_os.path.dirname(_os.path.abspath(__file__))); import params as P
+hbarc=1.9733e-16; M=P.M; l=hbarc/M; c=2.998e8; G=6.674e-11
 print(f"(9) l = {l:.2e} m")
 for lab,g,r in (("Milky Way halo",2e-10,8e20),("Earth's surface",9.8,6.4e6),("neutron-star surface",1e12,1.2e4)):
     grad=l*g/c**2              # phase difference per tick across one spacing, static (gauge-removable)

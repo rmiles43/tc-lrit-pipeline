@@ -7,7 +7,8 @@
 (2) Minimal annihilation channel for the symmetric Phi Phi* component: a real scalar s, Z2-odd (s -> -s), with
     V > (lam_s/2)|Phi|^2 s^2.  Z2 forbids a Phi*Phi s vertex, so there is no Yukawa exchange in Phi Phi -> Phi Phi at tree level."""
 import numpy as np
-e=np.e; mu=2/e; m=5.03; hbarc=0.19733e-13; GeVg=1.783e-24
+import os as _o2, sys as _s2; _s2.path.insert(0,_o2.path.dirname(_o2.path.abspath(__file__))); import params as P
+e=np.e; mu=2/e; m=P.MC; hbarc=0.19733e-13; GeVg=1.783e-24
 a=216/(4*np.pi*mu**4*m)                     # GeV^-1
 for lab,s in (("4 pi a^2 (distinguishable; wrong here)",4*np.pi*a**2),("8 pi a^2 (identical bosons, per pair; used)",8*np.pi*a**2),("16 pi a^2 (full sphere, no 1/2; wrong)",16*np.pi*a**2)):
     print(f"(1) {lab}: sigma/m = {s*hbarc**2/(m*GeVg):.3f} cm2/g")

@@ -4,8 +4,9 @@ normalised so that Gamma_T = H at the decoupling temperature T_D.  Each transfer
 classically, so the incoherent fraction per tick is p = (charges per element) * Gamma_T * tau, tau = hbar/M.
 At formation the plate holds q_max = M^3/e, i.e. 1/e charges per element (Section 6).  Tolerance f_c = 0.019 (Section 4)."""
 import numpy as np
+import os as _o2, sys as _s2; _s2.path.insert(0,_o2.path.dirname(_o2.path.abspath(__file__))); import params as P
 from scipy.optimize import brentq
-MPl=1.2209e19; M=0.617; Tf=277.0; fc=0.019; per_el=1/np.e
+MPl=1.2209e19; M=P.M; Tf=P.TF; fc=0.019; per_el=1/np.e
 def gstar(T):  # Standard Model effective dof, piecewise
     for Tlim,g in ((173,106.75),(80,96.25),(4.2,86.25),(1.2,75.75),(0.2,61.75),(0.1,17.25)):
         if T>=Tlim: return g

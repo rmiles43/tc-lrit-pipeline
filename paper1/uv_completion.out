@@ -1,13 +1,13 @@
 (1) u(D) increasing on [D*, D_c): True; u_max at D_c = 16.310 (12/mu = 16.310)
-(1) V(u=0) = 0.00e+00 GeV^4 (= -P(D*), zero at mu = 2/e); V'(0) = m^2 = 25.329 GeV^2 -> m = 5.033 GeV vs D*M = 5.032
+(1) V(u=0) = 0.00e+00 GeV^4 (= -P(D*), zero at mu = 2/e); V'(0) = m^2 = 40.098 GeV^2 -> m = 6.332 GeV vs D*M = 6.331
 (1) V''(u) > 0 on the branch: True; V''(0) = 2966.8 GeV^0
-(1) contact coupling g = 30.94 GeV^-2 (analytic 6/(mu^2 M^2) = 29.11)
-(1) m = 5.03 GeV, mu = 0.736: scattering length a = 2.30 fm, sigma = 8 pi a^2 = 1.33e-24 cm^2, sigma/m = 0.148 cm^2/g
-(1) m = 5.03 GeV, mu = 0.680: scattering length a = 3.15 fm, sigma = 8 pi a^2 = 2.50e-24 cm^2, sigma/m = 0.279 cm^2/g
-(1) m = 5.03 GeV, mu = 0.600: scattering length a = 5.20 fm, sigma = 8 pi a^2 = 6.80e-24 cm^2, sigma/m = 0.759 cm^2/g
-(1) m = 5.03 GeV, mu = 0.541: scattering length a = 7.85 fm, sigma = 8 pi a^2 = 1.55e-23 cm^2, sigma/m = 1.728 cm^2/g
+(1) contact coupling g = 19.54 GeV^-2 (analytic 6/(mu^2 M^2) = 18.39)
+(1) m = 6.33 GeV, mu = 0.736: scattering length a = 1.83 fm, sigma = 8 pi a^2 = 8.40e-25 cm^2, sigma/m = 0.074 cm^2/g
+(1) m = 6.33 GeV, mu = 0.680: scattering length a = 2.51 fm, sigma = 8 pi a^2 = 1.58e-24 cm^2, sigma/m = 0.140 cm^2/g
+(1) m = 6.33 GeV, mu = 0.600: scattering length a = 4.13 fm, sigma = 8 pi a^2 = 4.30e-24 cm^2, sigma/m = 0.381 cm^2/g
+(1) m = 6.33 GeV, mu = 0.541: scattering length a = 6.24 fm, sigma = 8 pi a^2 = 9.78e-24 cm^2, sigma/m = 0.867 cm^2/g
 (1) contact limit check at v = 1000 km/s: k a = 0.334 (<< 1: velocity-independent)
-(4) generic UV correction to P(D0): M^4/16pi^2 = 9.2e-04 GeV^4 = 4e+43 rho_Lambda;  with m^4/16pi^2: 2e+47 rho_Lambda
+(4) generic UV correction to P(D0): M^4/16pi^2 = 2.3e-03 GeV^4 = 9e+43 rho_Lambda;  with m^4/16pi^2: 4e+47 rho_Lambda
 (4) IR phonon loop, cutoff at strong coupling: dP ~ rho c_s^2/4pi = 1.0e-70 GeV^4 = 4e-24 rho_Lambda (small-scale bound); vanishes at the attractor
 (4) IR phonon loop, cutoff at strong coupling: dP ~ rho c_s^2/4pi = 7.7e-96 GeV^4 = 3e-49 rho_Lambda (formation model); vanishes at the attractor
-(1) sigma/m at v_rel = 1458 km/s (Andrade et al. 2022 clusters): 0.145 cm2/g; bound 0.13 needs mu > 0.746
+(1) sigma/m at 50 km/s: 0.0744; at v_rel = 1460 km/s (cluster cores): 0.0729 cm2/g; Andrade et al. 95% limit 0.13 needs mu > 0.683

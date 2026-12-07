@@ -7,6 +7,7 @@ def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _
     return p
 WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np, os
+import os as _o2, sys as _s2; _s2.path.insert(0,_o2.path.dirname(_o2.path.abspath(__file__))); import params as P
 from scipy.optimize import brentq
 here=os.path.dirname(os.path.abspath(__file__))
 src=os.path.join(here,'../paper3/a0/tm.py')
@@ -34,7 +35,7 @@ exec(open(os.path.join(here,'droplet_N.py')).read().split('for mu,lab in')[0])
 for g in (0.5,1.0,2.0):
     for s_ in (17.41,18.71):
         sg=g*s_; Ns=np.logspace(2,7,501); ok=[N for N in Ns if not drop(N,2/e,sg)[4]]
-        print(f"(3) g={g}, s={s_}: N_min = {ok[0]:.1e}  (min mass {5.03*ok[0]/1e3:.0f} TeV)")
+        print(f"(3) g={g}, s={s_}: N_min = {ok[0]:.1e}  (min mass {P.MC*ok[0]/1e3:.0f} TeV)")
 # (4) merging: Gamma t = rho (sigma/m) v t
 yr=3.156e7; tH=13.8e9*yr
 for lab,rho,v,t in (("MW halo today",0.4*1.783e-24,2.2e7,tH),
@@ -43,10 +44,10 @@ for lab,rho,v,t in (("MW halo today",0.4*1.783e-24,2.2e7,tH),
     for sm in (7e-5,1e-6):
         print(f"(4) {lab:24s} sigma/m={sm:.0e}: collisions per droplet = {rho*sm*v*t:.1e}")
 Msun=1.116e57
-print(f"(4) mass ceiling 1e-11 Msun = {1e-11*Msun:.1e} GeV -> N_max = {1e-11*Msun/5.03:.1e}")
+print(f"(4) mass ceiling 1e-11 Msun = {1e-11*Msun:.1e} GeV -> N_max = {1e-11*Msun/P.MC:.1e}")
 # fragmentation-scale estimate: GC instability length ~ 1 km at z ~ 1200
 nb0=0.2515
 for L,z in ((1e3,1200),(1e3,100)):
-    N=nb0*(1+z)**3*L**3; print(f"(4) fragment of size {L:.0e} m at z={z}: N = {N:.1e}, mass {N*5.03*1.783e-24:.1e} g")
-z=50; Lmax=(1e-11*Msun/5.03/(nb0*(1+z)**3))**(1/3)
+    N=nb0*(1+z)**3*L**3; print(f"(4) fragment of size {L:.0e} m at z={z}: N = {N:.1e}, mass {N*P.MC*1.783e-24:.1e} g")
+z=50; Lmax=(1e-11*Msun/P.MC/(nb0*(1+z)**3))**(1/3)
 print(f"(4) a fragment reaches the ceiling only if it gathers charge from L = {Lmax:.1e} m = {Lmax/1.496e11:.0f} AU (z=50)")

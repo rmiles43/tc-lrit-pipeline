@@ -1,11 +1,13 @@
-Dwarf cores (preferred value)          v_rel=   50 km/s  ka=0.005  sigma/m=0.148 cm2/g   data: ~1-2 (preferred)  [Kaplinghat, Tulin & Yu 2016; Elbert et al. 2015]
-Galaxy groups, Jeans + lensing         v_rel= 1150 km/s  ka=0.112  sigma/m=0.147 cm2/g   data: 0.5 +/- 0.2 (measured)  [Sagunski et al. 2021]
-Cluster strong lensing, 8 clusters     v_rel= 1458 km/s  ka=0.143  sigma/m=0.145 cm2/g   data: < 0.13 (95%)  [Andrade et al. 2022]
-Relaxed clusters, Jeans + lensing      v_rel= 1500 km/s  ka=0.147  sigma/m=0.145 cm2/g   data: < 0.35 (95%)  [Sagunski et al. 2021]
-Cluster and galaxy halo shapes         v_rel= 1000 km/s  ka=0.098  sigma/m=0.147 cm2/g   data: ~< 1  [Peter et al. 2013]
-Bullet Cluster, mass-to-light          v_rel= 4700 km/s  ka=0.459  sigma/m=0.123 cm2/g   data: < 0.7 (68%)  [Randall et al. 2008]
-72 merging subclusters                 v_rel= 3000 km/s  ka=0.293  sigma/m=0.137 cm2/g   data: < 0.47 (95%); < ~2 after revision  [Harvey et al. 2015; Wittman et al. 2018]
-mu needed for 0.13 at 1458 km/s: 0.7463
-C2 as stated (n_c = n_b)                             r=1.000 m_c=5.03 GeV  sigma/m(1458)=0.145  M=617 MeV  T_f=277 GeV
-charge = B at T_f, then sphalerons (28/79)/(12/37)   r=1.093 m_c=4.60 GeV  sigma/m(1458)=0.190  M=565 MeV  T_f=246 GeV
-charge = B - L                                       r=3.083 m_c=1.63 GeV  sigma/m(1458)=4.263  M=200 MeV  T_f=62 GeV
+Dwarf and LSB cores (Kaplinghat, Tulin & Yu 2016)          v_rel =    50 km/s  ka = 0.005  sigma/m = 0.0744 cm2/g
+Groups, X-ray shapes (Gopika & Desai 2023)                 v_rel =   500 km/s  ka = 0.049  sigma/m = 0.0742 cm2/g
+Cluster and galaxy halo shapes (Peter et al. 2013)         v_rel =  1000 km/s  ka = 0.098  sigma/m = 0.0737 cm2/g
+X-COP density profiles (Eckert et al. 2022)                v_rel =  1000 km/s  ka = 0.098  sigma/m = 0.0737 cm2/g
+Galaxy groups, Jeans and lensing (Sagunski et al. 2021)    v_rel =  1150 km/s  ka = 0.112  sigma/m = 0.0735 cm2/g
+Cluster strong lensing (Andrade et al. 2022)               v_rel =  1460 km/s  ka = 0.143  sigma/m = 0.0729 cm2/g
+Relaxed clusters, Jeans and lensing (Sagunski et al. 2021) v_rel =  1500 km/s  ka = 0.147  sigma/m = 0.0729 cm2/g
+MACS J0138 (O'Donnell et al. 2026), upper speed            v_rel =  2090 km/s  ka = 0.204  sigma/m = 0.0714 cm2/g
+Bullet Cluster (Randall et al. 2008)                       v_rel =  4700 km/s  ka = 0.459  sigma/m = 0.0615 cm2/g
+plateau                                  n_c/n_b = 0.795  m_c = 6.33 GeV  sigma/m(1460) = 0.0729  M = 776 MeV
+decoupling at sphaleron freeze-out       n_c/n_b = 0.722  m_c = 6.97 GeV  sigma/m(1460) = 0.0546  M = 855 MeV
+decoupling at T_D = 60 GeV               n_c/n_b = 0.596  m_c = 8.45 GeV  sigma/m(1460) = 0.0307  M = 1036 MeV
+no transfer (illustrative, if unbound)   n_c/n_b = 1.027  m_c = 4.90 GeV  sigma/m(1460) = 0.1572  M = 601 MeV

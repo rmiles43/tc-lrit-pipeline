@@ -98,3 +98,43 @@ Figures I0 (phase diagram, Fig. 1) and I4 (droplet energy per charge, Fig. 4): `
 `python3 paper1/droplet_budget.py` → wall energy per charge of a droplet vs the flow kinetic energy at shell crossing; walls affordable only above N ≈ 10³⁰ (1000 km/s) to 10⁵⁹ (1 km/s) (Paper I Section 7, "Why bound droplets do not form"; wall cost and Figure A1 now in TC-LRIT III, Appendix A).
 `python3 paper1/sigma_table.py` → σ/m of the scalar realization at each data set's velocity (dwarfs, groups, clusters, mergers) and under the three readings of C2 (Paper I Sections 6–7).
 `cd paper1/smallscale && python3 lyman_alpha.py` → half-mode wavenumber k_hm and thermal-relic-equivalent mass vs δD/D₀; Lyman-α bounds δD/D₀ < 3.2 × 10⁻²² (3.1 keV) and < 4.1 × 10⁻²³ (5.7 keV) (Paper I Section 5).
+
+## Paper I rebuild (2026-12-06, after the loss of the workspace)
+The Paper I scripts written after this archive's MANIFEST date were lost and are rebuilt here from the paper's text
+and the record of the session, each checked against the numbers in the current Paper I. Shared inputs are in
+`paper1/params.py` (n_c/n_b = 0.795, m_c = 6.331 GeV, M = 776.3 MeV, kappa = 484.4, T_f = 376.1 GeV). Run from
+`paper1/` after `../setup_paths.sh`; each writes the `.out` shown.
+- `python3 crossover.py` → equilibrium through the crossover with the lattice v(T); checks 28/79, 12/37, 0.345; Section 6 table.
+- `python3 crossover_scan.py` → crossover_scan.txt (n_c/n_b, sigma/m, lattice band vs T_D); plateau; sigma/m = 0.055 at T_D = 132 GeV.
+- `python3 joint_fit.py`, `python3 andrade_rebuild.py` → two-quantile limits; Andrade et al. rebuilt (-1.086 +/- 0.138, eps 0.26).
+- `python3 discrete_models.py` → Section 7 table and Appendix H rows (baseline with Adhikari et al., 15 terms); k = 3 at cluster speed.
+- `python3 prior_lambda.py` → prior predictive and Bayes factor 535 (A/B/C agree); writes prior_lambda_grid.txt (run before data_update).
+- `python3 ceiling_forecast.py` → clusters to exclude the ceiling (68/139, 26/53 without the ceiling's error); plateau separations (D).
+- `python3 data_update.py` → BCG wobbles, groups (0.146, 3.6 sigma), variants with and without wobbles.
+- `python3 sigma_vs_lambda.py`, `python3 counting_alternatives.py` → Lambda_T scales (132, 65, 55, 51, 9 TeV); the (k, c) family.
+- `python3 kinetic_decoupling.py`, `python3 three_body.py`, `python3 relic_and_s.py`, `python3 s_sector.py`, `python3 s_nucleon.py`,
+  `python3 transfer_pheno.py`, `python3 ol_lepton.py` → Sections 5-7, Appendices B and C.
+- `python3 round15.py` (~3 min), `python3 round16.py` → what C3 sets; the counting family's evidence; velocity shape; ceiling error.
+- `cd ../figures && python3 make_figs.py I5 I6` (Figures 5 and 4) and `python3 flow_I0.py` (Figure 1, a redrawn version).
+Updated to the current parameters (previously m_c = 5.03 GeV): uv_completion, uncertainties, formation_form (rewritten for the closed
+lattice), sigma_table, gc_pheno, droplet_budget, mu_window, mu_selection, fluid_validity, stability_bounds, checks_6_12, c2_coherence,
+annihilation_channel, dimer_check. Superseded: sigma_forecast.py (by ceiling_forecast.py), dimer_check.py (by three_body.py),
+c2_coherence.py (by transfer_pheno.py; its numbers still agree).
+
+### Rebuild notes: where the rebuilt scripts do not reproduce the paper exactly
+- Lattice band on the plateau: +/- 0.0005 (paper: +/- 0.001); the band in Figure 4 is at most 1% (paper caption: 2%). The variants in
+  crossover.LATTICE_VARIANTS may be narrower than the lost originals.
+- Plateau separations in Section 7 ("about 85 clusters ... 125 ... 25"): not reproduced. The log-space method of the ceiling forecast
+  gives 71 (freeze-out), 8-13 (60 GeV) and 2-7 (CDM at the floor); the original method is unknown.
+- Three-body recombination: with T_dark taken equal to the photon temperature at kinetic decoupling (the convention that reproduces
+  the paper's 5.0e-5 and Gamma/H <= 0.012 at 120 MeV), the 40 MeV case gives 3.2e-6 (paper 4.3e-6); with T_dark from the s bath,
+  7.0e-6 to 7.9e-5 and Gamma/H <= 0.018. Without dissociation: 1e-3 to 4e-2 (paper: below 3.3e-3).
+- Ghost-condensate entry redshift (Appendix D): z = 708 (c1 = 1/16 pi^2) and 3832 (c1 = 1) against the paper's 930 and 5000;
+  L_c = 0.8 km and T_c = 1.0 / 0.08 Myr agree.
+- Plate energy at formation / radiation: 2.2e-12 (paper: 4e-12). kappa at the radiation-like point: 458 (paper 457).
+- Strong-coupling lengths (Appendix F): 12 um and 45 m (paper: 10 um and 49 m). Neutron-star holonomy 6e-41 and GW phase 5e-41 per
+  tick (paper: 3e-41 and 4e-41).
+- Andrade et al. alone, freeze-out: Delta chi2 = 2.13 (paper 2.2). c = 4 at cluster speed with m_c = 6.33 GeV: 0.62 (paper 0.63, computed
+  at m_c = 6.29 GeV). Radiative s mass: 0.05 GeV (paper: about 0.1 GeV). One-loop s bubbles: 3e-10 (paper: about 1e-9).
+- Not rebuilt: TC-LRIT II-IV scripts written after the archive date (Paper II core.py, angmom.py and p2_deltaf.py read params.py in the
+  lost version); stability_bounds.py item (2) needs external/qlat2.py.
