@@ -1,0 +1,11 @@
+eps_p = 17.613 nats per partial face
+W=2 D0 = 3e   F(n=5,10,last) =   20.42   34.81   34.81   s = F/W =  17.40 nats/column  (= 0.99 eps_p)
+W=2 D_c = 6e  F(n=5,10,last) =   35.03   35.03   35.03   s = F/W =  17.51 nats/column  (= 0.99 eps_p)
+W=3 D0 = 3e   F(n=5,10,last) =   30.68   52.23   52.23   s = F/W =  17.41 nats/column  (= 0.99 eps_p)
+W=3 D_c = 6e  F(n=5,10,last) =   52.54   52.54   52.54   s = F/W =  17.51 nats/column  (= 0.99 eps_p)
+W=4 D0 = 3e   F(n=5,10,last) =   40.92   69.64   69.64   s = F/W =  17.41 nats/column  (= 0.99 eps_p)
+W=4 D_c = 6e  F(n=5,10,last) =   70.06   70.06   70.06   s = F/W =  17.51 nats/column  (= 0.99 eps_p)
+W=5 D0 = 3e   F(n=5,10,last) =   51.15   87.05   87.05   s = F/W =  17.41 nats/column  (= 0.99 eps_p)
+W=5 D_c = 6e  F(n=5,10,last) =   87.57   87.57   87.57   s = F/W =  17.51 nats/column  (= 0.99 eps_p)
+W=6 D0 = 3e   F(n=5,10,last) =   61.38  104.46  104.46   s = F/W =  17.41 nats/column  (= 0.99 eps_p)
+W=6 D_c = 6e  F(n=5,10,last) =  105.09  105.09  105.09   s = F/W =  17.51 nats/column  (= 0.99 eps_p)

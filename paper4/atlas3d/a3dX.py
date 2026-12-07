@@ -1,0 +1,8 @@
+import ajam, jam, numpy as np, os
+os.chdir('/home/claude/work/sparc_data'); exec(open('hyb.py').read().rsplit("if __name__",1)[0]); os.chdir('/home/claude/work/a3d')
+R=np.load('newlaw.npy',allow_pickle=True); names=R[:,0]; base=R[:,4].astype(float).sum(); sc=2.054
+gs={n:ajam.setup(ajam.load(n)) for n in names}
+for L in (0.657,0.8,0.9,1.0,1.1):
+    yy,g=lawH('D',L=L); aD=jam.aD*0.862/0.90; f=lambda gN,yy=yy,g=g: aD*np.interp(gN/aD,yy,g)
+    c=sum(ajam.fit(gs[n],f)[0] for n in names)
+    print(f"ATLAS3D crossover cap {L}: chi2={c:.0f}, dchi2/scale vs single+0.657 = {(c-base)/sc:+.1f}",flush=True)

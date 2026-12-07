@@ -1,0 +1,29 @@
+check: uniform closed row, ln lam/(6W) = [np.float64(1.0), np.float64(1.0)]
+W=4 k=2 seam edges closed: f_v =   3.643 nats per row =   4.207 per lattice spacing
+W=4 k=2 seam edges empty : f_v =   4.311 nats per row =   4.977 per lattice spacing
+W=5 k=2 seam edges closed: f_v =   3.643 nats per row =   4.207 per lattice spacing
+W=5 k=2 seam edges empty : f_v =   4.311 nats per row =   4.977 per lattice spacing
+W=5 k=3 seam edges closed: f_v =   5.732 nats per row =   6.619 per lattice spacing
+W=5 k=3 seam edges empty : f_v =   6.398 nats per row =   7.388 per lattice spacing
+W=6 k=2 seam edges closed: f_v =   3.643 nats per row =   4.207 per lattice spacing
+W=6 k=2 seam edges empty : f_v =   4.311 nats per row =   4.977 per lattice spacing
+W=6 k=3 seam edges closed: f_v =   5.732 nats per row =   6.619 per lattice spacing
+W=6 k=3 seam edges empty : f_v =   6.398 nats per row =   7.388 per lattice spacing
+W=6 k=4 seam edges closed: f_v =   7.815 nats per row =   9.024 per lattice spacing
+W=6 k=4 seam edges empty : f_v =   8.481 nats per row =   9.793 per lattice spacing
+horizontal wall (wall_empty.py): 17.41 nats per lattice spacing; eps_p = 17.613
+
+--- closed columns held in the closed phase (bulk faces F_closed); faces touching a seam are free ---
+W=4 k=2 seam closed: f_v =  16.205 nats/row =  18.712 per lattice spacing
+W=4 k=2 seam empty : f_v =  18.613 nats/row =  21.492 per lattice spacing
+W=5 k=2 seam closed: f_v =  16.205 nats/row =  18.712 per lattice spacing
+W=5 k=2 seam empty : f_v =  18.613 nats/row =  21.492 per lattice spacing
+W=5 k=3 seam closed: f_v =  16.205 nats/row =  18.712 per lattice spacing
+W=5 k=3 seam empty : f_v =  18.613 nats/row =  21.492 per lattice spacing
+W=6 k=2 seam closed: f_v =  16.205 nats/row =  18.712 per lattice spacing
+W=6 k=2 seam empty : f_v =  18.613 nats/row =  21.492 per lattice spacing
+W=6 k=3 seam closed: f_v =  16.205 nats/row =  18.712 per lattice spacing
+W=6 k=3 seam empty : f_v =  18.613 nats/row =  21.492 per lattice spacing
+W=6 k=4 seam closed: f_v =  16.205 nats/row =  18.712 per lattice spacing
+W=6 k=4 seam empty : f_v =  18.613 nats/row =  21.492 per lattice spacing
+same construction for the horizontal wall (check): see wall_empty.py, 17.41

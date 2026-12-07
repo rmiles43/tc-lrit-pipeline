@@ -1,0 +1,56 @@
+rho_c today = 9.71e-48 GeV^4
+
+1) EFT strong-coupling length (local rest frame), Lambda^4 ~ 4 pi rho cs^5, k_s = Lambda/cs
+  small-scale bound  recombination, mean    cs2=1.7e-13  Lambda=6.5e-18 GeV  l_s=1.2e-05 m
+  small-scale bound  today, mean            cs2=1.3e-22  Lambda=7.0e-26 GeV  l_s=3.2e-02 m
+  small-scale bound  MW halo, delta=1e5     cs2=1.3e-17  Lambda=1.7e-21 GeV  l_s=4.3e-04 m
+  formation model    recombination, mean    cs2=1.3e-38  Lambda=1.3e-33 GeV  l_s=1.7e-02 m
+  formation model    today, mean            cs2=1.0e-47  Lambda=1.4e-41 GeV  l_s=4.5e+01 m
+  formation model    MW halo, delta=1e5     cs2=1.0e-42  Lambda=3.3e-37 GeV  l_s=5.9e-01 m
+
+2) Mach number v/cs today, v=300 km/s: ['8.8e+07', '3.2e+20']
+
+3) Higher-derivative term c1 (box phi)^2 / M^2 :  omega^2 = cs^2 k^2 + c1 D0^2 k^4/(6 M^2)
+   A = P_X/cs^2 = 6/D0^2 = 0.090;  effective particle mass m_eff = sqrt(6)/(2 D0) M/sqrt(c1) = 93 MeV/sqrt(c1)
+   bound, today         k^4 term dominates below l_hd = 9.3e-05 m (c1=1)
+   formation, today     k^4 term dominates below l_hd = 3.4e+08 m (c1=1)
+   bound, MW halo       k^4 term dominates below l_hd = 3.0e-07 m (c1=1)
+   formation, MW halo   k^4 term dominates below l_hd = 1.1e+06 m (c1=1)
+
+4) GC-type gravity mixing relevant only if cs2 < ~ D0^2 M^2/(6 Mpl^2) = 7.1e-37 (c1=1)
+   GC Jeans length Mpl/M^2 = 1.3e+03 m, time Mpl^2/M^3 = 0.53 Myr
+   bound: never
+   formation: cs2 falls below threshold at a = 2.4e-04 (z = 4.1e+03)
+   k=1e+02/Mpc: delta_eq~3.8e-03, first shell crossing z~12
+   k=1e+04/Mpc: delta_eq~5.9e-03, first shell crossing z~18
+   k=1e+06/Mpc: delta_eq~7.9e-03, first shell crossing z~24
+   k=1e+10/Mpc: delta_eq~1.2e-02, first shell crossing z~36
+
+5) Fragmentation barrier for mu < 2/e (thin wall, sigma = s M^3, dP = 6 M^4 [ln(2/mu)-1])
+   s= 2.00 offset=  1e-06 dP/M^4=6.00e-06  B_quantum=9.9e+18  B_thermal(T=M)=3.7e+12
+   s= 2.00 offset=  1e-04 dP/M^4=6.00e-04  B_quantum=9.9e+12  B_thermal(T=M)=3.7e+08
+   s= 2.00 offset=  1e-02 dP/M^4=6.03e-02  B_quantum=9.7e+06  B_thermal(T=M)=3.7e+04
+   s= 2.00 offset=  5e-02 dP/M^4=3.08e-01  B_quantum=7.3e+04  B_thermal(T=M)=1.4e+03
+   s= 2.00 offset=  1e-01 dP/M^4=6.32e-01  B_quantum=8.4e+03  B_thermal(T=M)=3.4e+02
+   s= 2.00 offset=  2e-01 dP/M^4=1.34e+00  B_quantum=8.9e+02  B_thermal(T=M)=7.5e+01
+   s= 2.00 offset=  3e-01 dP/M^4=2.14e+00  B_quantum=2.2e+02  B_thermal(T=M)=2.9e+01
+   s=17.69 offset=  1e-06 dP/M^4=6.00e-06  B_quantum=6.0e+22  B_thermal(T=M)=2.6e+15
+   s=17.69 offset=  1e-04 dP/M^4=6.00e-04  B_quantum=6.0e+16  B_thermal(T=M)=2.6e+11
+   s=17.69 offset=  1e-02 dP/M^4=6.03e-02  B_quantum=6.0e+10  B_thermal(T=M)=2.6e+07
+   s=17.69 offset=  5e-02 dP/M^4=3.08e-01  B_quantum=4.5e+08  B_thermal(T=M)=9.8e+05
+   s=17.69 offset=  1e-01 dP/M^4=6.32e-01  B_quantum=5.2e+07  B_thermal(T=M)=2.3e+05
+   s=17.69 offset=  2e-01 dP/M^4=1.34e+00  B_quantum=5.4e+06  B_thermal(T=M)=5.2e+04
+   s=17.69 offset=  3e-01 dP/M^4=2.14e+00  B_quantum=1.3e+06  B_thermal(T=M)=2.0e+04
+   need B < 4 ln(M/H) = 167
+   s=2.0: prompt thermal fragmentation needs offset > 0.14  (mu < 0.634)
+   s=17.69: prompt thermal fragmentation needs offset > 0.98  (mu < 0.014)
+
+6) table rows: l_s and l_hd
+  bound     recomb  cs2=1.7e-13 l_s=1.2e-05 m  l_hd=2.6e-09 m
+  bound     today   cs2=1.3e-22 l_s=3.2e-02 m  l_hd=9.3e-05 m
+  bound     halo    cs2=1.3e-17 l_s=4.3e-04 m  l_hd=3.0e-07 m
+  formation recomb  cs2=1.3e-38 l_s=1.7e-02 m  l_hd=9.4e+03 m
+  formation today   cs2=1.0e-47 l_s=4.5e+01 m  l_hd=3.4e+08 m
+  formation halo    cs2=1.0e-42 l_s=5.9e-01 m  l_hd=1.1e+06 m
+
+7) GC growth rate exceeds H below z = 1211

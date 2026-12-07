@@ -1,0 +1,62 @@
+
+mu = 2/e (adopted model): bulk D_s = 8.155, bulk energy per charge D_s = 8.155 M, causal limit D_c = 16.31
+  s = 0.5
+    N=   1e+00  D= 14.109  E/N=   15.867 M  R= 9.16e-01 hbar/M  P_in=1.09e+00 M^4 
+    N=   1e+01  D= 11.757  E/N=   12.767 M  R= 2.20e+00 hbar/M  P_in=4.55e-01 M^4 
+    N=   1e+02  D= 10.366  E/N=   10.963 M  R= 5.34e+00 hbar/M  P_in=1.87e-01 M^4 
+    N=   1e+04  D=  9.009  E/N=    9.230 M  R= 3.25e+01 hbar/M  P_in=3.08e-02 M^4 
+    N=   1e+06  D=  8.491  E/N=    8.576 M  R= 2.02e+02 hbar/M  P_in=4.96e-03 M^4 
+    N=   1e+09  D=  8.239  E/N=    8.260 M  R= 3.17e+03 hbar/M  P_in=3.15e-04 M^4 
+    N=   1e+12  D=  8.176  E/N=    8.181 M  R= 5.01e+04 hbar/M  P_in=1.99e-05 M^4 
+  s = 2.0
+    N=   1e+00  D= 16.310  E/N=   30.143 M  R= 8.66e-01 hbar/M  P_in=1.84e+00 M^4 (at causal limit)
+    N=   1e+01  D= 16.310  E/N=   20.049 M  R= 1.87e+00 hbar/M  P_in=1.84e+00 M^4 (at causal limit)
+    N=   1e+02  D= 13.549  E/N=   15.124 M  R= 4.34e+00 hbar/M  P_in=9.23e-01 M^4 
+    N=   1e+04  D= 10.169  E/N=   10.709 M  R= 2.54e+01 hbar/M  P_in=1.57e-01 M^4 
+    N=   1e+06  D=  8.935  E/N=    9.136 M  R= 1.55e+02 hbar/M  P_in=2.58e-02 M^4 
+    N=   1e+09  D=  8.348  E/N=    8.397 M  R= 2.41e+03 hbar/M  P_in=1.66e-03 M^4 
+    N=   1e+12  D=  8.203  E/N=    8.215 M  R= 3.80e+04 hbar/M  P_in=1.05e-04 M^4 
+  s = 17.69
+    N=   1e+00  D= 16.310  E/N=  177.931 M  R= 8.66e-01 hbar/M  P_in=1.84e+00 M^4 (at causal limit)
+    N=   1e+01  D= 16.310  E/N=   88.646 M  R= 1.87e+00 hbar/M  P_in=1.84e+00 M^4 (at causal limit)
+    N=   1e+02  D= 16.310  E/N=   47.203 M  R= 4.02e+00 hbar/M  P_in=1.84e+00 M^4 (at causal limit)
+    N=   1e+04  D= 16.310  E/N=   19.039 M  R= 1.87e+01 hbar/M  P_in=1.84e+00 M^4 (at causal limit)
+    N=   1e+06  D= 11.182  E/N=   12.018 M  R= 1.06e+02 hbar/M  P_in=3.33e-01 M^4 
+    N=   1e+09  D=  8.879  E/N=    9.065 M  R= 1.58e+03 hbar/M  P_in=2.23e-02 M^4 
+    N=   1e+12  D=  8.334  E/N=    8.380 M  R= 2.47e+04 hbar/M  P_in=1.43e-03 M^4 
+
+mu = 0.60 (droplet branch): bulk D_s = 17.813, bulk energy per charge D_s = 17.813 M, causal limit D_c = 20.00
+  s = 0.5
+    N=   1e+00  D= 20.000  E/N=   23.338 M  R= 9.27e-01 hbar/M  P_in=6.17e-01 M^4 (at causal limit)
+    N=   1e+01  D= 19.596  E/N=   20.443 M  R= 2.01e+00 hbar/M  P_in=4.97e-01 M^4 
+    N=   1e+02  D= 18.651  E/N=   19.058 M  R= 4.41e+00 hbar/M  P_in=2.27e-01 M^4 
+    N=   1e+04  D= 17.995  E/N=   18.085 M  R= 2.08e+01 hbar/M  P_in=4.82e-02 M^4 
+    N=   1e+06  D= 17.853  E/N=   17.872 M  R= 9.67e+01 hbar/M  P_in=1.03e-02 M^4 
+    N=   1e+09  D= 17.817  E/N=   17.819 M  R= 9.68e+02 hbar/M  P_in=1.03e-03 M^4 
+    N=   1e+12  D= 17.814  E/N=   17.814 M  R= 9.68e+03 hbar/M  P_in=1.03e-04 M^4 
+  s = 2.0
+    N=   1e+00  D= 20.000  E/N=   39.525 M  R= 9.27e-01 hbar/M  P_in=6.17e-01 M^4 (at causal limit)
+    N=   1e+01  D= 20.000  E/N=   27.960 M  R= 2.00e+00 hbar/M  P_in=6.17e-01 M^4 (at causal limit)
+    N=   1e+02  D= 20.000  E/N=   22.592 M  R= 4.30e+00 hbar/M  P_in=6.17e-01 M^4 (at causal limit)
+    N=   1e+04  D= 18.536  E/N=   18.889 M  R= 2.05e+01 hbar/M  P_in=1.95e-01 M^4 
+    N=   1e+06  D= 17.970  E/N=   18.048 M  R= 9.64e+01 hbar/M  P_in=4.15e-02 M^4 
+    N=   1e+09  D= 17.829  E/N=   17.837 M  R= 9.68e+02 hbar/M  P_in=4.13e-03 M^4 
+    N=   1e+12  D= 17.815  E/N=   17.816 M  R= 9.68e+03 hbar/M  P_in=4.13e-04 M^4 
+  s = 17.69
+    N=   1e+00  D= 20.000  E/N=  208.839 M  R= 9.27e-01 hbar/M  P_in=6.17e-01 M^4 (at causal limit)
+    N=   1e+01  D= 20.000  E/N=  106.549 M  R= 2.00e+00 hbar/M  P_in=6.17e-01 M^4 (at causal limit)
+    N=   1e+02  D= 20.000  E/N=   59.070 M  R= 4.30e+00 hbar/M  P_in=6.17e-01 M^4 (at causal limit)
+    N=   1e+04  D= 20.000  E/N=   26.803 M  R= 2.00e+01 hbar/M  P_in=6.17e-01 M^4 (at causal limit)
+    N=   1e+06  D= 19.179  E/N=   19.834 M  R= 9.40e+01 hbar/M  P_in=3.76e-01 M^4 
+    N=   1e+09  D= 17.952  E/N=   18.021 M  R= 9.65e+02 hbar/M  P_in=3.67e-02 M^4 
+    N=   1e+12  D= 17.827  E/N=   17.834 M  R= 9.68e+03 hbar/M  P_in=3.66e-03 M^4 
+
+N_min (droplet interior below the causal limit) :
+  mu=0.736 s= 0.50: N_min ~ 1.0e+00
+  mu=0.736 s= 2.00: N_min ~ 1.6e+01
+  mu=0.736 s=17.69: N_min ~ 1.1e+04
+  mu=0.600 s= 0.50: N_min ~ 5.6e+00
+  mu=0.600 s= 2.00: N_min ~ 3.5e+02
+  mu=0.600 s=17.69: N_min ~ 2.5e+05
+
+E/N(N) at mu=2/e, s=2: [np.float64(12.339), np.float64(10.709), np.float64(9.136), np.float64(8.397), np.float64(8.215)]

@@ -1,0 +1,13 @@
+a = 2.30 fm, a m = 59, E_B = 1.46 MeV
+ T_bath     T_dark     n_c (GeV^3)   K3 n^2 (GeV)   capture n sv   H (GeV)    dimers favoured?
+    1e+01    1.0e+01       1.5e-07       1.6e-08       9.6e-16    1.3e-16  no
+    1e+00    1.8e+00       1.5e-10       1.6e-14       9.6e-19    1.1e-18  no
+    1e-01    1.8e-02       1.5e-13       1.6e-20       9.6e-22    5.6e-21  no
+    1e-02    1.8e-04       1.5e-16       1.6e-26       9.6e-25    4.5e-23  no
+    1e-03    1.8e-06       1.5e-19       1.6e-32       9.6e-28    4.5e-25  yes
+    1e-04    1.8e-08       1.5e-22       1.6e-38       9.6e-31    2.5e-27  yes
+    1e-05    1.8e-10       1.5e-25       1.6e-44       9.6e-34    2.5e-29  yes
+    1e-06    1.8e-12       1.5e-28       1.6e-50       9.6e-37    2.5e-31  yes
+Milky Way halo: K3 n^2 = 3e-79 GeV = 2e-37 per Hubble time; k a = 0.022
+cluster core: K3 n^2 = 2e-72 GeV = 1e-30 per Hubble time; k a = 0.098
+coupling-free reading: n a^3 at formation = 137; K3 n^2 = 5e+03 GeV vs H(277 GeV) = 1e-13 GeV

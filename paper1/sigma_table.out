@@ -1,0 +1,11 @@
+Dwarf cores (preferred value)          v_rel=   50 km/s  ka=0.005  sigma/m=0.148 cm2/g   data: ~1-2 (preferred)  [Kaplinghat, Tulin & Yu 2016; Elbert et al. 2015]
+Galaxy groups, Jeans + lensing         v_rel= 1150 km/s  ka=0.112  sigma/m=0.147 cm2/g   data: 0.5 +/- 0.2 (measured)  [Sagunski et al. 2021]
+Cluster strong lensing, 8 clusters     v_rel= 1458 km/s  ka=0.143  sigma/m=0.145 cm2/g   data: < 0.13 (95%)  [Andrade et al. 2022]
+Relaxed clusters, Jeans + lensing      v_rel= 1500 km/s  ka=0.147  sigma/m=0.145 cm2/g   data: < 0.35 (95%)  [Sagunski et al. 2021]
+Cluster and galaxy halo shapes         v_rel= 1000 km/s  ka=0.098  sigma/m=0.147 cm2/g   data: ~< 1  [Peter et al. 2013]
+Bullet Cluster, mass-to-light          v_rel= 4700 km/s  ka=0.459  sigma/m=0.123 cm2/g   data: < 0.7 (68%)  [Randall et al. 2008]
+72 merging subclusters                 v_rel= 3000 km/s  ka=0.293  sigma/m=0.137 cm2/g   data: < 0.47 (95%); < ~2 after revision  [Harvey et al. 2015; Wittman et al. 2018]
+mu needed for 0.13 at 1458 km/s: 0.7463
+C2 as stated (n_c = n_b)                             r=1.000 m_c=5.03 GeV  sigma/m(1458)=0.145  M=617 MeV  T_f=277 GeV
+charge = B at T_f, then sphalerons (28/79)/(12/37)   r=1.093 m_c=4.60 GeV  sigma/m(1458)=0.190  M=565 MeV  T_f=246 GeV
+charge = B - L                                       r=3.083 m_c=1.63 GeV  sigma/m(1458)=4.263  M=200 MeV  T_f=62 GeV

@@ -1,0 +1,7 @@
+transfer reading (0.145): log-space tension 2.0 sigma (linear errors: 2.3 sigma)
+   clusters needed for 3 sigma: 18
+   clusters needed for 5 sigma: 51
+coupling-free reading (0.190): log-space tension 2.9 sigma (linear errors: 3.9 sigma)
+   clusters needed for 3 sigma: 8
+   clusters needed for 5 sigma: 23
+if sigma/m = 0.145 is true: clusters to separate it from 0.01 at 5 sigma: 2

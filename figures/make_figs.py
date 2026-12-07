@@ -1,0 +1,149 @@
+import numpy as np, sys, os, pickle
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+W0='/home/claude/work'; OUT=W0+'/figs'
+K1,K2,K3,K4,GR='#257de0','#f47230','#00b894','#f2a600','#8a8a8a'
+plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'axes.grid':True,'grid.color':'#e6e6e6','grid.linewidth':0.6,
+                     'lines.linewidth':2,'legend.frameon':False,'figure.dpi':150,'axes.edgecolor':'#9a9a9a','axes.labelcolor':'#333','xtick.color':'#555','ytick.color':'#555'})
+which=sys.argv[1:] or ['I0','I1','I2','I4','II1','II2','III1','IV1','IV2','IV3']
+def save(f,n): f.tight_layout(); f.savefig(f'{OUT}/{n}.png'); plt.close(f); print('saved',n,flush=True)
+e=np.e
+if 'I1' in which:
+    D=np.linspace(0.05,20,800); Dl,go=np.load(W0+'/a0/lat_fopen.npy')
+    f,ax=plt.subplots(figsize=(6,3.8))
+    ax.axvspan(3.724,3*e,color='#f3f3f3',zorder=0); ax.text((3.724+3*e)/2,0.6,'forbidden\nband',ha='center',fontsize=8,color='#666')
+    Dc=D[D>3]; ax.plot(Dc,6*np.log(Dc/3),color=K1,label='closed lattice, 6 ln(D/3)')
+    ax.plot(Dl,go,color=K3,ls='--',label='open lattice')
+    ax.plot(D,(2/e)*D,color=K2,lw=1.5,label='μD, μ = 2/e')
+    ax.plot([3*e],[6],'o',color=K1,ms=7,mec='white',mew=1.5); ax.annotate('dust point D₀ = 3e',(3*e,6),(10.5,3.2),fontsize=9,arrowprops=dict(arrowstyle='-',color='#777'))
+    ax.axvline(6*e,color=GR,lw=1,ls=':'); ax.text(6*e+0.2,1,'causal limit 6e',fontsize=8,color='#555')
+    ax.set_xlim(0,20); ax.set_ylim(0,14); ax.set_xlabel('registration rate D'); ax.set_ylabel('ln Z per element'); ax.legend(loc='upper left',fontsize=8)
+    ax.set_title('The dust point is where μD touches the closed-lattice free energy',fontsize=9,loc='left'); save(f,'I1_dust_point')
+if 'I2' in which:
+    a=np.logspace(-16,0,800)
+    def w_of(a,af):
+        u=0.5*af**3/a**3; w=np.where(u<0.5,np.where(u<1e-3,u/2+5*u*u/12,(1/(1-np.minimum(u,0.49))-1+np.log1p(-np.minimum(u,0.49)))/(-np.log1p(-np.minimum(u,0.49)))),1/3)
+        return np.where(a<af,1/3,w)
+    f,ax=plt.subplots(figsize=(6,3.8))
+    for af,lab,col,ls in ((2.8e-16,'formation model (z_f = 3.6 × 10¹⁵)',K1,'-'),(6.4e-8,'small-scale bound (a_f = 6.4 × 10⁻⁸)',K2,'--')):
+        ax.loglog(a,w_of(a,af),color=col,ls=ls,label=lab)
+    ax.axvline(1/1090,color=GR,lw=1,ls=':'); ax.text(1/1090*1.5,1e-45,'recombination',fontsize=8,color='#555',rotation=90,va='bottom')
+    ax.axhline(2.4e-3,color=K3,lw=1.2,ls='-.'); ax.text(3e-6,1e-5,'Planck limit on w (99.7%)',fontsize=8,color='#333')
+    ax.set_ylim(1e-50,1); ax.set_xlabel('scale factor a'); ax.set_ylabel('equation of state w  (c_s² ≈ 2w)'); ax.legend(loc='lower left',fontsize=8)
+    ax.set_title('Both formation histories stay far below the Planck limit on w',fontsize=9,loc='left'); save(f,'I2_w_of_a')
+if 'II1' in which or 'II2' in which or 'IV2' in which:
+    sys.path.insert(0,W0+'/xr/ad'); sys.path.insert(0,W0+'/xr'); os.chdir(W0+'/xr')
+    import adlaw as AL, traffic2 as T, mwshape as Wm, v1sim as V; AL.setlaw(0.862,'adopted')
+if 'II1' in which:
+    S=Wm.build(7e10,1e12,10); r=S['r']; cap=S['Mph']; Md=S['Mdm']; Mconv=Md[r<=1000][-1] if np.any(r<=1000) else Md[-1]
+    Mconv=np.interp(S['R200'],r,Md); rb=r[np.argmin(abs(cap-Mconv))]
+    f,ax=plt.subplots(figsize=(6,3.8))
+    ax.plot(r,cap/1e11,color=K1,label='capacity filled from the centre, M_cap(<r)')
+    ax.plot(r,Md/1e11,color=K2,ls='--',label='droplets before the switch, M_d(<r)')
+    ax.axhline(Mconv/1e11,color=GR,lw=1.2,ls=':'); ax.text(8,Mconv/1e11+0.25,'converted charge M_conv',fontsize=8,color='#555')
+    ax.plot([rb],[Mconv/1e11],'o',color=K1,ms=7,mec='white',mew=1.5); ax.annotate(f'end state r_b ≈ {rb:.0f} kpc',(rb,Mconv/1e11),(130,4),fontsize=9,arrowprops=dict(arrowstyle='-',color='#777'))
+    ax.set_xscale('log'); ax.set_xlim(5,400); ax.set_ylim(0,14); ax.set_xlabel('radius r (kpc)'); ax.set_ylabel('enclosed mass (10¹¹ M☉)'); ax.legend(loc='upper left',fontsize=8)
+    ax.set_title('Fig. 1  The bathtub: open charge fills capacity until it is spent (Milky Way model)',fontsize=9,loc='left'); save(f,'II1_bathtub')
+if 'II2' in which:
+    f,ax=plt.subplots(figsize=(6,3.8)); ts=np.array([0.02,0.06,0.1,0.2,0.3,0.4,0.51,0.65,0.81,1.0,1.5,2.0])
+    for Mh,col,ls in ((1.0e12,K1,'-'),(1.2e12,K2,'--'),(1.5e12,K3,'-.')):
+        S=Wm.build(7e10,Mh,Wm.cD(Mh)); P=V.prep(S,N=10000,seed=4,rsamp=3.0)
+        rw=[V.run(S,t,vf=825.,P=P)['rw'] for t in ts]; ax.plot(ts,rw,color=col,ls=ls,marker='o',ms=3,label=f'M₂₀₀ = {Mh/1e12:.1f} × 10¹² M☉')
+    ax.plot(ts,825*1.0227*ts,color=GR,lw=1,ls=':'); ax.text(0.12,150,'free front at v_f',fontsize=8,color='#555')
+    ax.axvline(0.81,color='#333',lw=1); ax.text(0.83,10,'today (z_T ≈ 0.058)',fontsize=8)
+    ax.axvline(0.51,color=GR,lw=1,ls='--'); ax.text(0.37,190,'one-path\nz_T = 0.036',fontsize=8,color='#555')
+    ax.set_xlim(0,2.05); ax.set_ylim(0,220); ax.set_xlabel('time since the switch (Gyr)'); ax.set_ylabel('filled edge r_w (kpc)'); ax.legend(loc='upper right',fontsize=8)
+    ax.set_title('The Milky Way wall: fast to 50 kpc, then paced by droplet infall',fontsize=9,loc='left'); save(f,'II2_wall_timeline')
+if 'III1' in which:
+    os.chdir(W0+'/a0'); sys.path.insert(0,W0+'/a0')
+    src=open(W0+'/lam/exact_horizon.py').read().split("print()\nfor e in")[0]
+    import io, contextlib
+    with contextlib.redirect_stdout(io.StringIO()): exec(src)
+    f,ax=plt.subplots(figsize=(6,3.8))
+    for eps,col in ((16.31,K1),(17.69,K2)):
+        a=eps-delta; g=a*Wm-b*nn+c; gS=g.copy()
+        for n_ in range(1,35):
+            Z=sum(cnt*np.exp(-(a*w)) for w,cnt in sc[n_].items()); gS[n_-1]=-np.log(Z)-b*n_+c
+        Sl=np.array([np.log(sum(cnt*np.exp(-a*(w-min(sc[m]))) for w,cnt in sc[m].items())) for m in range(20,35)]); p=np.polyfit(np.arange(20,35),Sl,1); gS[34:]-=np.polyval(p,nn[34:])
+        ax.plot(nn,g,color=col,lw=1.2,ls='--',alpha=0.8); ax.plot(nn,gS,color=col,label=f'ε = {eps}: compact (dashed), with shape entropy (solid)')
+    ax.axhline(lnR+2.2,color=GR,lw=1,ls=':'); ax.text(85,lnR+4,'barrier Λ requires',fontsize=8,color='#555')
+    ax.set_xlim(0,120); ax.set_ylim(0,130); ax.set_xlabel('cluster size n (triangles)'); ax.set_ylabel('free energy G(n) (nats)'); ax.legend(loc='lower right',fontsize=8)
+    ax.set_title('Fig. 1  Exact cluster free energies at the causal limit (strips 7 wide)',fontsize=9,loc='left'); save(f,'III1_barrier')
+if 'IV1' in which:
+    os.chdir(W0+'/sparc_data'); sys.path.insert(0,W0+'/sparc_data'); import marg as M
+    src=open('hyb.py').read(); exec(src[:src.index("if __name__=='__main__'")]); yy,gg=lawH('D',L=0.8)
+    names=[n for n in M.tab if M.tab[n]['Q']<3 and M.tab[n]['inc']>=30 and os.path.exists('rot/%s_rotmod.dat'%n)]
+    conv=1e6/3.0857e19/0.862e-10; gb=[];go=[]
+    for n in names:
+        d=M.load(n); r=d[:,0]; vb2=np.sign(d[:,3])*d[:,3]**2+0.5*d[:,4]**2+0.7*d[:,5]**2; ok=vb2>0
+        gb+=list(vb2[ok]/r[ok]*conv); go+=list(d[ok,1]**2/r[ok]*conv)
+    gb=np.array(gb); go=np.array(go); pred=np.interp(gb,yy,gg); res=np.log10(go/pred)
+    f,(ax,ax2)=plt.subplots(2,1,figsize=(6,5.2),sharex=True,gridspec_kw={'height_ratios':[3,1.3]})
+    ax.loglog(gb,go,'o',ms=2,color='#9dc8f7',alpha=0.5,mec='none',label=f'SPARC, 153 galaxies ({len(gb)} points), M/L 0.5 disc, 0.7 bulge')
+    x=np.logspace(-3,2.5,300); ax.loglog(x,np.interp(x,yy,gg),color=K1,label='TC adopted law, a₀ = 0.862'); ax.loglog(x,x,color=GR,lw=1,ls=':',label='Newton')
+    ax.set_ylabel('g_obs / a₀'); ax.legend(loc='upper left',fontsize=8); ax.set_xlim(1e-3,3e2); ax.set_ylim(5e-3,3e2)
+    bins=np.logspace(-3,2.3,22); bc=np.sqrt(bins[1:]*bins[:-1]); med=[np.median(res[(gb>a)&(gb<b)]) if np.sum((gb>a)&(gb<b))>10 else np.nan for a,b in zip(bins[:-1],bins[1:])]
+    ax2.semilogx(gb,res,'o',ms=2,color='#9dc8f7',alpha=0.4,mec='none'); ax2.semilogx(bc,med,color=K1,marker='o',ms=3); ax2.axhline(0,color=GR,lw=1)
+    ax2.set_ylim(-0.4,0.4); ax2.set_xlabel('g_bar / a₀'); ax2.set_ylabel('residual (dex)')
+    ax.set_title('Fig. 1  Radial acceleration relation and residuals at catalogue M/L',fontsize=9,loc='left'); save(f,'IV1_sparc_rar')
+if 'IV2' in which:
+    r=None; best=(1e9,None)
+    S=Wm.build(7e10,1.1e12,Wm.cD(1.1e12)); M,rw=Wm.v1mass(S,t=0.81); r=S['r']
+    S0=Wm.build(7e10,1e12,10,ac=False); Mtc=S0['Mtc']
+    bl=(1e9,None)
+    S2=Wm.build(6.5e10,1.0e12,11,ac=False); ML=S2['Mb']+S2['Mdm']/T.fc; bl=(Wm.chi(ML,S2['r']),ML,S2['r'])
+    f,ax=plt.subplots(figsize=(6,3.8))
+    ax.plot(r,M/1e11,color=K1,label=f'TC with the wall (z_T ≈ 0.058), χ² = 13.8'); ax.plot(S0['r'],Mtc/1e11,color=K1,ls=':',lw=1.5,label='TC with no wall, χ² = 21.3')
+    ax.plot(bl[2],bl[1]/1e11,color=K2,ls='--',label=f'ΛCDM, free concentration, χ² = {bl[0]:.1f}')
+    for x,m,e_,lab in Wm.data: ax.errorbar(x,m,e_,fmt='o',color='#333',ms=4,capsize=0,lw=1)
+    ax.axvline(rw,color=GR,lw=1,ls='-.'); ax.text(rw+2,1,f'wall {rw:.0f} kpc',fontsize=8,color='#555')
+    ax.set_xlim(10,130); ax.set_ylim(0,11); ax.set_xlabel('radius (kpc)'); ax.set_ylabel('enclosed mass (10¹¹ M☉)'); ax.legend(loc='upper left',fontsize=8)
+    ax.set_title('Milky Way enclosed mass: data (DESI, Bird et al., Deason et al., H3) and models',fontsize=9,loc='left'); save(f,'IV2_mw_mass')
+if 'IV3' in which:
+    os.chdir(W0); src=open('lens/wall_ratios.py').read().split('if __name__=="__main__":')[0]; exec(src)
+    Rg=np.geomspace(30,2000,40); f,axs=plt.subplots(1,2,figsize=(8,3.6),sharey=True)
+    for ax,zl in zip(axs,(0.02,0.04)):
+        s=setup(zl,fbp=0.035); rw=vf_kpc_Gyr*(age(zl)-age(0.062)); Mt=tc_wall(s['Mp'],s['Mdm'],rw)[0]
+        rich=dsig(s['Mr']+s['Mdm'],Rg)
+        ax.plot(Rg,dsig(Mt,Rg)/rich,color=K1,label='TC (wall, edge shell)'); ax.plot(Rg,dsig(s['Mp']+s['Mdm'],Rg)/rich,color=K2,ls='--',label='ΛCDM')
+        ax.plot(Rg,dsig(mond(s['Mp']),Rg)/dsig(mond(s['Mr']),Rg),color=K3,ls='-.',label='MOND (poor/rich, both MOND)')
+        ax.axvline(rw,color=GR,lw=1,ls=':'); ax.text(rw*1.05,1.05,f'r_w = {rw:.0f} kpc',fontsize=8,color='#555')
+        ax.set_xscale('log'); ax.set_xlabel('projected radius R (kpc)'); ax.set_title(f'lens z = {zl}',fontsize=9); ax.axhline(0,color='#ccc',lw=0.8)
+    axs[0].set_ylabel('gas-poor / gas-rich ΔΣ'); axs[0].set_ylim(0,1.25); axs[1].legend(loc='lower left',fontsize=7.5)
+    f.suptitle('Fig. 3  Predicted lensing ratio for typical gas-poor groups (3.5% baryons); the step and dip at the wall r_w',fontsize=9,x=0.01,ha='left'); save(f,'IV3_lensing_ring')
+
+if 'I0' in which:
+    Dl,go=np.load(W0+'/a0/lat_fopen.npy'); mu=2/e
+    m=(Dl>0.12)&(Dl<5.5); Do=Dl[m]; L=go[m]
+    d1=np.gradient(L,Do); d2=np.gradient(d1,Do); cso=(mu-d1)/(Do*(-d2))
+    Dc=np.linspace(6/mu,6*e,300); csc=mu*Dc/6-1
+    f,(a1,a2)=plt.subplots(2,1,figsize=(6.4,5.6),sharex=True,gridspec_kw={'height_ratios':[1.1,1]})
+    bands=((0.1,0.226,'#ececec','ghost'),(0.226,0.66,'#dff5ee','open:\ncausal'),(0.66,3.724,'#fde8dc','open:\nfaster than light'),(3.724,3*e,'#ececec','forbidden'),(3*e,6*e,'#e2eefb','condensate'))
+    for ax in (a1,a2):
+        for lo,hi,c,_ in bands: ax.axvspan(lo,hi,color=c,zorder=0,lw=0)
+        ax.set_xscale('log'); ax.set_xlim(0.1,20)
+    for lo,hi,c,t in bands: a2.text(np.sqrt(lo*hi),-0.85,t,ha='center',va='bottom',fontsize=7,color='#555')
+    Dcl=np.linspace(3.724,20,300); a1.plot(Dcl,6*np.log(Dcl/3),color=K1,label='closed lattice'); Dlo=np.linspace(3,3.724,50); a1.plot(Dlo,6*np.log(Dlo/3),color=K1,lw=1,ls=':')
+    a1.plot(Dl[Dl>0.1],go[Dl>0.1],color=K3,ls='--',label='open lattice')
+    a1.axhline(0,color=GR,lw=1.2,label='empty plate (D = 0): ln Z = 0')
+    a1.plot(np.linspace(0.1,20,200),mu*np.linspace(0.1,20,200),color=K2,lw=1.4,label='μD, μ = 2/e')
+    a1.set_ylim(-1,13); a1.set_ylabel('ln Z per element'); a1.legend(loc='upper left',fontsize=7.5)
+    a1.set_title('Phases of the plate on the temporal branch (μ = 2/e)',fontsize=9,loc='left')
+    a2.plot(Do[(Do>0.226)&(Do<3.724)],cso[(Do>0.226)&(Do<3.724)],color=K3,ls='--',label='open plate')
+    a2.plot(Dc,csc,color=K1,label='closed condensate')
+    a2.axhline(1,color=GR,lw=1,ls=':'); a2.text(0.105,1.04,'c_s² = 1',fontsize=7.5,color='#555')
+    a2.set_ylim(-0.9,2.2); a2.set_ylabel('sound speed c_s²'); a2.set_xlabel('registration rate D (log scale)')
+    a2.set_xticks([0.1,0.226,0.66,1,3.724,3*e,6*e]); a2.set_xticklabels(['0.1','0.23','0.66','1','3.72','3e','6e'],fontsize=8)
+    a2.legend(loc='upper left',fontsize=7.5); save(f,'I0_phase_diagram')
+if 'I4' in which:
+    sys.path.insert(0,W0+'/p1rev'); src=open(W0+'/p1rev/droplet_N.py').read(); g={}; exec(src.split('for mu,lab in')[0],g); drop=g['drop']
+    Ns=np.logspace(0,12,121); mu=2/e
+    f,ax=plt.subplots(figsize=(6,3.8))
+    for sg,col,lab,lw in ((17.41*0.5,K3,'g = 0.5',1.4),(17.41,K1,'computed wall, g = 1 (s = 17.4)',2.2),(17.41*2,K2,'g = 2',1.4)):
+        r=[drop(N,mu,sg) for N in Ns]; E=np.array([x[1] for x in r]); cap=np.array([x[4] for x in r])
+        ax.loglog(Ns[~cap],E[~cap],color=col,lw=lw,label=lab); ax.loglog(Ns[cap],E[cap],color=col,lw=1,ls=':')
+        i=np.argmax(~cap); ax.plot(Ns[i],E[i],'o',color=col,ms=5,mec='white',mew=1)
+    ax.axhline(3*e,color=GR,lw=1,ls='--'); ax.text(3e3,3*e*1.06,'bulk limit D₀ = 3e',fontsize=8,color='#555',va='bottom')
+    ax.text(1.5,240,'dotted: interior at the causal limit (excluded)',fontsize=7.5,color='#555')
+    ax.set_xlabel('charges per droplet N'); ax.set_ylabel('energy per charge (units of M)'); ax.set_ylim(7,400)
+    ax.legend(loc='upper right',fontsize=8); ax.set_title('Droplet energy per charge; dots mark the smallest causal droplet',fontsize=9,loc='left')
+    save(f,'I4_droplet_energy')

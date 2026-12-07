@@ -1,0 +1,15 @@
+Transfer decoupling just after sphaleron freeze-out, T_D = 130 GeV:
+  n=1: Gamma_T/H at formation = 2.0; p at formation = 1.3e-13 (f_c/p = 1e+11); Lambda = 9.9e+09 GeV
+  n=2: Gamma_T/H at formation = 9.2; p at formation = 5.9e-13 (f_c/p = 3e+10); Lambda = 1.1e+06 GeV
+  n=3: Gamma_T/H at formation = 41.7; p at formation = 2.7e-12 (f_c/p = 7e+09); Lambda = 5.5e+04 GeV
+  n=4: Gamma_T/H at formation = 189.4; p at formation = 1.2e-11 (f_c/p = 2e+09); Lambda = 1.2e+04 GeV
+  n=5: Gamma_T/H at formation = 859.7; p at formation = 5.5e-11 (f_c/p = 3e+08); Lambda = 4.9e+03 GeV
+Lowest decoupling temperature allowed by coherence (p at formation = f_c):
+  n=1: T_D > nan GeV
+  n=2: T_D > 0.028 GeV
+  n=3: T_D > 1.4 GeV
+  n=4: T_D > 6.3 GeV
+  n=5: T_D > 15 GeV
+n=1, T_D=130 GeV: Lambda = 9.9e+09 GeV, nucleon-induced transfer cross-section today ~ 4e-68 cm^2
+C2 as stated: sigma/m = 0.145 +/- 0.005: 2.3 sigma above Andrade et al. 0.082 (+0.027)
+charge = B at T_f: sigma/m = 0.19 +/- 0.007: 3.9 sigma above Andrade et al. 0.082 (+0.027)

@@ -1,0 +1,17 @@
+(8) D_m by strip width: {3: 3.724, 4: 3.7239, 5: 3.7239, 6: 3.7239, 7: 3.7239}
+(8) f, D0, mu, D_c
+     0e+00    8.155   0.7358   16.310
+     1e-06    8.155   0.7358   16.304
+     1e-04    8.160   0.7361   15.849
+     1e-03    8.203   0.7389   14.186
+/home/claude/work/pipeline/paper1/checks_6_12.py:19: RuntimeWarning: divide by zero encountered in scalar divide
+  cs=lambda D:(mu-d1(D))/(D*(-d2(D)))-1
+     1e-02    8.747   0.7674   11.390
+     1e-02    9.238   0.7841   10.879
+     2e-02  no dust point
+(8) f_c = 0.0193
+(9) l = 3.20e-16 m
+   Milky Way halo        : static gradient l g/c^2 = 7.1e-43 rad/tick; tidal holonomy R l^2 = 2.8e-79 rad; f ~ (holonomy)^2 = 8e-158
+   Earth's surface       : static gradient l g/c^2 = 3.5e-32 rad/tick; tidal holonomy R l^2 = 1.7e-54 rad; f ~ (holonomy)^2 = 3e-108
+   neutron-star surface  : static gradient l g/c^2 = 3.6e-21 rad/tick; tidal holonomy R l^2 = 9.5e-41 rad; f ~ (holonomy)^2 = 9e-81
+   GW, h=1e-20 at 1000 Hz: differential phase per tick ~ h (2 pi l f/c) = 7e-41

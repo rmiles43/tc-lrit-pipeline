@@ -1,0 +1,15 @@
+window: causal droplets need D_s <= 3e^2 -> mu >= 4/e^2 = 0.5413; droplets exist for mu <= 2/e = 0.7358
+ mu     D*=6/mu  D_s    cs2_in   D_c=12/mu  M(GeV)=5.03/D_s  kappa
+ 0.541  11.084  22.167   1.000    22.17       227 MeV     405
+ 0.560  10.714  20.689   0.931    21.43       243 MeV     410
+ 0.600  10.000  17.813   0.781    20.00       282 MeV     419
+ 0.634   9.464  15.606   0.649    18.93       322 MeV     427
+ 0.680   8.824  12.805   0.451    17.65       393 MeV     437
+ 0.720   8.333  10.190   0.223    16.67       494 MeV     446
+ 0.736   8.155   8.155   0.000    16.31       617 MeV     449
+
+route (a): largest wall tension s (nats/cell) allowing prompt nucleation at mu = 4/e^2:
+  dP/M^4 = 1.841;  thermal (T=M): s < 3.23;  zero-T: s < 1.67
+  s=2.0: thermal window 0.541 < mu < 0.634  (13% of 2/e wide)
+  s=2.5: thermal window 0.541 < mu < 0.597  (8% of 2/e wide)
+  s=3.0: thermal window 0.541 < mu < 0.559  (2% of 2/e wide)

@@ -1,0 +1,14 @@
+"""Paper I, item 1: can shell crossing pay for droplet walls?
+Wall (surface) energy per charge of a droplet of N charges = E/N - D0 M (from droplet_N.py, computed wall s = 17.41),
+against the kinetic energy per charge available in the converging flow, (1/2) m_c v^2, m_c = D0 M = 5.03 GeV."""
+import numpy as np, os
+here=os.path.dirname(os.path.abspath(__file__))
+g={}; exec(open(os.path.join(here,'droplet_N.py')).read().split('for mu,lab in')[0],g); drop=g['drop']
+e=np.e; D0=3*e; M=0.617; s=17.41
+Ns=np.logspace(4,14,11); ex=np.array([drop(N,2/e,s)[1]-D0 for N in Ns])
+p=np.polyfit(np.log(Ns[3:]),np.log(ex[3:]),1); print(f"wall energy per charge ~ {np.exp(p[1]):.2f} N^{p[0]:.3f} M (fit N = 1e7-1e14)")
+for N,x in zip(Ns[::2],ex[::2]): print(f"   N = {N:.0e}: wall energy per charge = {x:.2e} M = {x*M*1e3:.2e} MeV")
+for v in (1.,30.,1000.):
+    K=0.5*D0*(v/3e5)**2            # in units of M
+    Nneed=np.exp((np.log(K)-p[1])/p[0])
+    print(f"v = {v:6.0f} km/s: kinetic energy per charge {K:.1e} M; walls affordable only for N > {Nneed:.0e} (lensing ceiling 2e45)")

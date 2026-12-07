@@ -1,0 +1,8 @@
+(1) 4 pi a^2 (distinguishable; wrong here): sigma/m = 0.074 cm2/g
+(1) 8 pi a^2 (identical bosons, per pair; used): sigma/m = 0.148 cm2/g
+(1) 16 pi a^2 (full sphere, no 1/2; wrong): sigma/m = 0.297 cm2/g
+    a m = 59: the interaction is strong (unitarized s-wave formula used), a = 2.30 fm
+(2) sigma v = 2.5 x 3e-26 cm3/s needs lam_s = 5.7e-03; one-loop shift of the Phi Phi amplitude dM/M ~ 1e-10 -> dsigma/sigma ~ 3e-10
+(2) sigma v = 5.0 x 3e-26 cm3/s needs lam_s = 8.1e-03; one-loop shift of the Phi Phi amplitude dM/M ~ 3e-10 -> dsigma/sigma ~ 6e-10
+    massless s decoupling at T ~ 130 GeV (g* = 106.75): Delta N_eff = 0.027
+    massless s decoupling at T ~ 10 GeV (g* = 86.25): Delta N_eff = 0.036

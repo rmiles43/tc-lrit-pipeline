@@ -1,0 +1,9 @@
+(a) u peaks at D = 16.3097 (6e = 16.3097); c_s^2 there = 1.0000; u_max = 0.01128 M^2 = M^2/(12e^2) = 0.01128 M^2
+(b) at formation: charge density n = M^3/e = 0.086 GeV^3; chemical potential D_c M = 10.06 GeV = 2.00 m
+    self-scattering n sigma = 295 GeV vs H(277 GeV) = 1.1e-13 GeV: collisional by 3e+15
+    non-relativistic BEC temperature for this density: 0.13 GeV (bath at 277.0 GeV)
+(c) if a transfer coupling brings Phi into equilibrium: relativistic Phi + Phi* yield 5.2e-03 vs Y_B = 8.7e-11; unannihilated symmetric part would overclose by 6e+07 x (Omega_c/Omega_b-normalised)
+    T_kd=130 GeV, a=1e-4 (T=2.3 eV): dark-gas c_s^2 ~ T_dark/m = 2.0e-18
+    T_kd=130 GeV, equality (T=0.8 eV): dark-gas c_s^2 ~ T_dark/m = 2.3e-19
+    T_kd=10 GeV, a=1e-4 (T=2.3 eV): dark-gas c_s^2 ~ T_dark/m = 2.0e-18
+    T_kd=10 GeV, equality (T=0.8 eV): dark-gas c_s^2 ~ T_dark/m = 2.3e-19

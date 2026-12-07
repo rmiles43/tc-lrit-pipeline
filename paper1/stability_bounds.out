@@ -1,0 +1,22 @@
+(1) ln Z per element, closed vs open, strips 6 wide
+   D_m  D= 3.724: closed  1.297, open  1.297, margin +0.000 nats per element
+   D0   D= 8.155: closed  6.000, open  1.837, margin +4.163 nats per element
+   D_c  D=16.310: closed 10.159, open  2.377, margin +7.782 nats per element
+(2) naive y_H = D_m at Omega_L = 0.325, z = 0.65  (not used: TC-LRIT II maps y_H to D_H through the adopted law)
+(2) D_H = D_m (TC-LRIT II adopted law) at Omega_L = 0.407, z = 0.47
+(3) g=0.5, s=17.41: N_min = 1.3e+03  (min mass 7 TeV)
+(3) g=0.5, s=18.71: N_min = 1.6e+03  (min mass 8 TeV)
+(3) g=1.0, s=17.41: N_min = 1.0e+04  (min mass 53 TeV)
+(3) g=1.0, s=18.71: N_min = 1.3e+04  (min mass 66 TeV)
+(3) g=2.0, s=17.41: N_min = 8.5e+04  (min mass 428 TeV)
+(3) g=2.0, s=18.71: N_min = 1.0e+05  (min mass 527 TeV)
+(4) MW halo today            sigma/m=7e-05: collisions per droplet = 4.8e-04
+(4) MW halo today            sigma/m=1e-06: collisions per droplet = 6.8e-06
+(4) first microhalos, z=50   sigma/m=7e-05: collisions per droplet = 7.9e-09
+(4) first microhalos, z=50   sigma/m=1e-06: collisions per droplet = 1.1e-10
+(4) mean density at z=1200   sigma/m=7e-05: collisions per droplet = 3.5e-07
+(4) mean density at z=1200   sigma/m=1e-06: collisions per droplet = 4.9e-09
+(4) mass ceiling 1e-11 Msun = 1.1e+46 GeV -> N_max = 2.2e+45
+(4) fragment of size 1e+03 m at z=1200: N = 4.4e+17, mass 3.9e-06 g
+(4) fragment of size 1e+03 m at z=100: N = 2.6e+14, mass 2.3e-09 g
+(4) a fragment reaches the ceiling only if it gathers charge from L = 4.1e+13 m = 271 AU (z=50)
