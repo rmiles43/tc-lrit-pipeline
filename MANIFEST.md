@@ -273,3 +273,16 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   k = 0.01 (aH)_dec (1.5e3 h/Mpc): modes entering after the decays are unchanged within the +/-3% matching spread
   (0.975-1.043, matched at two epochs); (aH)_dec = 4.7e5 h/Mpc (tau = 1e-3 s), 1.5e5 h/Mpc (1e-2 s). Paper I: Appendix C
   ("The s population"), abstract parenthesis (item 6), Introduction (TC-LRIT described), Erickcek & Sigurdson 2011 added.
+
+## Referee round 3 (2026-12-07)
+- `python3 paper1/droplet_smin.py` -> droplet_smin.out (item 3): bound droplets against the wall cost s. Exact minimisation (A),
+  linearised expansion eps = (5/4)[(4/3)C]^(3/5) ~ s^(3/5) N^(-1/5) (B) and droplet_budget.py's fit rescaled (C).
+  A reproduces droplet_budget.out (8.4 GeV and 69 MeV per charge at N = 1e4, 1e14); A and B agree at large N.
+  At s = 17.41 walls are affordable above 2.8e30 (clusters) and 2.8e60 (first microhalos) charges (fit: 2e30, 5e59);
+  N_need ~ s^3; first-microhalo droplets stay above the lensing ceiling 1.8e45 for s >= 1.5e-4 nats (A, B; 2.7e-4 by C);
+  at s = 2 nats (P9 weak form) N_need = 4e57. Paper I: Appendix C and Section 5 (3e30, 3e60, independence of TC-LRIT III).
+- Item 1 (no new script): Section 7 "Which systems hold quanta", from TC-LRIT II (z_T, hot-bounded centrals r_conv
+  45-120 kpc, f_surv 0.75-0.91) and the samples (Newman et al. 2015 groups <z> = 0.36; Newman et al. 2013 clusters
+  z = 0.19-0.31; Gastaldello et al. 2007 groups, kT 1-3 keV, z <= 0.08).
+- Item 2: falsification test 4 rewritten (mass 6.2-10.9 GeV from the Section 6 table; portal cap 8.4e-45 cm^2 from
+  higgs_portal.out, lambda_HPhi < 7.1e-3).

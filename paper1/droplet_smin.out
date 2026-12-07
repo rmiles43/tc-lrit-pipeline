@@ -1,0 +1,14 @@
+(A uses n = 6d/(D0 D) and rho = 6 ln(1 + d/D0), d = D - D0, exact)
+check against droplet_budget.out (s = 17.41): eps(1e4) = 10.8, eps(1e14) = 0.0883 M
+   N = 1e+04: A 10.76, B 8.809
+   N = 1e+08: A 1.447, B 1.396
+   N = 1e+14: A 0.08829, B 0.08809
+   N = 1e+30: A 5.558e-05, B 5.558e-05
+N_need (walls affordable above):
+  s = 17.41: v = 1 km/s: A 2.8e+60, B 2.8e+60, C 5e+59; v = 30 km/s: A 4.7e+45, B 4.7e+45, C 2e+45; v = 1000 km/s: A 2.8e+30, B 2.8e+30, C 2e+30
+  s = 2.0: v = 1 km/s: A 4.2e+57, B 4.2e+57, C 8e+56; v = 30 km/s: A 7.1e+42, B 7.1e+42, C 3e+42; v = 1000 km/s: A 4.2e+27, B 4.2e+27, C 3e+27
+  s = 0.1: v = 1 km/s: A 5.2e+53, B 5.2e+53, C 9e+52; v = 30 km/s: A 8.9e+38, B 8.9e+38, C 4e+38; v = 1000 km/s: A 5.2e+23, B 5.2e+23, C 4e+23
+  s = 0.001: v = 1 km/s: A 5.2e+47, B 5.2e+47, C 9e+46; v = 30 km/s: A 8.9e+32, B 8.9e+32, C 4e+32; v = 1000 km/s: A 5.2e+17, B 5.2e+17, C 4e+17
+smallest wall cost keeping first-microhalo droplets (v = 1 km/s) above the lensing ceiling 1.8e45: s_min = 1.5e-04 nats (A)
+smallest wall cost keeping first-microhalo droplets (v = 1 km/s) above the lensing ceiling 1.8e45: s_min = 1.5e-04 nats (B)
+(C) 17.41 x (1.8e45/5e59)^(1/3) = 2.7e-04 nats
