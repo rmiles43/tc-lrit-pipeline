@@ -263,3 +263,9 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   (ATLAS BR_inv < 0.107); the s sector's tree-level lambda_eff = 3.7e-9-3.9e-5 reproduces Appendix C's sigma_N; one loop <= 2e-12.
 - Paper I text: Section 5 (universal regime, prior work), Appendix C (comparison with BKL, larger clusters), Section 7
   (Higgs portal), P3 row (Wissner-Gross 2026, Theorem 13.1), eleven references added. These scripts are not in tag v2026.12.07.
+- `python3 paper1/ns_window.py` -> ns_window.out (item 1, neutron stars): capture in three forms (agree to 0.1%), collapse
+  for non-interacting bosons at N_BEC + N_ch = 3.0e36 (Kaup) or 4.4e36 ((M_Pl/m)^2), local 0.3-0.4 GeV/cm^3:
+  sigma_N < 3.8-7.3e-51 cm^2 (Kouvaris & Tinyakov 2011: 1.3e-50 at 6.33 GeV); adopted 5.1e-51 (0.3 GeV/cm^3, Kaup).
+  Window top at lambda_s = 0.020: 3.7e-7 (0.5 GeV), 5.4e-7 (0.6), 7.3e-7 (0.7), 9.6e-7 (0.8), 1e-6 above; lifetime floor
+  reproduces 1.6e-7 / 7e-8. Globular-cluster cores at 1e3 GeV/cm^3 would close m_s < ~1 GeV (not adopted).
+  `paper1/ns_capture.py`: the first capture estimate (three forms). Paper I text: Section 6, Appendix C, Section 7.
