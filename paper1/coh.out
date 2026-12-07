@@ -1,0 +1,14 @@
+ f        D0        mu       D0/3e-1    D_c(c_s2=1)  global max of lnZ/D on [D0,D_c] still at D0?
+0        8.15485 0.735759 +8.24e-11     16.329     True
+1e-16    8.15485 0.735759 +2.46e-10     16.319     True
+4.3e-16  8.15485 0.735759 -9.25e-11     16.319     True
+1e-10    8.15485 0.735759 +1.12e-09     16.309     True
+1e-06    8.15489 0.735762 +5.74e-06     16.309     True
+0.0001   8.15954 0.736068 +5.75e-04     15.854     True
+0.001    8.20254 0.738860 +5.85e-03     14.188     True
+0.005    8.41416 0.751392 +3.18e-02     12.276     True
+0.01     8.74719 0.767427 +7.26e-02     11.397     True
+0.02     no local maximum: no dust point
+0.03     no local maximum: no dust point
+0.05     no local maximum: no dust point
+critical incoherent fraction for a dust point: f_c = 0.0193

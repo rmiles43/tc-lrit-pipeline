@@ -1,0 +1,27 @@
+=== 1. Plate w, c_s^2 against Planck-likelihood GDM bounds ===
+BAO+distance-prior bound   w/c_s2 at a=1e-4, a_eq, a_rec, z=2.2, today: ['1.3e-01/2.6e-01', '4.8e-03/9.6e-03', '1.7e-04/3.4e-04', '4.3e-12/8.5e-12', '1.3e-13/2.6e-13']
+small-scale bound (dD/D0=1.3e-22)   w/c_s2 at a=1e-4, a_eq, a_rec, z=2.2, today: ['6.5e-11/1.3e-10', '2.4e-12/4.8e-12', '8.4e-14/1.7e-13', '2.1e-21/4.3e-21', '6.5e-23/1.3e-22']
+formation model (dD/D0=4.46e-48, Appendix A)   w/c_s2 at a=1e-4, a_eq, a_rec, z=2.2, today: ['2.2e-36/4.5e-36', '8.3e-38/1.7e-37', '2.9e-39/5.8e-39', '7.3e-47/1.5e-46', '2.2e-48/4.5e-48']
+plate/radiation at formation 2.1e-12 (formation_form.py; up to 4.7e-12 with the s-decay dilution) -> any w<=1 there shifts N_eff by <1e-11
+total S/N 1000.0 eps 7e-10 -> Delta chi2 <= 4.899999999999999e-13
+total S/N 3000.0 eps 7e-10 -> Delta chi2 <= 4.409999999999999e-12
+
+=== 2. Coexistence with empty plate fixes mu ===
+mu=0.7000  D*=8.5714  P(D*)=-0.2989 M^4  closed form 6[1-ln(2/mu)]=-0.2989
+mu=0.7200  D*=8.3333  P(D*)=-0.1299 M^4  closed form 6[1-ln(2/mu)]=-0.1299
+mu=0.7358  D*=8.1548  P(D*)=-0.0000 M^4  closed form 6[1-ln(2/mu)]=+0.0000
+mu=0.7500  D*=8.0000  P(D*)=+0.1150 M^4  closed form 6[1-ln(2/mu)]=+0.1150
+mu=0.6000: droplet saturation D_s=17.8134, energy/charge D_s (units M), interior c_s^2=7.813e-01; homogeneous vac energy 1.224e+00 M^4
+mu=0.7000: droplet saturation D_s=11.5690, energy/charge D_s (units M), interior c_s^2=3.497e-01; homogeneous vac energy 2.989e-01 M^4
+mu=0.7200: droplet saturation D_s=10.1898, energy/charge D_s (units M), interior c_s^2=2.228e-01; homogeneous vac energy 1.299e-01 M^4
+mu=0.7300: droplet saturation D_s=9.2931, energy/charge D_s (units M), interior c_s^2=1.307e-01; homogeneous vac energy 4.715e-02 M^4
+mu=0.7358: droplet saturation D_s=8.1548, energy/charge D_s (units M), interior c_s^2=0.000e+00; homogeneous vac energy 0.000e+00 M^4
+mu>2/e: no root -> no self-bound droplet; homogeneous plate has P>0 (negative vacuum energy)
+mu=0.72 n=0.1: homogeneous 9.632  fragmented 10.190
+mu=0.72 n=0.001: homogeneous 138.241  fragmented 10.190
+mu=0.72 n=1e-06: homogeneous 129915.819  fragmented 10.190
+
+=== 3. Incoherent admixture: does a dust point survive? ===
+critical incoherent fraction f_c = 0.0
+f=0: dust point D0=8.1507, mu=0.73576, droplet mass shift D0/3e-1=-5.11e-04 (absorbed by M)
+phase-slip fraction per tick e^(-2*17.69) = 4.3118260328425525e-16

@@ -1,0 +1,13 @@
+D0=7.9475 mu=0.73873 lnZ=5.8710
+Lpp(D0)=-8.27363e-02 (sign gives stability)
+dD=0.01 rho=6.574e-03 P=4.135e-06 w=6.289e-04 cs2=1.258e-03
+dD=0.001 rho=6.575e-04 P=4.137e-08 w=6.291e-05 cs2=1.258e-04
+Route B: mu, D*, ln Z - mu D* (=rho_L/M4), Lpp(D*)
+0.7 f(a) and f(b) must have different signs
+0.72 f(a) and f(b) must have different signs
+0.7387 f(a) and f(b) must have different signs
+0.76 f(a) and f(b) must have different signs
+0.8 f(a) and f(b) must have different signs
+0.9 f(a) and f(b) must have different signs
+1.0 f(a) and f(b) must have different signs
+Lp range: min 0.200 at 30.00, max 0.974 at 4.93

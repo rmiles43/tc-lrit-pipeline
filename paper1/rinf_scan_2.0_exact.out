@@ -1,6 +1,12 @@
-m_s = 2 GeV, method 3 with T_dark solved exactly at every step (rinf_check.freeze3):
-  9 x canonical: r_inf = 2.251e-02, CMB margin 0.35;  10: 1.461e-02, 0.48;  11: 9.516e-03, 0.66;  12: 6.207e-03, 0.92
-  13: 4.053e-03, 1.29;  14: 2.649e-03, 1.83;  16: 1.133e-03, 3.73
-  CMB bound met for sigma v >= 12.2 x canonical, lambda_s >= 0.0163
-Checks of freeze (linear map) against freeze3 (exact T_dark): m_s 0.5, 7x: 1.0497e-02 vs 1.0504e-02; 0.5, 12x: 5.258e-04 vs 5.266e-04;
-  1.0, 9x: 7.942e-03 vs 8.046e-03; 2.0, 9x: 1.983e-02 vs 2.251e-02. ln Y and Y forms agree to 1e-4 at 3.5-10x (m_s 0.5).
+m_s = 2 GeV, sigma v = 9 x canonical (exact T_dark): r_inf = 2.251e-02, CMB margin 0.35
+m_s = 2 GeV, sigma v = 10 x canonical (exact T_dark): r_inf = 1.461e-02, CMB margin 0.48
+m_s = 2 GeV, sigma v = 11 x canonical (exact T_dark): r_inf = 9.516e-03, CMB margin 0.66
+m_s = 2 GeV, sigma v = 12 x canonical (exact T_dark): r_inf = 6.207e-03, CMB margin 0.92
+m_s = 2 GeV, sigma v = 13 x canonical (exact T_dark): r_inf = 4.053e-03, CMB margin 1.29
+m_s = 2 GeV, sigma v = 14 x canonical (exact T_dark): r_inf = 2.649e-03, CMB margin 1.83
+m_s = 2 GeV, sigma v = 16 x canonical (exact T_dark): r_inf = 1.133e-03, CMB margin 3.73
+CMB bound met for sigma v >= 12.2 x canonical, lambda_s >= 0.0163
+check m_s = 0.5, 7 x canonical: interpolated map 1.0497e-02, exact T_dark 1.0504e-02
+check m_s = 0.5, 12 x canonical: interpolated map 5.2581e-04, exact T_dark 5.2661e-04
+check m_s = 1.0, 9 x canonical: interpolated map 7.9421e-03, exact T_dark 8.0460e-03
+check m_s = 2.0, 9 x canonical: interpolated map 1.9834e-02, exact T_dark 2.2506e-02

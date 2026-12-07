@@ -6,12 +6,15 @@ HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 import rinf_check as RC, kd_relic as R, relic_and_s as RS
 ms=float(sys.argv[1]); t0=time.time()
 fn=os.path.join(HERE,f'td3_{ms}.npy')
-if os.path.exists(fn):              # map saved by an earlier run; spot-check three points against fresh solves
-    Tg,td3=np.load(fn); chk=[]
-    for i in (60,85,110):
-        if Tg[i]<RC.FS[ms][0]:
-            Td,mu,x=RC.Td3(Tg[i],ms,[np.log(td3[i]*1.1),np.log(0.5)]); chk.append(Td/td3[i]-1)
-    spot=f"saved map, spot check max |fresh/saved - 1| = {max(abs(c) for c in chk):.1e}" if chk else "saved map"
+if os.path.exists(fn):              # map saved by an earlier run; check it against its two defining equations
+    Tg,td3=np.load(fn); res=[]
+    for i in range(0,len(Tg),10):
+        if Tg[i]<RC.FS[ms][0] and Tg[i]>5e-3:
+            T=Tg[i]; tn=RC.FS[ms][1]*R.sSM(T); ts=3/106.75*R.sSM(T)
+            from scipy.optimize import brentq
+            mu=brentq(lambda u: np.log(RC.s_thermo(td3[i],ms,u)[0]/tn),-50*ms,ms*(1-1e-12))
+            n,ss=RC.s_thermo(td3[i],ms,mu); res.append(abs(np.log((ss+RC.phi_entropy(td3[i]))/ts)))
+    spot=f"saved map; entropy-equation residual at fixed s number, max over T > 5 MeV: {max(res):.0e}"
 else:
     Tg=np.exp(np.linspace(np.log(RC.m/5),np.log(1e-3),120)); td3=[]; guess=None
     for T in Tg:
@@ -46,5 +49,4 @@ ok3=np.isfinite(mar); lm=np.log(np.array(mar)[ok3]); K=list(np.array(K)[ok3])
 if lm[0]<0<lm[-1]:
     kmin=np.exp(np.interp(0,lm,np.log(K))); lam=np.sqrt(64*np.pi*RC.m**2*kmin*3e-26/RC.GEV2CM3S/np.sqrt(1-ms**2/RC.m**2))
     out.append(f"   CMB bound met for sigma v >= {kmin:.1f} x canonical, lambda_s >= {lam:.4f}")
-out.append(f"   ({time.time()-t0:.0f} s)")
 open(os.path.join(HERE,f'rinf_scan_{ms}.out'),'w').write("\n".join(out)+"\n"); print("\n".join(out))
