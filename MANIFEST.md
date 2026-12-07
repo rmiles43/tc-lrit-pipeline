@@ -214,3 +214,9 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   three-body 3e-7 to 6e-5; sigma_N 2e-57 to 3e-49 cm^2 (neutrino fog ~1e-45 near 6 GeV); radiative s mass 0.06-0.07 GeV
   (resolves the 0.05 vs 0.1 rebuild discrepancy); |da/a| < 4e-5; one-loop ~2e-9.
   Paper I updated (Sections 6, 7, Appendices A, C, code table).
+
+## Round 19, referee item 4 (2026-12-07): Lambda_O notation
+- Paper I: O_L and Phi^2(udd)^2 written with the operator scale Lambda_O (C2 row, Section 6); Lambda_T labelled the rate
+  scale (Section 6 table, Appendix B table, Figure 4 caption and axis); Appendix B collider weights with Lambda_O, and
+  sigma_N ~ m_N^(2n-2)/Lambda_O^(2n) noted as evaluated at c = 1 (own coefficients c_n, computed only for O_L, raise it).
+- figures/make_figs.py I6: top-axis label "rate scale Lambda_T (TeV)"; figures/I6_sigma_TD.png regenerated (curve unchanged).

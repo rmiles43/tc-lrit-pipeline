@@ -211,5 +211,5 @@ if 'I6' in which:
     top=ax.twiny(); top.set_xscale('log'); top.set_xlim(15,P.TF)
     Lt=[10,20,30,50,70,100,130]; from scipy.optimize import brentq
     top.set_xticks([brentq(lambda t: C.LamT(t)/1e3-L,1,1e3) for L in Lt]); top.set_xticklabels([str(L) for L in Lt],fontsize=8); top.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter()); top.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
-    top.set_xlabel('Λ_T for O_L (TeV)',fontsize=9); top.grid(False)
+    top.set_xlabel('rate scale Λ_T (TeV)',fontsize=9); top.grid(False)
     save(f,'I6_sigma_TD')
