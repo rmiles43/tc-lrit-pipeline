@@ -28,4 +28,6 @@ if __name__=='__main__':
     print(f"offset from the dust point today dD/D0 = {off:.2e} (Lyman-alpha bound 4.1e-23)")
     rp=6*np.log(Dc/3)-6; rr=np.pi**2/30*P.GSF*k**4
     print(f"plate energy at formation / radiation = {rp/rr:.1e} (rho_plate = M^4 [6 ln(D_c/3) - 6] = {rp:.3f} M^4)")
+    for F in (1.12,1.79):      # with the s-decay entropy release (kd_relic_b.py, r19d.py): T_f lower by F^(-1/3), radiation by F^(-4/3)
+        print(f"  with entropy release F = {F}: plate energy at formation / radiation = {rp/rr*F**(4/3):.1e}")
     print(f"M = {P.M*1e3:.1f} MeV = {P.M/P.mp:.3f} m_p; M = m_p would give Omega_c/Omega_b = {P.R_NC*D0*P.mp/P.mp:.2f}")

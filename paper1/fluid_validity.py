@@ -5,25 +5,26 @@ hbarc=1.9733e-16  # GeV m
 M=P.M; D0=3*np.e; Mpl=2.435e18  # reduced Planck mass, GeV
 rho_crit=8.098e-47*0.674**2; rho_c0=0.264*rho_crit  # GeV^4
 print(f"rho_c today = {rho_c0:.2e} GeV^4")
+CS2F=(P.MU-6/P.DC)/(6/P.D0)/(1+P.ZF)**3   # formation model: c_s^2 = dD/D0 today (Appendix A), 4.46e-48
 def sc(rho,cs2):
     cs=np.sqrt(cs2); L4=4*np.pi*rho*cs**5; L=L4**0.25
     k=L/(hbarc*cs)  # m^-1
     return L, 1/k
 print("\n1) EFT strong-coupling length (local rest frame), Lambda^4 ~ 4 pi rho cs^5, k_s = Lambda/cs")
-for lab,cs2_0 in [("small-scale bound",1.3e-22),("formation model",1e-47)]:
+for lab,cs2_0 in [("small-scale bound",1.3e-22),("formation model",CS2F)]:
   for env,a,delta in [("recombination, mean",1/1090,0),("today, mean",1,0),("MW halo, delta=1e5",1,1e5)]:
     rho=rho_c0*a**-3*(1+delta); cs2=cs2_0*a**-3*(1+delta)
     L,l=sc(rho,cs2); print(f"  {lab:18s} {env:22s} cs2={cs2:.1e}  Lambda={L:.1e} GeV  l_s={l:.1e} m")
-print("\n2) Mach number v/cs today, v=300 km/s:", [f"{1e-3/np.sqrt(c):.1e}" for c in (1.3e-22,1e-47)])
+print("\n2) Mach number v/cs today, v=300 km/s:", [f"{1e-3/np.sqrt(c):.1e}" for c in (1.3e-22,CS2F)])
 print("\n3) Higher-derivative term c1 (box phi)^2 / M^2 :  omega^2 = cs^2 k^2 + c1 D0^2 k^4/(6 M^2)")
 print(f"   A = P_X/cs^2 = 6/D0^2 = {6/D0**2:.3f};  effective particle mass m_eff = sqrt(6)/(2 D0) M/sqrt(c1) = {np.sqrt(6)/(2*D0)*M*1e3:.0f} MeV/sqrt(c1)")
-for lab,cs2 in [("bound, today",1.3e-22),("formation, today",1e-47),("bound, MW halo",1.3e-17),("formation, MW halo",1e-42)]:
+for lab,cs2 in [("bound, today",1.3e-22),("formation, today",CS2F),("bound, MW halo",1.3e-17),("formation, MW halo",CS2F*1e5)]:
     khd=np.sqrt(cs2*6)/D0*M/hbarc
     print(f"   {lab:20s} k^4 term dominates below l_hd = {1/khd:.1e} m (c1=1)")
 # ghost-condensate regime: mixing with gravity matters when cs2 < c1 D0^2 M^2/(6 Mpl^2) roughly
 th=D0**2*M**2/(6*Mpl**2); print(f"\n4) GC-type gravity mixing relevant only if cs2 < ~ D0^2 M^2/(6 Mpl^2) = {th:.1e} (c1=1)")
 print(f"   GC Jeans length Mpl/M^2 = {Mpl/M**2*hbarc:.1e} m, time Mpl^2/M^3 = {Mpl**2/M**3*6.582e-25/3.156e13:.2f} Myr")
-for lab,c0 in [("bound",1.3e-22),("formation",1e-47)]:
+for lab,c0 in [("bound",1.3e-22),("formation",CS2F)]:
     a=(c0/th)**(1/3); print(f"   {lab}: cs2 falls below threshold at a = {a:.1e} (z = {1/a-1:.1e})" if a<1 else f"   {lab}: never")
 # shell crossing estimate: delta at equality for very small scales
 zeta=np.sqrt(2.1e-9)
@@ -47,7 +48,7 @@ for s in (2.,17.69):
     except Exception as e: print("  none",e)
 
 print("\n6) table rows: l_s and l_hd")
-for lab,c0 in [("bound",1.3e-22),("formation",1e-47)]:
+for lab,c0 in [("bound",1.3e-22),("formation",CS2F)]:
   for env,a,d in [("recomb",1/1090,0),("today",1,0),("halo",1,1e5)]:
     rho=rho_c0*a**-3*(1+d); cs2=c0*a**-3*(1+d); L,l=sc(rho,cs2); lhd=D0/np.sqrt(6*cs2)*hbarc/M
     print(f"  {lab:9s} {env:7s} cs2={cs2:.1e} l_s={l:.1e} m  l_hd={lhd:.1e} m")

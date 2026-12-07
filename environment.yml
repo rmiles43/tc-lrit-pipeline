@@ -1,0 +1,11 @@
+name: tc-lrit
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+      - numpy==2.5.3
+      - scipy==1.18.1
+      - matplotlib==3.11.2
+# CLASS (optional, Appendix F Boltzmann check only): see requirements.txt.

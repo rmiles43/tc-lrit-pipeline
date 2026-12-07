@@ -43,7 +43,9 @@ hbarc=1.9733e-16; M=P.M; l=hbarc/M; c=2.998e8; G=6.674e-11
 print(f"(9) l = {l:.2e} m")
 for lab,g,r in (("Milky Way halo",2e-10,8e20),("Earth's surface",9.8,6.4e6),("neutron-star surface",1e12,1.2e4)):
     grad=l*g/c**2              # phase difference per tick across one spacing, static (gauge-removable)
-    curv=(g/r)/c**2*l**2       # holonomy around one triangle from tidal curvature
+    curv=(g/r)/c**2*l**2       # holonomy around one triangle from tidal curvature, estimate R ~ g/(r c^2)
     print(f"   {lab:22s}: static gradient l g/c^2 = {grad:.1e} rad/tick; tidal holonomy R l^2 = {curv:.1e} rad; f ~ (holonomy)^2 = {curv**2:.0e}")
+Mns=1.4*1.989e30; rns=1.2e4; Rtid=2*G*Mns/(c**2*rns**3)   # exact radial tidal component of Schwarzschild, 1.4 M_sun, 12 km
+print(f"   neutron star, 2GM/(c^2 r^3) l^2 = {Rtid*l**2:.1e} rad; f ~ {(Rtid*l**2)**2:.0e}")
 h=1e-20; f_gw=1e3   # loud GW strain, LIGO band
 print(f"   GW, h={h:g} at {f_gw:g} Hz: differential phase per tick ~ h (2 pi l f/c) = {h*2*np.pi*l*f_gw/c:.0e}")

@@ -2,14 +2,14 @@ import numpy as np
 from scipy.optimize import brentq, minimize_scalar
 e=np.e
 print("=== 1. Plate w, c_s^2 against Planck-likelihood GDM bounds ===")
-for lab,w0 in [("BAO+distance-prior bound",1.3e-13),("small-scale bound (dD/D0=1.3e-22)",6.5e-23),("formation model (dD/D0=1e-47)",5e-48)]:
+for lab,w0 in [("BAO+distance-prior bound",1.3e-13),("small-scale bound (dD/D0=1.3e-22)",6.5e-23),("formation model (dD/D0=4.46e-48, Appendix A)",2.23e-48)]:
     row=[]
     for a in [1e-4,3e-4,1/1090.,1/3.2,1.0]:
         w=w0*a**-3; row.append(f"{w:.1e}/{2*w:.1e}")
     print(lab,"  w/c_s2 at a=1e-4, a_eq, a_rec, z=2.2, today:",row)
 # fraction of total density in the plate's stiff phase (w>0.01): from formation
 # dD/D0 ~ a^-3 relative; stiff phase lasts ~1 e-fold; rho_plate/rho_rad at formation 3e-12
-print("plate/radiation at formation 3e-12 -> any w<=1 there shifts N_eff by <1e-11")
+print("plate/radiation at formation 2.1e-12 (formation_form.py; up to 4.7e-12 with the s-decay dilution) -> any w<=1 there shifts N_eff by <1e-11")
 # Delta chi2 bound: fractional C_l change <= eps; Delta chi2 <= eps^2 * (total S/N)^2
 for SN in [1e3,3e3]:
     print("total S/N",SN,"eps 7e-10 -> Delta chi2 <=",(7e-10*SN)**2)

@@ -232,3 +232,15 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   m_c 6.29-6.30. The posterior script reproduces 0.72 at the undiluted T_f = 376 GeV.
 - Paper I updated: abstract (Lambda_T 65-128 TeV; Bayes factor about 500, 480-520 across F, 10 to 1e4 across floors),
   Sections 1, 2, 6, 7, 8, Appendices A and B, status table; kappa stated as 399-467 with the dilution (485 without).
+
+## Round 19, referee item 2 (2026-12-07): reproducibility
+- Step 1, discrepancies: plate energy/radiation 2.2e-12 (formation_form.py; analytic 2.1e-12; 2.5-4.7e-12 with the
+  s-decay dilution); strong coupling 12 um (recombination, small-scale bound) and 49 m (today, formation model) once
+  fluid_validity.py takes c_s^2 = dD/D0 = 4.46e-48 from params (was 1e-47); neutron-star holonomy 1.5e-40 with the exact
+  tidal term 2GM/(c^2 r^3) (checks_6_12.py; g/r gives 6e-41), GW 5e-41; Andrade-alone freeze-out 2.1; plateau forecasts
+  from ceiling_forecast.py (D). tests.py formation-model w0 = 2.23e-48 (was 5e-48); Appendix F formation-model w column
+  2e-36, 9e-38, 3e-39, 7e-47, 2e-48; figures/make_figs.py I2 (Figure 6) uses a_f = 1/(1+z_f) from params (was 2.8e-16,
+  z_f = 3.6e15). Radiative s mass and one-loop shift were resolved in round 19 (r19d.py).
+- Step 2: requirements.txt and environment.yml (Python 3.13, numpy 2.5.3, scipy 1.18.1, matplotlib 3.11.2; CLASS
+  optional). external/qlat2.py stays missing: it serves only stability_bounds.py item (2), a TC-LRIT II calculation that
+  the script skips cleanly and Paper I does not cite (Paper I uses item (1)).

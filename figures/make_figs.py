@@ -24,12 +24,13 @@ if 'I1' in which:
     ax.set_xlim(0,20); ax.set_ylim(0,14); ax.set_xlabel('registration rate D'); ax.set_ylabel('ln Z per element'); ax.legend(loc='upper left',fontsize=8)
     ax.set_title('The dust point is where μD touches the closed-lattice free energy',fontsize=9,loc='left'); save(f,'I1_dust_point')
 if 'I2' in which:
+    sys.path.insert(0,W0+'/pipeline/paper1'); import params as P
     a=np.logspace(-16,0,800)
     def w_of(a,af):
         u=0.5*af**3/a**3; w=np.where(u<0.5,np.where(u<1e-3,u/2+5*u*u/12,(1/(1-np.minimum(u,0.49))-1+np.log1p(-np.minimum(u,0.49)))/(-np.log1p(-np.minimum(u,0.49)))),1/3)
         return np.where(a<af,1/3,w)
     f,ax=plt.subplots(figsize=(6,3.8))
-    for af,lab,col,ls in ((2.8e-16,'formation model (z_f = 3.6 × 10¹⁵)',K1,'-'),(6.4e-8,'small-scale bound (a_f = 6.4 × 10⁻⁸)',K2,'--')):
+    for af,lab,col,ls in ((1/(1+P.ZF),f'formation model (z_f = {P.ZF/1e15:.1f} × 10¹⁵)',K1,'-'),(6.4e-8,'small-scale bound (a_f = 6.4 × 10⁻⁸)',K2,'--')):
         ax.loglog(a,w_of(a,af),color=col,ls=ls,label=lab)
     ax.axvline(1/1090,color=GR,lw=1,ls=':'); ax.text(1/1090*1.5,1e-45,'recombination',fontsize=8,color='#555',rotation=90,va='bottom')
     ax.axhline(2.4e-3,color=K3,lw=1.2,ls='-.'); ax.text(3e-6,1e-5,'Planck limit on w (99.7%)',fontsize=8,color='#333')

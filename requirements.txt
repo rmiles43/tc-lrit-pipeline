@@ -1,0 +1,8 @@
+# TC-LRIT pipeline: Python environment (Python 3.13).
+# Every Paper I script and figure needs only these. Versions are the ones the committed outputs were produced with.
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+# Optional, not installed by pip here: CLASS (class_public, v3.x) for the Boltzmann check of Appendix F
+# (paper1/ini/*.ini with paper1/ini/compare.py); the Planck-fit notebook paper1/Paper1_Planck_fit_v3.ipynb
+# installs CAMB, Cobaya and a patched classy itself and is not part of the reproduced results.
