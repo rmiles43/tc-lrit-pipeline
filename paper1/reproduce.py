@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 J = int(sys.argv[sys.argv.index('-j') + 1]) if '-j' in sys.argv else 4
-TIMEOUT = 1800
+TIMEOUT = int(os.environ.get('REPRO_TIMEOUT', 7200))   # rinf_check.py alone takes > 30 min
 PY = [sys.executable, '-W', 'ignore']
 
 # Outputs whose command is not "python3 <same name>.py" in the output's own directory.
@@ -86,12 +86,11 @@ def run(job, ref):
 def figures(ref):
     import numpy as np, matplotlib.image as mpimg
     work = os.environ.get('TCLRIT_WORK') or os.path.join(REPO, '.work'); out = []
-    p = subprocess.run(PY + ['make_figs.py'] + [i for i, _ in FIGS], cwd=os.path.join(REPO, 'figures'),
-                       capture_output=True, text=True, timeout=TIMEOUT)
     for i, fn in FIGS:
+        p = subprocess.run(PY + ['make_figs.py', i], cwd=os.path.join(REPO, 'figures'), capture_output=True, text=True, timeout=TIMEOUT)
         new = os.path.join(work, 'figs', fn); old = os.path.join(REPO, 'figures', fn)
         if p.returncode or not os.path.exists(new):
-            out.append((f'figures/{fn}', f'FAILED ({p.returncode})', p.stderr[-300:])); continue
+            out.append((f'figures/{fn}', f'FAILED ({p.returncode})', p.stderr.strip().splitlines()[-1] if p.stderr.strip() else '')); continue
         a, b = mpimg.imread(old), mpimg.imread(new)
         if a.shape != b.shape: out.append((f'figures/{fn}', 'DIFFERS', f'size {a.shape} vs {b.shape}')); continue
         n = int((np.abs(a - b) > 0).any(axis=-1).sum())

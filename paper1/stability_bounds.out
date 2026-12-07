@@ -3,7 +3,7 @@
    D0   D= 8.155: closed  6.000, open  1.837, margin +4.163 nats per element
    D_c  D=16.310: closed 10.159, open  2.377, margin +7.782 nats per element
 (2) naive y_H = D_m at Omega_L = 0.325, z = 0.65  (not used: TC-LRIT II maps y_H to D_H through the adopted law)
-(2) adopted law not available: [Errno 2] No such file or directory: '/home/claude/work/pipeline/.work/qlat2.py'
+(2) adopted law not available: FileNotFoundError qlat2.py
 (3) g=0.5, s=17.41: N_min = 1.3e+03  (min mass 8 TeV)
 (3) g=0.5, s=18.71: N_min = 1.6e+03  (min mass 10 TeV)
 (3) g=1.0, s=17.41: N_min = 1.0e+04  (min mass 66 TeV)

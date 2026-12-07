@@ -141,7 +141,7 @@ if 'I0' in which:
     a2.set_xticks([0.1,0.226,0.66,1,3.724,3*e,6*e]); a2.set_xticklabels(['0.1','0.23','0.66','1','3.72','3e','6e'],fontsize=8)
     a2.legend(loc='upper left',fontsize=7.5); save(f,'I0_phase_diagram')
 if 'I4' in which:
-    sys.path.insert(0,W0+'/p1rev'); src=open(W0+'/p1rev/droplet_N.py').read(); g={}; exec(src.split('for mu,lab in')[0],g); drop=g['drop']
+    P1=_os.path.join(_tclrit_repo(),'paper1'); sys.path.insert(0,P1); src=open(P1+'/droplet_N.py').read(); g={}; exec(src.split('for mu,lab in')[0],g); drop=g['drop']
     Ns=np.logspace(0,12,121); mu=2/e
     f,ax=plt.subplots(figsize=(6,3.8))
     for sg,col,lab,lw in ((17.41*0.5,K3,'g = 0.5',1.4),(17.41,K1,'computed wall, g = 1 (s = 17.4)',2.2),(17.41*2,K2,'g = 2',1.4)):

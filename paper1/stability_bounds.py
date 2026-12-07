@@ -29,7 +29,7 @@ try:
     fD=lambda OL: np.interp(np.pi*(1-OL)/np.sqrt(OL),yy,gg)-3.724
     OLc=brentq(fD,0.05,0.68); zc=((0.685/OLc-0.685)/0.315)**(1/3)-1
     print(f"(2) D_H = D_m (TC-LRIT II adopted law) at Omega_L = {OLc:.3f}, z = {zc:.2f}")
-except Exception as ex: print("(2) adopted law not available:",ex)
+except Exception as ex: print("(2) adopted law not available:",type(ex).__name__,os.path.basename(getattr(ex,"filename",None) or str(ex)))
 # (3) N_min vs geometric factor
 exec(open(os.path.join(here,'droplet_N.py')).read().split('for mu,lab in')[0])
 for g in (0.5,1.0,2.0):
