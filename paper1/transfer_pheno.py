@@ -3,7 +3,7 @@
 A transfer operator of power n has Gamma_T = T^(2n+1)/Lambda_T^(2n); O_L has n = 3, Phi^2(udd)^2 has n = 7.
 For T_D = 130 GeV (and on the plateau, T_D = 160 and T_f): Lambda_T; the incoherent fraction per tick at formation,
 p = e^-1 Gamma_T(T_f)/M; the lowest T_D with p < f_c = 0.019; sigma_N ~ m_N^(2n-2)/Lambda_T^(2n) for an operator with
-quarks; the LHC weight (sqrt(s)/Lambda_T)^(2n) at 2 TeV; the induced nucleon destruction Phi* n -> Phi nbar of the
+quarks; the LHC weight (sqrt(s)/Lambda_T)^(2n) at 2 TeV; the induced nucleon destruction Phi n -> Phi* nbar of the
 n = 7 quark operator and the nucleon lifetime in the local dark-matter density.
 Check: p from Gamma_T = H(T_D) (T_f/T_D)^(2n+1) and from T_f^(2n+1)/Lambda_T^(2n) directly.
 """
@@ -26,5 +26,5 @@ if __name__=='__main__':
     for TD in (160,P.TF):
         L=Lam(TD,3); print(f"  T_D = {TD:.0f} GeV: Lambda_T = {L/1e3:.1f} TeV, p at formation {pform(TD,3):.1e}, LHC weight {(2e3/L)**6:.1e}")
     L7=Lam(130,7); sig=mN**12/L7**14*GEV2CM2; n_loc=0.4/P.MC; tau=1/(n_loc*sig*2.3e7)/3.156e7
-    print(f"quark operator Phi^2(udd)^2 (n = 7), T_D = 130 GeV: Lambda_T = {L7/1e3:.2f} TeV; Phi* n -> Phi nbar sigma ~ {sig:.0e} cm^2; "
+    print(f"quark operator Phi^2(udd)^2 (n = 7), T_D = 130 GeV: Lambda_T = {L7/1e3:.2f} TeV; Phi n -> Phi* nbar sigma ~ {sig:.0e} cm^2; "
           f"nucleon lifetime in 0.4 GeV/cm^3 at 230 km/s ~ {tau:.0e} yr")

@@ -1,0 +1,8 @@
+Phi^2 (LH)^2 (earlier drafts)                  dB = +0, dL = -2, dD = -2;  d(B-L-D) = +4, d(D+L) = -4, d(D-L) = +0, d(D-B) = -2
+Phi*^2 (LH)^2 (corrected O_L)                  dB = +0, dL = -2, dD = +2;  d(B-L-D) = +0, d(D+L) = +0, d(D-L) = +4, d(D-B) = +2
+Phi^2 (udd)^2 (quark operator)                 dB = -2, dL = +0, dD = -2;  d(B-L-D) = +0, d(D+L) = -2, d(D-L) = -2, d(D-B) = +0
+sphaleron (dB = dL)                            dB = +3, dL = +3, dD = +0;  d(B-L-D) = +0, d(D+L) = +3, d(D-L) = -3, d(D-B) = -3
+Weinberg operator (LH)^2                       dB = +0, dL = -2, dD = +0;  d(B-L-D) = +2, d(D+L) = -2, d(D-L) = +2, d(D-B) = +0
+Phi* n -> Phi nbar (as written)                dB = -2, dL = +0, dD = +2;  d(B-L-D) = -4, d(D+L) = +2, d(D-L) = +2, d(D-B) = +4
+Phi n -> Phi* nbar (corrected)                 dB = -2, dL = +0, dD = -2;  d(B-L-D) = +0, d(D+L) = -2, d(D-L) = -2, d(D-B) = +0
+Phi Phi <-> L L H H                            dB = +0, dL = +2, dD = -2;  d(B-L-D) = +0, d(D+L) = +0, d(D-L) = -4, d(D-B) = -2

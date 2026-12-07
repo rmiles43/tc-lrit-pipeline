@@ -1,6 +1,6 @@
 """Paper I, Appendix B: lepton number and the transfer operator O_L (rebuilt 2026-12-06).
 
-(1) A Majorana mass from O_L would need <Phi Phi>. For a hypothetical condensate holding all the charge,
+(1) A Majorana mass from O_L = Phi*^2 (LH)^2/Lambda_T^3 + h.c. would need <Phi* Phi*>. For a hypothetical condensate holding all the charge,
     |Phi|^2 = n/(2 m), m_nu ~ |Phi|^2 v^2/Lambda_T^3, at formation (T_f, Lambda_T = 132 TeV), at T_D = 160 GeV and at
     T*, and in the Galaxy today (0.4 GeV/cm^3, the smallest plateau scale 65 TeV).
     n(T) by two routes: (a) n = (n_c/n_b) eta_b (g_s(T)/g_s0) (2 zeta(3)/pi^2) T^3; (b) n = (rho_c0/m)(s(T)/s0).

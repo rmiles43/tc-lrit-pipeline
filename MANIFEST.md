@@ -145,3 +145,7 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   at m_c = 6.29 GeV). Radiative s mass: 0.05 GeV (paper: about 0.1 GeV). One-loop s bubbles: 3e-10 (paper: about 1e-9).
 - Not rebuilt: TC-LRIT II-IV scripts written after the archive date (Paper II core.py, angmom.py and p2_deltaf.py read params.py in the
   lost version); stability_bounds.py item (2) needs external/qlat2.py.
+- Transfer-operator charges (2026-12-07): `python3 paper1/charge_check.py` → the earlier Phi^2 (LH)^2 conserves D - L and breaks
+  B - L - D; the corrected O_L = Phi*^2 (LH)^2/Lambda_T^3 + h.c. conserves D + L and B - L - D, as does Phi^2 (udd)^2 (D - B);
+  the Weinberg operator changes B - L - D by two units; the nucleon-destruction process is Phi n -> Phi* nbar. The equilibrium code
+  (crossover.py, conserved charge B - L - D) is unchanged. Paper I Sections 2, 6 and Appendix B corrected.
