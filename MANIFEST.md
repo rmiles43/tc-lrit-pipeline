@@ -286,3 +286,12 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   z = 0.19-0.31; Gastaldello et al. 2007 groups, kT 1-3 keV, z <= 0.08).
 - Item 2: falsification test 4 rewritten (mass 6.2-10.9 GeV from the Section 6 table; portal cap 8.4e-45 cm^2 from
   higgs_portal.out, lambda_HPhi < 7.1e-3).
+- Item 4 (cut-off and w): `paper1/kd_relic.py` step (4) defined T_eff as a closure inside a loop, so every case used the
+  last case's p2, a_x (m_s = 2 GeV, B); fixed by binding them as defaults. T_kd (step 3) unchanged; step (4) w and the
+  free-streaming numbers now per case: w at T_kd 5e-6-7e-4, a = 1e-4 2e-18-3e-17, recombination 2e-20-4e-19 (text had
+  5e-5-4e-3, 2e-17-2e-16, 2e-19-2e-18). kd_relic_b.out and r19d.out are unchanged by the fix.
+  `python3 paper1/w_check.py` -> w_check.out: the same w from kd_relic_b's dark temperature (agrees).
+  `python3 paper1/cutoff_check.py` -> cutoff_check.out: linear-GR growth with the quanta held to s (r18lib) halves only at
+  k = 2.6-7.0e6 h/Mpc (stable when matched twice as late); no damping at the horizon at T_kd (5e4-1.4e5 h/Mpc); the cut-off
+  is free streaming, k_fs = 2.1-8.8e5 (quanta after T_kd; closed form within 10%) and 1.6-4.2e5 with the s gas before
+  T_kd (kd_relic.py (4), fixed). Paper I: k = 2e5-9e5 h/Mpc in Section 6 and test 1; w values in Sections 2, 4, 6, 8, App. C.

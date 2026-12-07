@@ -89,7 +89,7 @@ if __name__=='__main__':
             out=[]
             for key in ("A","B"):
                 Tx,p2=TE[(ms,key)]; ax=K.a_of(Tx)
-                def Teff(T): return p2*(ax/K.a_of(T))**2/(3*ms)
+                def Teff(T,p2=p2,ax=ax,ms=ms): return p2*(ax/K.a_of(T))**2/(3*ms)   # defaults bind this case (late-binding fix)
                 def nsT(T): return YB*sSM(T)*np.exp(-1/(2*K.H(T))*1/(tau/HBAR))
                 def gA(T): return 4/3*ms/(m+ms)*nsT(T)*sig*np.sqrt(8*Teff(T)/(np.pi*mu))
                 def gB(T,N=200000):

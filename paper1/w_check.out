@@ -1,0 +1,10 @@
+tau = 1e-03 s, m_s = 0.5 GeV, T_eff A: T_kd = 8.14 MeV; w at T_kd 4.5e-05 (hand estimate 4.5e-05), at a = 1e-4 1.9e-18, at recombination 2.2e-20; n lambda^3 = 3.7e-11
+tau = 1e-03 s, m_s = 0.5 GeV, T_eff B: T_kd = 8.14 MeV; w at T_kd 6.0e-05 (hand estimate 6.0e-05), at a = 1e-4 2.5e-18, at recombination 3.0e-20; n lambda^3 = 2.4e-11
+tau = 1e-03 s, m_s = 2.0 GeV, T_eff A: T_kd = 8.11 MeV; w at T_kd 4.4e-05 (hand estimate 4.4e-05), at a = 1e-4 1.9e-18, at recombination 2.2e-20; n lambda^3 = 3.7e-11
+tau = 1e-03 s, m_s = 2.0 GeV, T_eff B: T_kd = 8.11 MeV; w at T_kd 7.0e-04 (hand estimate 7.0e-04), at a = 1e-4 3.0e-17, at recombination 3.6e-19; n lambda^3 = 5.8e-13
+tau = 1e-02 s, m_s = 0.5 GeV, T_eff A: T_kd = 2.86 MeV; w at T_kd 5.5e-06 (hand estimate 5.5e-06), at a = 1e-4 1.9e-18, at recombination 2.2e-20; n lambda^3 = 3.7e-11
+tau = 1e-02 s, m_s = 0.5 GeV, T_eff B: T_kd = 2.86 MeV; w at T_kd 7.4e-06 (hand estimate 7.4e-06), at a = 1e-4 2.5e-18, at recombination 3.0e-20; n lambda^3 = 2.4e-11
+tau = 1e-02 s, m_s = 2.0 GeV, T_eff A: T_kd = 2.84 MeV; w at T_kd 5.4e-06 (hand estimate 5.4e-06), at a = 1e-4 1.9e-18, at recombination 2.2e-20; n lambda^3 = 3.7e-11
+tau = 1e-02 s, m_s = 2.0 GeV, T_eff B: T_kd = 2.84 MeV; w at T_kd 8.6e-05 (hand estimate 8.6e-05), at a = 1e-4 3.0e-17, at recombination 3.6e-19; n lambda^3 = 5.8e-13
+ranges: w at T_kd 5.4e-06-7.0e-04; a = 1e-4 1.9e-18-3.0e-17; recombination 2.2e-20-3.6e-19; n lambda^3 5.8e-13-3.7e-11
+text (from kd_relic.py (4)): 5e-5-4e-3 at T_kd, 2e-17-2e-16 at a = 1e-4, 2e-19-2e-18 at recombination; n lambda^3 6e-13-4e-11
