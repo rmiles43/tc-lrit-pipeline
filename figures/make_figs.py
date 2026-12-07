@@ -4,12 +4,12 @@ def _tclrit_repo(p=_os.path.dirname(_os.path.abspath(globals().get('__file__', _
     return p
 WORK = _os.environ.get('TCLRIT_WORK') or _os.path.join(_tclrit_repo(), '.work')   # see setup_paths.sh
 import numpy as np, sys, os, pickle
-import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+import matplotlib, matplotlib.ticker; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 W0=WORK; OUT=W0+'/figs'
 K1,K2,K3,K4,GR='#257de0','#f47230','#00b894','#f2a600','#8a8a8a'
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'axes.grid':True,'grid.color':'#e6e6e6','grid.linewidth':0.6,
                      'lines.linewidth':2,'legend.frameon':False,'figure.dpi':150,'axes.edgecolor':'#9a9a9a','axes.labelcolor':'#333','xtick.color':'#555','ytick.color':'#555'})
-which=sys.argv[1:] or ['I0','I1','I2','I4','II1','II2','III1','IV1','IV2','IV3']
+which=sys.argv[1:] or ['I0','I1','I2','I4','I5','I6','II1','II2','III1','IV1','IV2','IV3']
 def save(f,n): f.tight_layout(); f.savefig(f'{OUT}/{n}.png'); plt.close(f); print('saved',n,flush=True)
 e=np.e
 if 'I1' in which:
@@ -152,3 +152,64 @@ if 'I4' in which:
     ax.set_xlabel('charges per droplet N'); ax.set_ylabel('energy per charge (units of M)'); ax.set_ylim(7,400)
     ax.legend(loc='upper right',fontsize=8); ax.set_title('Droplet energy per charge; dots mark the smallest causal droplet',fontsize=9,loc='left')
     save(f,'I4_droplet_energy')
+
+if 'I5' in which or 'I6' in which:
+    sys.path.insert(0,W0+'/pipeline/paper1'); import params as P
+if 'I5' in which:
+    # Figure 5: sigma/m of the scalar realization against velocity, with the data of the Section 7 table (rebuilt 2026-12-06)
+    hbarc_cm=0.19733e-13; GeV_g=1.783e-24
+    def sm(v,mu=2/e,mc=P.MC):
+        a=216/(4*np.pi*mu**4*mc); k=mc*(v/3e5)/2
+        return 8*np.pi*(a*hbarc_cm)**2/(1+(k*a)**2)/(mc*GeV_g)
+    v=np.logspace(1,4,300)
+    f,ax=plt.subplots(figsize=(6.4,4.0))
+    lo,hi=sm(v,mc=P.MC*1.012),sm(v,mc=P.MC/1.012)   # +/-1.2% in m_c (sigma/m ~ m_c^-3)
+    ax.fill_between(v,lo,hi,color=K1,alpha=0.25,lw=0)
+    ax.loglog(v,sm(v),color=K1,label=f'plateau: transfer decouples above the crossover, m_c = {P.MC:.2f} GeV')
+    ax.loglog(v,sm(v,mc=6.97),color=GR,ls=':',lw=1.5,label='decoupling at sphaleron freeze-out, m_c = 6.97 GeV')
+    ax.loglog(v,sm(v,mc=8.45),color=K3,ls='-.',lw=1.2,label='decoupling at T_D = 60 GeV, m_c = 8.45 GeV')
+    ax.loglog(v,sm(v,mc=4.90),color=K2,ls='--',lw=1.5,label='no transfer, m_c = 4.90 GeV (illustrative: if unbound)')
+    ax.add_patch(plt.Rectangle((35,1),35,1,color='#cccccc',alpha=0.7,lw=0)); ax.text(52,2.25,'dwarf cores\n(preferred)',ha='center',fontsize=7.5,color='#444')
+    D='#333333'
+    for x,y,dn,up in ((1150,0.5,0.2,0.2),(1550,0.19,0.09,0.09)):
+        ax.errorbar(x,y,yerr=[[dn],[up]],fmt='o',color=D,ms=4,lw=1,capsize=0)
+    ax.plot([],[],color='#c0392b',lw=1.2,label='cluster strong lensing (Andrade et al. 2022)')
+    for x,y,c in ((1460,0.13,'#c0392b'),(900,1.0,D),(4700,0.7,D)):
+        ax.errorbar(x,y,yerr=[[y*0.35],[0]],fmt='_',color=c,ms=9,lw=1)
+        ax.annotate('',(x,y*0.62),(x,y),arrowprops=dict(arrowstyle='-|>',color=c,lw=1,mutation_scale=7))
+    for x,y,t,ha in ((1230,0.5,' groups','left'),(1650,0.26,' relaxed clusters','left'),(840,1.0,'halo shapes ','right'),(4700,0.78,'Bullet','center')):
+        ax.text(x,y,t,fontsize=7,color='#555',ha=ha,va='bottom' if ha=='center' else 'center')
+    ax.errorbar(500,0.146,yerr=[[0.021],[0.020]],xerr=[[240],[200]],fmt='D',color='#7d3c98',ms=3.5,lw=1,capsize=0)
+    ax.text(500,0.19,'groups, X-ray shapes\n(face value)',fontsize=6.5,color='#7d3c98',ha='center',va='bottom')
+    for x,y,c,t in ((2000,0.12,'#7f8c8d','BCG wobbles (68%) '),(2600,1.0,D,'weak lensing')):
+        ax.errorbar(x,y,yerr=[[y*0.35],[0]],fmt='_',color=c,ms=9,lw=1)
+        ax.annotate('',(x,y*0.62),(x,y),arrowprops=dict(arrowstyle='-|>',color=c,lw=1,mutation_scale=7))
+        ax.text(x*1.08,y*0.9,t,fontsize=6.5,color=c,ha='left',va='center') if y<0.5 else ax.text(x*1.06,y*1.02,t,fontsize=6.5,color=c,ha='left',va='bottom')
+    ax.errorbar(1460,0.082,yerr=[[0.021],[0.027]],fmt='s',color='#c0392b',ms=3.5,lw=1,capsize=0)
+    ax.text(1380,0.082,'posterior 0.082 ',fontsize=7,color='#c0392b',ha='right',va='center')
+    ax.text(1380,0.135,'95% < 0.13 ',fontsize=7,color='#c0392b',ha='right',va='center')
+    ax.fill_between([1000,2200],0.055,0.095,color='#888888',alpha=0.18,lw=0)
+    ax.text(2300,0.06,' joint fit (68%)',fontsize=7,color='#555',ha='left',va='center')
+    ax.set_xlim(20,8000); ax.set_ylim(0.01,30)
+    ax.set_xlabel('relative velocity v_rel (km/s)'); ax.set_ylabel('σ/m (cm²/g)')
+    ax.legend(loc='upper left',bbox_to_anchor=(0.22,1.0),fontsize=7.2)
+    save(f,'I5_sigma_velocity')
+if 'I6' in which:
+    # Figure 4: sigma/m against the transfer decoupling temperature, from crossover_scan.txt (rebuilt 2026-12-06)
+    sys.path.insert(0,W0+'/pipeline/paper1'); import crossover as C
+    d=np.loadtxt(W0+'/pipeline/paper1/crossover_scan.txt')
+    T=np.geomspace(15,P.TF,120); S=np.array([C.sm(C.selfcons(t)[1]) for t in T])
+    lo=np.interp(T,d[:,0],d[:,5]/d[:,3])*S; hi=np.interp(T,d[:,0],d[:,6]/d[:,3])*S
+    f,ax=plt.subplots(figsize=(6.4,3.8))
+    ax.axhspan(0.055,0.095,color='#888888',alpha=0.18,lw=0); ax.text(18,0.0725,'joint fit, 68%',fontsize=7.5,color='#555',va='center')
+    ax.axvspan(157,162,color=K4,alpha=0.25,lw=0); ax.text(165,0.008,'crossover',fontsize=7.5,color='#7a5c00')
+    ax.axvline(C.TSTAR,color=GR,lw=1,ls=':'); ax.text(C.TSTAR*0.97,0.008,'sphaleron\nfreeze-out',fontsize=7.5,color='#555',ha='right')
+    ax.fill_between(T,lo,hi,color=K1,alpha=0.3,lw=0); ax.plot(T,S,color=K1)
+    ax.set_xscale('log'); ax.set_xlim(15,P.TF); ax.set_ylim(0,0.09)
+    ax.set_xticks([15,20,30,50,70,100,150,200,300]); ax.set_xticklabels(['15','20','30','50','70','100','150','200','300']); ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.set_xlabel('transfer decoupling temperature T_D (GeV)'); ax.set_ylabel('σ/m (cm²/g)')
+    top=ax.twiny(); top.set_xscale('log'); top.set_xlim(15,P.TF)
+    Lt=[10,20,30,50,70,100,130]; from scipy.optimize import brentq
+    top.set_xticks([brentq(lambda t: C.LamT(t)/1e3-L,1,1e3) for L in Lt]); top.set_xticklabels([str(L) for L in Lt],fontsize=8); top.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter()); top.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    top.set_xlabel('Λ_T for O_L (TeV)',fontsize=9); top.grid(False)
+    save(f,'I6_sigma_TD')

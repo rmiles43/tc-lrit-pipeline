@@ -1,0 +1,22 @@
+(5) Velocity shape, sigma(v)/sigma(1460 km/s), cluster cores as reference
+  m_c =  6.29 GeV: groups, Gopika & Desai (~500) 1.0179; groups, Sagunski et al. (1150) 1.0076; relaxed clusters (1500) 0.9989; Bullet Cluster (4700) 0.8425
+  m_c =  6.97 GeV: groups, Gopika & Desai (~500) 1.0179; groups, Sagunski et al. (1150) 1.0076; relaxed clusters (1500) 0.9989; Bullet Cluster (4700) 0.8425
+  m_c =  8.45 GeV: groups, Gopika & Desai (~500) 1.0179; groups, Sagunski et al. (1150) 1.0076; relaxed clusters (1500) 0.9989; Bullet Cluster (4700) 0.8425
+  m_c = 10.84 GeV: groups, Gopika & Desai (~500) 1.0179; groups, Sagunski et al. (1150) 1.0076; relaxed clusters (1500) 0.9989; Bullet Cluster (4700) 0.8425
+  Maxwellian <sigma v>: groups, Gopika & Desai (~500) 1.0277; groups, Sagunski et al. (1150) 1.0116; relaxed clusters (1500) 0.9983; Bullet Cluster (4700) 0.7955
+  Maxwellian <sigma v^3>: groups, Gopika & Desai (~500) 1.0414; groups, Sagunski et al. (1150) 1.0173; relaxed clusters (1500) 0.9975; Bullet Cluster (4700) 0.7226
+  groups (1150) / clusters (1500): 1.0088; Bullet / cores: 0.843
+  R = Sagunski groups / Sagunski clusters: median 2.62, 68% 1.69-4.28; P(R <= 1.009) = 0.033 (1.8 sigma)
+  R = Sagunski groups / Andrade: median 5.94, 68% 3.33-9.56; P(R <= 1.009) = 0.015 (2.2 sigma)
+  R = Gopika (face) / Andrade: median 1.76, 68% 1.25-2.49; P(R <= 1.009) = 0.056 (1.6 sigma)
+  R = Gopika (30% scatter) / Andrade: median 1.73, 68% 1.05-2.69; P(R <= 1.009) = 0.144 (1.1 sigma)
+  check, analytic Sagunski difference: 0.31 +/- 0.173 (1.8 sigma above equality)
+
+(6) The ceiling's error
+  ceiling 0.0744; inputs: m_c 6.290 +/- 0.075 GeV -> sigma 0.0718-0.0771 (+/- 0.0027); scaling 3 dm/m gives +/- 0.0027
+  lattice inputs at T_D = T_f: sigma 0.07388-0.07486
+  true 0.1: (A) Fisher with the ceiling's error: N(50%) = 78, N(90%) = 170 (without: 68, 139); (C) published 79/170, rebuilt 96/208
+  true 0.1: (B) Monte Carlo N(50%) = 78, N(90%) = 164
+  true 0.12: (A) Fisher with the ceiling's error: N(50%) = 27, N(90%) = 57 (without: 26, 53); (C) published 27/57, rebuilt 34/70
+  true 0.12: (B) Monte Carlo N(50%) = 31, N(90%) = 59
+  threshold for a perfectly measured value: ceiling + 3 x error = 0.0824
