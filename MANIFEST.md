@@ -128,9 +128,13 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   kept as conservative bounds that contain the rebuilt values; this rebuild is the record of the lattice systematic.
 - Plateau separations in Section 7 ("about 85 clusters ... 125 ... 25"): not reproduced. The log-space method of the ceiling forecast
   gives 71 (freeze-out), 8-13 (60 GeV) and 2-7 (CDM at the floor); the original method is unknown.
-- Three-body recombination: with T_dark taken equal to the photon temperature at kinetic decoupling (the convention that reproduces
-  the paper's 5.0e-5 and Gamma/H <= 0.012 at 120 MeV), the 40 MeV case gives 3.2e-6 (paper 4.3e-6); with T_dark from the s bath,
-  7.0e-6 to 7.9e-5 and Gamma/H <= 0.018. Without dissociation: 1e-3 to 4e-2 (paper: below 3.3e-3).
+- Three-body recombination: RESOLVED (2026-12-07). The gas leaves kinetic contact with the s bath at the bath's temperature,
+  (g_s/106.75)^(1/3) = 0.67-0.79 of the photons' at T_kd = 40-120 MeV; the s bath is not thermalized with the Standard Model.
+  three_body.py adopts this: bound fraction 7.0e-6 to 7.9e-5, Gamma/H <= 0.018, 2.5e-3 to 3.7e-2 without dissociation,
+  dimers favoured below a bath temperature of 2.1-3.9 MeV, free streaming 7-12 pc, at most 0.07 keV per quantum, halos 5e-35
+  (cluster core) and 2e-33 (dwarf) per Hubble time (two quanta bound per event). Checks: two integrators agree to 0.1% and the
+  result converges in step number. The earlier quoted 4.3e-6-5.0e-5, Gamma/H <= 0.012, 3.3e-3 and 7e-35 are superseded;
+  Paper I Appendix C, Section 5, Section 8 and the abstract were updated to these values.
 - Ghost-condensate entry redshift (Appendix D): RESOLVED. gc_pheno.py had a hard-coded c_s^2 = 1e-47 today from an older formation
   model; with the current one, c_s^2 ~ dD/D0 = 4.46e-48, it gives z = 927 (c1 = 1/16 pi^2) and 5017 (c1 = 1), the paper's 930 and 5000.
   L_c = 0.8 km and T_c = 1.0 / 0.08 Myr agree.

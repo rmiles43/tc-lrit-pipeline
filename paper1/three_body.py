@@ -5,10 +5,15 @@ Phi + Phi + Phi -> (Phi Phi) + Phi is bounded conservatively: the threshold rate
 K3 = 84 hbar a^4/m events per n^3, times 6 for a non-condensed gas, capped by the unitarity limit of a thermal gas,
 K3 <= 36 sqrt(3) pi^2 hbar^5/(m^3 T^2)/3 (Rem et al. 2013). The bound fraction X = 2 n_dimer/n obeys
 dX/dt = 2 K3 n^2 [(1 - X)^3 - X/X_eq], with the Saha value X_eq = 2^(5/2) n lambda^3 exp(E_B/T_dark) (detailed balance).
-Dark temperature: the gas follows the s bath (crossover/kinetic_decoupling.Td) until kinetic decoupling at
-T_kd = 40-120 MeV, then T_dark ~ a^-2. Variant: T_dark taken equal to the photon temperature at T_kd.
-Checks: (A) an implicit fixed-step integrator in ln T; (B) scipy solve_ivp (LSODA) on the same equation.
-Halos today: events per quantum per Hubble time 2 K3 n^2 / H0 at the threshold rate (ka <= 0.5).
+Dark temperature (adopted, 2026-12-07): the gas follows the s bath, T_dark = kinetic_decoupling.Td(T), colder than the
+photons by (g_s(T)/106.75)^(1/3), until kinetic decoupling at T_kd = 40-120 MeV (photon temperature), then
+T_dark ~ a^-2. The s bath is not thermalized with the Standard Model through the Higgs mixing (scattering ~ theta^2,
+negligible; decays only deplete s), so the gas decouples at the dark-bath temperature. Shown for comparison only:
+T_dark set to the photon temperature at T_kd (the convention behind the earlier quoted 5.0e-5 and Gamma/H <= 0.012).
+Checks: (A) an implicit fixed-step integrator in ln T; (B) scipy solve_ivp (LSODA) on the same equation;
+(C) convergence of (A) in the number of steps.
+Halos today: fraction of quanta bound per Hubble time 2 K3 n^2 / H0 (two quanta bound per event), threshold rate
+(ka <= 0.5).
 Kicked quanta: each event gives the spectator 2E_B/3; its speed and comoving free-streaming length.
 """
 import numpy as np, os, sys
@@ -44,21 +49,22 @@ def integrate_B(Tkd,bath=False,diss=True):
 if __name__=='__main__':
     print(f"m_c = {m:.3f} GeV, a = {a*HBC*1e13:.3f} fm, E_B = {EB*1e3:.2f} MeV; K3(threshold) = {6*84*(HBC*2.998e10/m)*(a*HBC)**4:.2e} cm^6/s")
     for bath in (False,True):
-        lab='T_dark from the s bath' if not bath else 'variant: T_dark = photon T at T_kd'
+        lab='adopted: T_dark from the s bath' if not bath else 'comparison only: T_dark = photon T at T_kd'
         for Tkd in (0.040,0.120):
             XA,g=integrate_A(Tkd,bath); XB=integrate_B(Tkd,bath); XN=integrate_A(Tkd,bath,diss=False)[0]
             Tb=brentq(lambda lT: history(Tkd,bath)(np.exp(lT))-EB/25,np.log(1e-5),np.log(Tkd))
             print(f"  {lab}, T_kd = {Tkd*1e3:.0f} MeV: bound fraction {XA:.2e} (A), {XB:.2e} (B); max Gamma/H {g:.3f}; "
                   f"without dissociation {XN:.1e}; T_dark = E_B/25 at bath T = {np.exp(Tb)*1e3:.1f} MeV; "
                   f"energy released per quantum X E_B/2 = {XA*EB/2*1e6:.3f} keV")
+    print("  (C) convergence, adopted convention: "+"; ".join(f"N = {N}: {integrate_A(0.04,N=N)[0]:.3e}, {integrate_A(0.12,N=N)[0]:.3e}" for N in (3000,6000,20000)))
     # halos today, threshold rate
     H0=67.4/3.086e19
     K3cgs=6*84*(HBC*2.998e10/m)*(a*HBC)**4       # 504 hbar a^4/m in cm^6/s; hbar/m = (hbar c) c/(m c^2)
     for lab,rho in (("cluster core, n = 1 cm^-3",m*1.0),("densest dwarf core, 1 M_sun/pc^3",37.97)):
         n=rho/m; per=2*K3cgs*n**2/H0
-        print(f"  halos: {lab}: n = {n:.2f} cm^-3, fraction bound per Hubble time {per:.1e} (3 K3 n^2: {1.5*per:.1e}); energy per quantum {per*EB/2*1e9:.1e} eV")
+        print(f"  halos: {lab}: n = {n:.2f} cm^-3, fraction bound per Hubble time {per:.1e}; energy per quantum {per*EB/2*1e9:.1e} eV")
     E=2*EB/3; v=np.sqrt(2*E/m)*C_KMS; print(f"  kicked quanta: 2E_B/3 = {E*1e3:.2f} MeV, v = {v:.0f} km/s")
-    for Tb in (1.8e-3,3.6e-3):
+    for Tb in [np.exp(brentq(lambda lT: history(t)(np.exp(lT))-EB/25,np.log(1e-5),np.log(t))) for t in (0.04,0.12)]:
         ai=K.a_of(Tb); ti=1/(2*K.H(Tb)); teq=1.6e12    # radiation era until equality (s)
         ti_s=ti*6.582e-25; lam=v/C_KMS*ai*(ti_s/ai**2)*np.log(teq/ti_s)*2.998e10/3.086e18
         print(f"  free streaming from bath T = {Tb*1e3:.1f} MeV: {lam:.1f} pc comoving")
