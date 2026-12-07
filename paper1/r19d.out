@@ -1,0 +1,34 @@
+(a) n_s/s at the minimum sigma v
+  m_s = 0.5 GeV, 7.1 x canonical (lambda_s = 0.0121): freeze at T = 339 MeV; n_s/s = 6.50e-03 (A), 6.59e-03 (B)
+  m_s = 1.0 GeV, 9.1 x canonical (lambda_s = 0.0138): freeze at T = 276 MeV; n_s/s = 5.20e-03 (A), 5.33e-03 (B)
+  m_s = 2.0 GeV, 12.2 x canonical (lambda_s = 0.0163): freeze at T = 200 MeV; n_s/s = 3.37e-03 (A), 3.78e-03 (B)
+
+(b) entropy release with these n_s/s
+  tau = 1e-03 s, m_s = 0.5 GeV: rho_s/rho_rad at decay = 0.16, F = 1.12
+  tau = 1e-03 s, m_s = 2.0 GeV: rho_s/rho_rad at decay = 0.37, F = 1.27
+  tau = 1e-02 s, m_s = 0.5 GeV: rho_s/rho_rad at decay = 0.51, F = 1.36
+  tau = 1e-02 s, m_s = 2.0 GeV: rho_s/rho_rad at decay = 1.17, F = 1.79
+  F = 1.12: T_f = 362 GeV, kappa = 467, ceiling 0.0743, Lambda_T <= 128 TeV, B vs CDM 524 (MC 524)
+  F = 1.79: T_f = 310 GeV, kappa = 399, ceiling 0.0740, Lambda_T <= 113 TeV, B vs CDM 477 (MC 478)
+
+(c) s kinetic decoupling and the quanta's T_kd at the new lambda_s
+  m_s = 0.5 GeV, lambda_s = 0.0121: s decouples from Phi, Phi* at T = 200 MeV; tau = 1e-03 s: T_kd = 7.87 MeV (Chapman-Cowling)
+  m_s = 0.5 GeV, lambda_s = 0.0121: s decouples from Phi, Phi* at T = 200 MeV; tau = 1e-02 s: T_kd = 2.74 MeV (Chapman-Cowling)
+  m_s = 2.0 GeV, lambda_s = 0.0163: s decouples from Phi, Phi* at T = 55 MeV; tau = 1e-03 s: T_kd = 7.42 MeV (Chapman-Cowling)
+  m_s = 2.0 GeV, lambda_s = 0.0163: s decouples from Phi, Phi* at T = 55 MeV; tau = 1e-02 s: T_kd = 2.56 MeV (Chapman-Cowling)
+
+(d) sigma_N over the window lambda_s = 0.012-0.020
+  theta = 2e-07, m_s = 2.0 GeV: sigma_N = 2.3e-57-6.3e-57 cm^2 (lambda^2 scaling of the 0.010 value: 6.3e-57)
+  theta = 2e-07, m_s = 0.5 GeV: sigma_N = 1.5e-52-4.1e-52 cm^2 (lambda^2 scaling of the 0.010 value: 4.1e-52)
+  theta = 1e-06, m_s = 2.0 GeV: sigma_N = 1.4e-54-3.9e-54 cm^2 (lambda^2 scaling of the 0.010 value: 3.9e-54)
+  theta = 1e-06, m_s = 0.5 GeV: sigma_N = 9.3e-50-2.6e-49 cm^2 (lambda^2 scaling of the 0.010 value: 2.6e-49)
+
+(e) s-sector quantities at lambda_s = 0.020 (were at 0.0085-0.010)
+  radiative s mass sqrt(lam/16 pi^2) m = 0.071 GeV (at 0.012: 0.055)
+  theta = 1e-06, m_s = 0.5: |da/a| = 3.2e-05
+  theta = 2e-07, m_s = 2.0: |da/a| = 3.1e-10
+  one-loop s bubbles / contact amplitude: 1.7e-09
+
+(f) three-body recombination with the s decoupling of (c)
+  m_s = 0.5 GeV: bound fraction 5.57e-05 (A), 5.58e-05 (B); max Gamma/H 0.012
+  m_s = 2.0 GeV: bound fraction 2.73e-07 (A), 2.73e-07 (B); max Gamma/H 0.000

@@ -1,0 +1,4 @@
+(a) heated-bath limit, m_s = 1e-3 GeV: T = 150 MeV: T_dark/T = 0.786 (analytic 0.786); T = 50 MeV: T_dark/T = 0.671 (analytic 0.671)
+m_s = 0.5 GeV: T_dark at T = 250 MeV: 208 (1), 332 (2), 298 (3) MeV
+   sigma v = 3.5 x canonical: r_inf = 1.33e-02 (1), 1.89e-01 (2), 1.01e-01 (3); analytic 5.78e-03 (1), 4.14e-02 (3); CMB margin 1.5, 0.1, 0.2
+   sigma v = 5.0 x canonical: r_inf = 2.38e-03 (1), 8.57e-02 (2), 3.69e-02 (3); analytic 1.02e-03 (1), 1.38e-02 (3); CMB margin 5.7, 0.2, 0.4

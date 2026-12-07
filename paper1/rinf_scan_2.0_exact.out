@@ -1,0 +1,6 @@
+m_s = 2 GeV, method 3 with T_dark solved exactly at every step (rinf_check.freeze3):
+  9 x canonical: r_inf = 2.251e-02, CMB margin 0.35;  10: 1.461e-02, 0.48;  11: 9.516e-03, 0.66;  12: 6.207e-03, 0.92
+  13: 4.053e-03, 1.29;  14: 2.649e-03, 1.83;  16: 1.133e-03, 3.73
+  CMB bound met for sigma v >= 12.2 x canonical, lambda_s >= 0.0163
+Checks of freeze (linear map) against freeze3 (exact T_dark): m_s 0.5, 7x: 1.0497e-02 vs 1.0504e-02; 0.5, 12x: 5.258e-04 vs 5.266e-04;
+  1.0, 9x: 7.942e-03 vs 8.046e-03; 2.0, 9x: 1.983e-02 vs 2.251e-02. ln Y and Y forms agree to 1e-4 at 3.5-10x (m_s 0.5).

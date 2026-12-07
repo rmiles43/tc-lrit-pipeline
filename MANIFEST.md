@@ -198,3 +198,19 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
 - Open: relic_and_s.py's dark-bath temperature omits the Phi Phi* -> ss heating (3 dof -> 1); with it r_inf rises
   ~7x and the CMB margin at 3.5-5 x canonical falls below 1 (rinf_check.py, m_s = 0.5 GeV; heated-bath limit and an
   analytic freeze-out estimate agree). Not yet in the paper; minimum sigma v pending.
+
+## Round 19, continued (2026-12-07): the heated dark bath and the CMB (resolves the open item above)
+- relic_and_s.py's dark bath, T (g_s/106.75)^(1/3), omits the Phi Phi* -> ss heating; kinetic_decoupling.Td includes it.
+  rinf_check.py: three temperature maps (1 relic_and_s, 2 mu_s = 0, 3 s number fixed below its freeze-out, the adopted
+  one); heated-bath limit matches (3 g_s/106.75)^(1/3) exactly; analytic freeze-out gives the same ~7x rise in r_inf.
+  The map (td3_*.npy) satisfies both defining equations to ~1e-12 above a few MeV.
+- rinf_scan.py / rinf_check.freeze3: minimum sigma v for the CMB (f_eff 0.5): 7.1, 9.1, 12.2 x canonical at m_s = 0.5,
+  1, 2 GeV (lambda_s >= 0.0122, 0.0138, 0.0163); exact and interpolated T_dark agree to 0.1-14%; Y and ln Y forms to 1e-4;
+  the old map reproduces r_inf = 1.33e-2. Solver notes: storing every step ran to >3 GB (parallel runs killed silently),
+  so only the final value is kept; the piecewise-linear map stalls LSODA above ~10x canonical at m_s = 2 GeV, hence freeze3.
+  relic_and_s.py's r_inf values (2.5-5 x canonical) are superseded.
+- r19d.py: knock-ons at lambda_s = 0.012-0.020: n_s/s 6.6, 5.3, 3.8e-3 (unchanged); F 1.12-1.79, T_f 310-362 GeV,
+  kappa 399-467, ceiling 0.0740-0.0743, Lambda_T top 113-128 TeV, B 477-524 (exact round17 calculation); T_kd 2.6-7.9 MeV;
+  three-body 3e-7 to 6e-5; sigma_N 2e-57 to 3e-49 cm^2 (neutrino fog ~1e-45 near 6 GeV); radiative s mass 0.06-0.07 GeV
+  (resolves the 0.05 vs 0.1 rebuild discrepancy); |da/a| < 4e-5; one-loop ~2e-9.
+  Paper I updated (Sections 6, 7, Appendices A, C, code table).

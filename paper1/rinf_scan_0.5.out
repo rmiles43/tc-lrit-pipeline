@@ -1,0 +1,11 @@
+m_s = 0.5 GeV (saved map, spot check max |fresh/saved - 1| = 1.0e+00): T_dark at T = 250 MeV 208 MeV (relic_and_s.py), 298 MeV (method 3)
+   sigma v =  3.5 x canonical: r_inf = 1.01e-01, CMB margin 0.23 (method 3); 1.84e-01, 0.15 (method 2, s in chemical equilibrium)
+   sigma v =  5.0 x canonical: r_inf = 3.69e-02, CMB margin 0.39 (method 3); 8.19e-02, 0.19 (method 2, s in chemical equilibrium)
+   sigma v =  6.0 x canonical: r_inf = 1.95e-02, CMB margin 0.60 (method 3); 4.95e-02, 0.25 (method 2, s in chemical equilibrium)
+   sigma v =  7.0 x canonical: r_inf = 1.05e-02, CMB margin 0.94 (method 3); 3.04e-02, 0.34 (method 2, s in chemical equilibrium)
+   sigma v =  8.0 x canonical: r_inf = 5.70e-03, CMB margin 1.50 (method 3); 1.88e-02, 0.47 (method 2, s in chemical equilibrium)
+   sigma v =  9.0 x canonical: r_inf = 3.12e-03, CMB margin 2.42 (method 3); 1.18e-02, 0.65 (method 2, s in chemical equilibrium)
+   sigma v = 10.0 x canonical: r_inf = 1.71e-03, CMB margin 3.95 (method 3); 7.37e-03, 0.93 (method 2, s in chemical equilibrium)
+   sigma v = 12.0 x canonical: r_inf = 5.26e-04, CMB margin 10.71 (method 3); nan, nan (method 2, s in chemical equilibrium)
+   CMB bound met for sigma v >= 7.1 x canonical, lambda_s >= 0.0122
+   (62 s)
