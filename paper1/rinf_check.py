@@ -71,10 +71,8 @@ if __name__=='__main__':
             ra=[analytic(k,F) for F in (F1,F3)]
             print(f"   sigma v = {k} x canonical: r_inf = {r[0]:.2e} (1), {r[1]:.2e} (2), {r[2]:.2e} (3); analytic {ra[0]:.2e} (1), {ra[1]:.2e} (3); "
                   f"CMB margin {PLANCK/inj[0]:.1f}, {PLANCK/inj[1]:.1f}, {PLANCK/inj[2]:.1f}")
-        from scipy.optimize import brentq
-        g=lambda k: np.log(PLANCK/(0.5*2*freeze(k,F3)/(1+freeze(k,F3))**2*k*3e-26/m))
-        kmin=brentq(g,3.0,40.0); lam=np.sqrt(64*np.pi*m**2*kmin*3e-26/GEV2CM3S/np.sqrt(1-ms**2/m**2))
-        print(f"   (c) CMB bound met (method 3) for sigma v >= {kmin:.1f} x canonical, lambda_s >= {lam:.4f}")
+        # (c) the minimum sigma v for the CMB is not searched here: freeze stalls on the piecewise-linear map above ~10 x
+        # canonical. It comes from rinf_scan.py (m_s 0.5, 1) and rinf_scan_exact.py (m_s 2, T_dark solved at every step).
 
 def freeze2(k,Tg,td):
     """As freeze, but with a cubic-spline T_dark(T) (log-log) and the start where n_eq <sigma v> = 1e3 H, at the

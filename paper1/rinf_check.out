@@ -2,3 +2,9 @@
 m_s = 0.5 GeV: T_dark at T = 250 MeV: 208 (1), 332 (2), 298 (3) MeV
    sigma v = 3.5 x canonical: r_inf = 1.33e-02 (1), 1.89e-01 (2), 1.01e-01 (3); analytic 5.78e-03 (1), 4.14e-02 (3); CMB margin 1.5, 0.1, 0.2
    sigma v = 5.0 x canonical: r_inf = 2.38e-03 (1), 8.57e-02 (2), 3.69e-02 (3); analytic 1.02e-03 (1), 1.38e-02 (3); CMB margin 5.7, 0.2, 0.4
+m_s = 1.0 GeV: T_dark at T = 250 MeV: 208 (1), 386 (2), 340 (3) MeV
+   sigma v = 3.5 x canonical: r_inf = 1.33e-02 (1), 2.95e-01 (2), 1.58e-01 (3); analytic 5.78e-03 (1), 6.19e-02 (3); CMB margin 1.5, 0.1, 0.2
+   sigma v = 5.0 x canonical: r_inf = 2.38e-03 (1), 1.39e-01 (2), 6.58e-02 (3); analytic 1.02e-03 (1), 2.32e-02 (3); CMB margin 5.7, 0.1, 0.2
+m_s = 2.0 GeV: T_dark at T = 250 MeV: 208 (1), 498 (2), 498 (3) MeV
+   sigma v = 3.5 x canonical: r_inf = 1.33e-02 (1), 1.07e+00 (2), 3.03e-01 (3); analytic 5.78e-03 (1), 1.47e-01 (3); CMB margin 1.5, 0.1, 0.1
+   sigma v = 5.0 x canonical: r_inf = 2.38e-03 (1), 6.75e-01 (2), 1.42e-01 (3); analytic 1.02e-03 (1), 5.57e-02 (3); CMB margin 5.7, 0.1, 0.1
