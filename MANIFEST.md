@@ -149,3 +149,10 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   B - L - D; the corrected O_L = Phi*^2 (LH)^2/Lambda_T^3 + h.c. conserves D + L and B - L - D, as does Phi^2 (udd)^2 (D - B);
   the Weinberg operator changes B - L - D by two units; the nucleon-destruction process is Phi n -> Phi* nbar. The equilibrium code
   (crossover.py, conserved charge B - L - D) is unchanged. Paper I Sections 2, 6 and Appendix B corrected.
+- Round 17 (2026-12-07): `python3 paper1/round17.py` (~1.5 min).
+  (3) ADOPTED in Paper I (Section 6 "What C3 sets", Appendix A). Entropy released by s decays, F = 1.1-2.5:
+      T_f = 376 F^(-1/3) = 364-277 GeV (kappa 469-357), same a_f and z_f (checked from the charge density alone);
+      ceiling 0.0743-0.0737, top of the Lambda_T range 129-103 TeV, Bayes factor vs CDM 526-440.
+  (4) COMPUTED, NOT ADOPTED in the paper (author's decision): with the distinguishable-particle 4 pi a^2 every transfer value
+      halves; no transfer (0.079) would then be preferred over the plateau (0.036) by dchi2 = 4.4, and the marginalized Bayes
+      factor against CDM would be 52. Paper I Appendix C instead gives five arguments for the per-pair 8 pi a^2.
