@@ -1,4 +1,5 @@
 (a) ln Z - sum of local terms: source-owned +4.55e-13; symmetric product +4.55e-13; arithmetic mean +4.256 (the only case with gradients, excluded by P2)
-(b) M=0.776309069811244 GeV c1 = 1        : L_c=8.0e+02 m, T_c=0.08 Myr, GC regime below c_s^2=5.6e-37 -> formation model enters at z=3832; growth beats expansion below z=3708
-(b) M=0.776309069811244 GeV c1 = 1/16pi^2 : L_c=8.0e+02 m, T_c=1.00 Myr, GC regime below c_s^2=3.6e-39 -> formation model enters at z=708; growth beats expansion below z=815
+(b) formation model: c_s^2 today ~ dD/D0 = 4.46e-48 (the earlier hard-coded 1e-47 is superseded)
+(b) M=0.776309069811244 GeV c1 = 1        : L_c=8.0e+02 m, T_c=0.08 Myr, GC regime below c_s^2=5.6e-37 -> formation model enters at z=5017; growth beats expansion below z=3708
+(b) M=0.776309069811244 GeV c1 = 1/16pi^2 : L_c=8.0e+02 m, T_c=1.00 Myr, GC regime below c_s^2=3.6e-39 -> formation model enters at z=927; growth beats expansion below z=815
 (b) published window for ghost-condensate dark matter: 1-10 eV <~ M <~ 100 GeV

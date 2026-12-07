@@ -27,10 +27,12 @@ print(f"(a) ln Z - sum of local terms: source-owned {lnZ-local:+.2e}; symmetric 
 hbarc=1.9733e-16; Mpl=2.435e18; D0=3*np.e; s2yr=3.156e7
 H0=67.4/3.0857e19; Om,Or=0.315,9.15e-5
 from scipy.optimize import brentq
+CS2_TODAY=(P.MU-6/P.DC)/(6/P.D0)/(1+P.ZF)**3   # c_s^2 ~ dD/D0 today in the formation model (Appendix A)
+print(f"(b) formation model: c_s^2 today ~ dD/D0 = {CS2_TODAY:.2e} (the earlier hard-coded 1e-47 is superseded)")
 for M in (P.M,):
   for c1,lab in ((1.0,"c1 = 1"),(1/(16*np.pi**2),"c1 = 1/16pi^2")):
     al=c1*D0**2/6; Lc=Mpl/M**2*hbarc; Tc=Mpl**2/(np.sqrt(al)*M**3)*6.582e-25
-    thr=al*M**2/(2*Mpl**2); a_in=(1e-47/thr)**(1/3); z_in=1/a_in-1
+    thr=al*M**2/(2*Mpl**2); a_in=(CS2_TODAY/thr)**(1/3); z_in=1/a_in-1
     zg=brentq(lambda z: H0*np.sqrt(Om*(1+z)**3+Or*(1+z)**4)-1/Tc,1e-3,1e6)
     print(f"(b) M={M} GeV {lab:14s}: L_c={Lc:.1e} m, T_c={Tc/s2yr/1e6:.2f} Myr, GC regime below c_s^2={thr:.1e} -> formation model enters at z={z_in:.0f}; growth beats expansion below z={zg:.0f}")
 print("(b) published window for ghost-condensate dark matter: 1-10 eV <~ M <~ 100 GeV")

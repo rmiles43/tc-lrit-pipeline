@@ -131,7 +131,8 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
 - Three-body recombination: with T_dark taken equal to the photon temperature at kinetic decoupling (the convention that reproduces
   the paper's 5.0e-5 and Gamma/H <= 0.012 at 120 MeV), the 40 MeV case gives 3.2e-6 (paper 4.3e-6); with T_dark from the s bath,
   7.0e-6 to 7.9e-5 and Gamma/H <= 0.018. Without dissociation: 1e-3 to 4e-2 (paper: below 3.3e-3).
-- Ghost-condensate entry redshift (Appendix D): z = 708 (c1 = 1/16 pi^2) and 3832 (c1 = 1) against the paper's 930 and 5000;
+- Ghost-condensate entry redshift (Appendix D): RESOLVED. gc_pheno.py had a hard-coded c_s^2 = 1e-47 today from an older formation
+  model; with the current one, c_s^2 ~ dD/D0 = 4.46e-48, it gives z = 927 (c1 = 1/16 pi^2) and 5017 (c1 = 1), the paper's 930 and 5000.
   L_c = 0.8 km and T_c = 1.0 / 0.08 Myr agree.
 - Plate energy at formation / radiation: 2.2e-12 (paper: 4e-12). kappa at the radiation-like point: 458 (paper 457).
 - Strong-coupling lengths (Appendix F): 12 um and 45 m (paper: 10 um and 49 m). Neutron-star holonomy 6e-41 and GW phase 5e-41 per
