@@ -252,3 +252,14 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   saved map by the residual of the entropy equation. Result at 06c130c: 78 of 78 outputs identical (71 text outputs
   byte for byte from 63 analysis scripts, 7 figures from make_figs.py and flow_I0.py, byte- or pixel-identical).
 - Release: repository github.com/rmiles43/tc-lrit-pipeline, MIT licence (LICENSE, README.md, .zenodo.json).
+
+## Referee round 2 (2026-12-07): earlier work, the Higgs portal and references (Paper I items 2-4)
+- `python3 paper1/bkl_check.py` -> bkl_check.out: Appendix C's three-body integrator run on Braaten, Kang & Laha's
+  benchmark (m = 19 GeV, a = 17 fm) with their approximations reproduces their Eq. (5.16) to 5% (5.19e-7 against 4.96e-7);
+  with g_*s-consistent densities, dark temperature and H the benchmark gives 1.5e-5 (30x; a freeze-out estimate gives 31x);
+  Paper I's quanta with BKL's rate bind 9e-8-2e-5 (5e-7-1.0e-4 with Appendix C's rate, as kd_relic_b.py (6)).
+- `python3 paper1/higgs_portal.py` -> higgs_portal.out: sigma_N = 1.675e-40 lambda_HPhi^2 cm^2 and
+  Gamma(h -> Phi Phi*) = 9.59 lambda_HPhi^2 GeV (each two ways); lambda_HPhi < 3.9e-3 (XENONnT, 6 GeV) and < 7.1e-3
+  (ATLAS BR_inv < 0.107); the s sector's tree-level lambda_eff = 3.7e-9-3.9e-5 reproduces Appendix C's sigma_N; one loop <= 2e-12.
+- Paper I text: Section 5 (universal regime, prior work), Appendix C (comparison with BKL, larger clusters), Section 7
+  (Higgs portal), P3 row (Wissner-Gross 2026, Theorem 13.1), eleven references added. These scripts are not in tag v2026.12.07.

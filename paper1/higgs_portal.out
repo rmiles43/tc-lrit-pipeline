@@ -1,0 +1,9 @@
+(a) sigma_N = 1.675e-40 lambda^2 cm^2 (formula), 1.675e-40 lambda^2 cm^2 (amplitude)
+(b) Gamma(h -> Phi Phi*) = 9589.87 lambda^2 MeV (direct), 9589.87 lambda^2 MeV (two real scalars)
+(c) lambda_HPhi < 3.9e-03 (XENONnT, 6 GeV); < 7.1e-03 (BR_inv < 0.107, Gamma_SM = 4.07 MeV)
+(d) theta=2e-07, m_s=2.0, lambda_s=0.012: lambda_eff = 3.7e-09; sigma_N from lambda_eff 2.3e-57, Appendix C formula 2.3e-57 cm^2
+      one loop, h line: J = 2.944e-06 (Feynman), 2.944e-06 (radial) GeV^-2; lambda_s A^2 J = 5.7e-18
+      one loop, Goldstone line: J = 1.583e-03 (Feynman), 1.583e-03 (radial) GeV^-2; lambda_s A^2 J = 3.1e-15
+(d) theta=1e-06, m_s=0.5, lambda_s=0.02: lambda_eff = 3.9e-05; sigma_N from lambda_eff 2.6e-49, Appendix C formula 2.6e-49 cm^2
+      one loop, h line: J = 4.065e-06 (Feynman), 4.065e-06 (radial) GeV^-2; lambda_s A^2 J = 3.3e-16
+      one loop, Goldstone line: J = 2.533e-02 (Feynman), 2.533e-02 (radial) GeV^-2; lambda_s A^2 J = 2.0e-12

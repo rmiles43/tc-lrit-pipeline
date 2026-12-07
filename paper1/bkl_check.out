@@ -1,0 +1,6 @@
+BKL benchmark (m = 19 GeV, a = 17 fm, E_2 = 7.1 keV, kT_dc = m/20, C3 = 67.1):
+  with BKL's approximations (n ~ (1+z)^3, T_dark ~ (1+z)^2, H = H0 Om_g^1/2 (1+z)^2): 5.19e-07; BKL Eq. (5.16): 4.96e-07
+  same with H from all relativistic species: 2.79e-07
+  with n, T_dark and H following g_*s (dimers form at photon T ~ 1 MeV, during e+e- annihilation): 1.54e-05 (30 x); freeze-out estimate gives the same ratio, 31 x
+  with Appendix C's conservative rate (6 x 84 hbar a^4/m, 7.5 x BKL's maximum) as well: 8.31e-05
+Paper I quanta (m = 6.33 GeV, a = 1.83 fm, E_B = 1.84 MeV), Appendix C history (kd_relic_b.py (6)), m_s = 0.5-2 GeV: BKL's rate 8.8e-08-1.8e-05; Appendix C's rate 4.8e-07-1.0e-04
