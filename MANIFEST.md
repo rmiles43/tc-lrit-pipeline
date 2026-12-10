@@ -314,4 +314,8 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   0.018 (cosmic-variance limit 0.23); the original patch 4.6 (62). Fixed-cosmology scan, same estimate, no lensing or BAO:
   0.02 up to log10 a_f = -7, 0.00 at -6, 2.7 at -5.5, 34 at -5, 2.7e3 at -4.5 (a preview, not the fit).
 - The check cell is now a gate: it stops unless plate vs plain fluid < 1e-5 and the estimated Delta chi2 < 0.1.
+- v3.2 (same day): the fit cells are resumable. Results go to Google Drive (MyDrive/tc_lrit_paper1/paper1_results.json);
+  rerunning a fit cell skips fits already finished (errors are retried; a change of likelihoods starts fresh). The
+  minimiser stops at 1500 evaluations (was 3000); `n_evals` is recorded per fit. Tested with a stand-in fit and a
+  simulated interruption: 4 fits saved, the rerun ran only the remaining 6.
 
