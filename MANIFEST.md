@@ -12,8 +12,8 @@ Run `./setup_paths.sh` once (it builds `<repo>/.work`, or `$TCLRIT_WORK` if set;
 | Background fit: Planck distance priors + DESI DR2 BAO, w0 bound | paper1/cmb/bgfit2.py | `python3 cmb/bgfit2.py` |
 | Small-scale bound dD/D0 <= 1.3e-22 | paper1/smallscale/grow_lat.py, scan_lat.py | `cd smallscale && python3 scan_lat.py` |
 | Formation kappa = 449, M = 617 MeV | paper1/formation_form.py | `python3 formation_form.py` |
-| Patched-CLASS Planck + DESI fit (pending validation) | paper1/Paper1_Planck_fit_v3.ipynb, ini/ | Colab |
-| CLASS check with w = cs2 = 0 (TT 3.4e-4 etc.) | paper1/ini/fluid0_2018_newtonian.ini, lcdm_2018_newtonian.ini, compare.py | run CLASS on both .ini files, then `python3 compare.py` (see its docstring) |
+| Patched-CLASS Planck + DESI fit (v3.1: patch validated, fits pending) | paper1/Paper1_Planck_fit_v3.ipynb, ini/ | Colab |
+| CLASS check (v3.1): plate vs plain w = 0 fluid 2.7e-6; plate vs LCDM TT 5.0e-4, EE 1.25e-3 (sampling noise; estimated Delta chi2 0.018) | paper1/ini/lcdm_2018_newtonian.ini, fluid0_2018_newtonian.ini, plate_2018_newtonian.ini, compare.py | build CLASS with the notebook's patch cell, run it on the three .ini files, then `python3 compare.py` (see its docstring) |
 | Input uncertainties: M = 617 ± 7 MeV, m_c = 5.03 ± 0.06 GeV, T_f = 277 ± 4 GeV, σ/m = 0.145 ± 0.005 | paper1/uncertainties.py | `python3 uncertainties.py` |
 | Transfer coupling for C2 vs coherence: incoherent fraction per tick at formation, lowest allowed T_D by operator dimension, reading-2 tension | paper1/c2_coherence.py | `python3 c2_coherence.py` |
 | Formation vs the scalar realization: u_max where c_s^2 = 1, state at formation, BEC temperature, symmetric relic if thermalized, dark-gas sound speed | paper1/formation_realization.py | `python3 formation_realization.py` |
@@ -295,3 +295,23 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   k = 2.6-7.0e6 h/Mpc (stable when matched twice as late); no damping at the horizon at T_kd (5e4-1.4e5 h/Mpc); the cut-off
   is free streaming, k_fs = 2.1-8.8e5 (quanta after T_kd; closed form within 10%) and 1.6-4.2e5 with the s gas before
   T_kd (kd_relic.py (4), fixed). Paper I: k = 2e5-9e5 h/Mpc in Section 6 and test 1; w values in Sections 2, 4, 6, 8, App. C.
+
+## Planck-fit notebook v3.1 (2026-12-09)
+- The Colab check (paper1_results.json, 2026-12-09) gave plate vs LCDM TT 6.6e-3, EE 6.8e-3, and failed at log10 a_f >= -7.
+  Cause: CLASS treats only its own `cdm` as dark matter. (1) HyRec's matter density (`Omega0_nfsm`, background.c) left out
+  the fluid: x_e off by 0.57%, TT/EE by 0.7%; an unpatched plain w = 0 fluid shows the same offset. (2) The matter density
+  for the initial conditions and their synchronous-to-Newtonian transformation (perturbations.c) left it out: 0.25% at low l.
+  (3) Before formation the plate is radiation-like, which trips CLASS's tol_initial_Omega_r = 1e-4 at log10 a_f >= -7.
+- Fixes in the notebook's patch cell (active for the plate, wa_fld > 999, and for a plain w = 0 fluid used as the control):
+  the fluid in Omega0_nfsm; in rho_m at the initial time (rho_r before formation); CDM's adiabatic initial conditions for
+  the matter-like plate; in delta_tot for the gauge transformation; two guards relaxed. Plate runs set
+  tol_initial_Omega_r = 0.5. LOG10AF_PHYS = -15.68 (z_f = 4.8e15); install cell added; ini/plate wa_fld = 1015.68.
+- Validation (CLASS 9c8c7f6, 2026-12-05): plate vs plain w = 0 fluid <= 2.7e-6 (the plate code); fluid vs LCDM 1e-6
+  without the massive neutrino; with it TT 5.0e-4, EE 1.25e-3, zero below l ~ 350 and of random sign above, unchanged by
+  precision settings and by gauge (synchronous gives the same), and present or absent between physically identical setups
+  (log10 a_f = -10: 2e-6; -12: 5e-4): CLASS sampling noise (changing perturbations_sampling_stepsize alone moves LCDM by
+  1.1e-3). Estimated Delta chi2 (TT/TE/EE, l 30-2500, Planck-like noise 33/70 uK-arcmin, 7 arcmin, f_sky 0.6):
+  0.018 (cosmic-variance limit 0.23); the original patch 4.6 (62). Fixed-cosmology scan, same estimate, no lensing or BAO:
+  0.02 up to log10 a_f = -7, 0.00 at -6, 2.7 at -5.5, 34 at -5, 2.7e3 at -4.5 (a preview, not the fit).
+- The check cell is now a gate: it stops unless plate vs plain fluid < 1e-5 and the estimated Delta chi2 < 0.1.
+
