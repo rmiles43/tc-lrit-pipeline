@@ -1,0 +1,90 @@
+Paper I reproduction: 88 of 88 outputs identical (80 text outputs from 73 commands, 8 figures); 1177 s with 4 workers
+  identical (pixels)   figures/I0_phase_diagram.png
+  identical (pixels)   figures/I1_dust_point.png
+  identical (pixels)   figures/I2_w_of_a.png
+  identical (pixels)   figures/I4_droplet_energy.png
+  identical (pixels)   figures/I5_sigma_velocity.png
+  identical (pixels)   figures/I6_sigma_TD.png
+  identical (pixels)   figures/I7_planck_profile.png
+  identical (pixels)   figures/I_flow.png
+  identical            paper1/andrade_rebuild.out
+  identical            paper1/annihilation_channel.out
+  identical            paper1/annihilation_today.out
+  identical            paper1/bkl_check.out
+  identical            paper1/c2_coherence.out
+  identical            paper1/ceiling_forecast.out
+  identical            paper1/charge_check.out
+  identical            paper1/checks_6_12.out
+  identical            paper1/cmb/bgfit.out
+  identical            paper1/cmb/bgfit2.out
+  identical            paper1/coh.out
+  identical            paper1/counting_alternatives.out
+  identical            paper1/crossover.out
+  identical            paper1/crossover_scan.out
+  identical            paper1/cutoff_check.out
+  identical            paper1/data_update.out
+  identical            paper1/dimer_check.out
+  identical            paper1/discrete_models.out
+  identical            paper1/droplet_N.out
+  identical            paper1/droplet_budget.out
+  identical            paper1/droplet_smin.out
+  identical            paper1/dustpoint.out
+  identical            paper1/fluid_validity.out
+  identical            paper1/formation_form.out
+  identical            paper1/formation_realization.out
+  identical            paper1/gc_pheno.out
+  identical            paper1/higgs_portal.out
+  identical            paper1/joint_fit.out
+  identical            paper1/kd_relic.out
+  identical            paper1/kd_relic_b.out
+  identical            paper1/kd_relic_c.out
+  identical            paper1/kinetic_decoupling.out
+  identical            paper1/lattice_convergence.out
+  identical            paper1/mu_selection.out
+  identical            paper1/mu_window.out
+  identical            paper1/ns_window.out
+  identical            paper1/ol_lepton.out
+  identical            paper1/open_band.out
+  identical            paper1/optionA/F1.12_data_update.out
+  identical            paper1/optionA/F1.12_posterior.out
+  identical            paper1/optionA/F1.12_prior_lambda.out
+  identical            paper1/optionA/F1.12_round15.out
+  identical            paper1/optionA/F1.79_data_update.out
+  identical            paper1/optionA/F1.79_posterior.out
+  identical            paper1/optionA/F1.79_prior_lambda.out
+  identical            paper1/optionA/F1.79_round15.out
+  identical            paper1/params.out
+  identical            paper1/planck_fit/profile_check.out
+  identical            paper1/planck_fit/sigma8_check.out
+  identical            paper1/prior_lambda.out
+  identical            paper1/r19d.out
+  identical            paper1/relic_and_s.out
+  identical            paper1/rinf_check.out
+  identical            paper1/rinf_scan_0.5.out
+  identical            paper1/rinf_scan_1.0.out
+  identical            paper1/rinf_scan_2.0_exact.out
+  identical            paper1/round15.out
+  identical            paper1/round16.out
+  identical            paper1/round17.out
+  identical            paper1/round18.out
+  identical            paper1/round18b.out
+  identical            paper1/s_era_growth.out
+  identical            paper1/s_nucleon.out
+  identical            paper1/s_sector.out
+  identical            paper1/sigma_forecast.out
+  identical            paper1/sigma_table.out
+  identical            paper1/sigma_vs_lambda.out
+  identical            paper1/smallscale/lyman_alpha.out
+  identical            paper1/smallscale/scan.out
+  identical            paper1/smallscale/scan_lat.out
+  identical            paper1/stability_bounds.out
+  identical            paper1/tests.out
+  identical            paper1/three_body.out
+  identical            paper1/transfer_pheno.out
+  identical            paper1/uncertainties.out
+  identical            paper1/uv_completion.out
+  identical            paper1/vapour.out
+  identical            paper1/w_check.out
+  identical            paper1/wall_empty.out
+  identical            paper1/wall_orient.out
+reruns kept in /tmp/p1ref_uaoc24sl/rerun
