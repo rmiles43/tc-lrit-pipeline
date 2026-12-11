@@ -346,4 +346,7 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
 - Figure 7 (Appendix F): `cd figures && python3 make_figs.py I7` -> I7_planck_profile.png, the profile from
   paper1/planck_fit/paper1_results_v3.json (likelihoods + A_planck prior, against the lowest of the fits identical to
   LCDM; noise band; bound band -5.41 to -5.31).
+- Release v2026.12.11 (commit 352452e; Zenodo doi:10.5281/zenodo.25105646): Paper I with the direct Planck 2018 + DESI DR2
+  fit (Appendix F, Figure 7). Fresh-clone reproduce.py: 88 of 88 identical (80 text outputs from 73 commands, i.e. 74
+  Paper I scripts; 8 figures), 1177 s. Paper I code paragraph and the cover letter cite this tag and DOI.
 
