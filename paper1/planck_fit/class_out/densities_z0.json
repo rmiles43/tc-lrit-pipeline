@@ -1,0 +1,21 @@
+{
+ "lcdm": {
+  "z": 0.0,
+  "rho_b": 2.490422367464e-09,
+  "rho_dm": 1.336376166075e-08,
+  "rho_ncdm": 7.097545717586e-11,
+  "dm_column": "d_cdm"
+ },
+ "plate": {
+  "z": 0.0,
+  "rho_b": 2.490422367464e-09,
+  "rho_dm": 1.336376166075e-08,
+  "rho_ncdm": 7.097545717586e-11,
+  "dm_column": "d_fld"
+ },
+ "note": "Today (z = 0) densities, 8piG/3 rho in Mpc^-2, from CLASS 9c8c7f6 background files (too large to commit). Runs: paper1/ini/lcdm_2018_newtonian.ini (unpatched CLASS) and plate_2018_newtonian.ini (CLASS patched by Paper1_Planck_fit_v3.ipynb v3.1+, log10 a_f = -15.68). CLASS printed sigma8 (fourier_verbose = 1, output mPk): LCDM 0.812097 total matter; plate 0.790817 \"total matter\" (fluid omitted), 0.812133 \"baryons+cdm\" (baryons only).",
+ "class_printed_sigma8": {
+  "lcdm_total": 0.812097,
+  "plate_total_without_fluid": 0.790817
+ }
+}

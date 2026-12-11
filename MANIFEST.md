@@ -339,4 +339,11 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   conservative 95% bound log10 a_f < -5.3, w0 = a_f^3/4 < 3.1e-17; physical value 10.4 decades inside. Cross-check:
   profiled Delta chi2 below the fixed-parameter estimate at -5.5 (1.66 <= 2.7) and -5 (12.4 <= 34.1); the rise comes from
   high-l plik (+13.7 at -5). paper1_results_v1.json (run v1, before v3.3) is kept for the record only.
+- σ8 (Appendix F validation table): `cd paper1/planck_fit && python3 sigma8_check.py` -> sigma8_check.out. From the z = 0
+  transfer functions (class_out/*_tk.dat; densities from the background files in class_out/densities_z0.json): 0.81225 in
+  both models (all matter with the 0.06 eV neutrino; plate/LCDM - 1 = -1.3e-7). CLASS's own matter sum omits the fluid,
+  so it prints 0.791 for the plate; the method reproduces CLASS's LCDM sigma8 (0.812097) to 2e-4.
+- Figure 7 (Appendix F): `cd figures && python3 make_figs.py I7` -> I7_planck_profile.png, the profile from
+  paper1/planck_fit/paper1_results_v3.json (likelihoods + A_planck prior, against the lowest of the fits identical to
+  LCDM; noise band; bound band -5.41 to -5.31).
 

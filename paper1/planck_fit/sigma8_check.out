@@ -1,0 +1,15 @@
+lcdm  k range 1.05e-05-9.20 h/Mpc
+   sigma8, baryons + dark matter                    0.81570
+   sigma8, all matter (with the 0.06 eV neutrino)   0.81225
+   sigma8, CLASS's d_m (fluid omitted)              0.81223
+plate  k range 1.05e-05-9.20 h/Mpc
+   sigma8, baryons + dark matter                    0.81570
+   sigma8, all matter (with the 0.06 eV neutrino)   0.81225
+   sigma8, CLASS's d_m (fluid omitted)              0.79095
+
+plate / LCDM - 1:
+   baryons + dark matter                    -1.3e-07
+   all matter (with the 0.06 eV neutrino)   -1.3e-07
+
+method check, LCDM: this integral 0.81225 vs CLASS's printed sigma8 0.812097 (+1.9e-04)
+plate, CLASS's d_m: this integral 0.79095 vs CLASS's printed 0.790817

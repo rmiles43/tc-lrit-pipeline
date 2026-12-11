@@ -26,7 +26,8 @@ SPECIAL = {
 }
 OPTIONA = 'optionA'           # the eight optionA/F*_*.out files come from one shell driver
 FIGS = [('I0', 'I0_phase_diagram.png'), ('I1', 'I1_dust_point.png'), ('I2', 'I2_w_of_a.png'),
-        ('I4', 'I4_droplet_energy.png'), ('I5', 'I5_sigma_velocity.png'), ('I6', 'I6_sigma_TD.png')]
+        ('I4', 'I4_droplet_energy.png'), ('I5', 'I5_sigma_velocity.png'), ('I6', 'I6_sigma_TD.png'),
+        ('I7', 'I7_planck_profile.png')]
 
 
 def tracked_outputs():

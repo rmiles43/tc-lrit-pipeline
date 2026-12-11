@@ -9,7 +9,7 @@ W0=WORK; OUT=W0+'/figs'
 K1,K2,K3,K4,GR='#257de0','#f47230','#00b894','#f2a600','#8a8a8a'
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'axes.grid':True,'grid.color':'#e6e6e6','grid.linewidth':0.6,
                      'lines.linewidth':2,'legend.frameon':False,'figure.dpi':150,'axes.edgecolor':'#9a9a9a','axes.labelcolor':'#333','xtick.color':'#555','ytick.color':'#555'})
-which=sys.argv[1:] or ['I0','I1','I2','I4','I5','I6','II1','II2','III1','IV1','IV2','IV3']
+which=sys.argv[1:] or ['I0','I1','I2','I4','I5','I6','I7','II1','II2','III1','IV1','IV2','IV3']
 def save(f,n): f.tight_layout(); f.savefig(f'{OUT}/{n}.png'); plt.close(f); print('saved',n,flush=True)
 e=np.e
 if 'I1' in which:
@@ -214,3 +214,23 @@ if 'I6' in which:
     top.set_xticks([brentq(lambda t: C.LamT(t)/1e3-L,1,1e3) for L in Lt]); top.set_xticklabels([str(L) for L in Lt],fontsize=8); top.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter()); top.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
     top.set_xlabel('rate scale Λ_T (TeV)',fontsize=9); top.grid(False)
     save(f,'I6_sigma_TD')
+if 'I7' in which:
+    import json
+    R=json.load(open(_os.path.join(_tclrit_repo(),'paper1','planck_fit','paper1_results_v3.json')))
+    LK=['planck_2018_lowl.TT','planck_2018_lowl.EE_sroll2','planck_2018_highl_plik.TTTEEE_lite_native','planck_2018_lensing.native','bao.desi_dr2']
+    chi=lambda v: sum(v['chi2__'+k] for k in LK)+((v['A_planck']-1)/0.0025)**2       # likelihoods + calibration prior
+    eq=[chi(R['lcdm']),chi(R['tc_physical']),chi(R['profile']['-7.0']),chi(R['profile']['-6.0'])]
+    ref=min(eq); noise=max(eq)-ref
+    xs=np.array(sorted(float(k) for k in R['profile'])); ys=np.array([chi(R['profile'][str(x)])-ref for x in xs])
+    f,ax=plt.subplots(figsize=(6,3.8))
+    ax.axhspan(0,noise,color=GR,alpha=0.15,lw=0); ax.text(-6.95,noise+0.35,'minimiser noise (spread of fits identical to ΛCDM)',fontsize=7.5,color='#555')
+    ax.axhline(4,color=GR,lw=1,ls='--'); ax.text(-6.95,4.35,'Δχ² = 4',fontsize=8,color='#555')
+    ax.axvspan(-5.41,-5.31,color=K2,alpha=0.18,lw=0); ax.axvline(-5.3,color=K2,lw=1.4)
+    ax.text(-5.45,22,'95% bound\nlog₁₀ a_f < −5.3',fontsize=8,color=K2,ha='right')
+    ax.axvline(np.log10(6.4e-8),color=K3,lw=1.2,ls=':'); ax.text(np.log10(6.4e-8)+0.04,17,'small-scale\nbound',fontsize=7.5,color=K3)
+    ax.plot(xs,ys,'o-',color=K1,ms=5,label='plate, best fit at each a_f')
+    ax.text(-6.95,9.5,'formation model (log₁₀ a_f = −15.68, off scale):\nΔχ² = −0.02 against ΛCDM',fontsize=7.5,color='#333')
+    ax.set_xlim(-7.3,-4.6); ax.set_ylim(-1,33)
+    ax.set_xlabel('log₁₀ a_f  (formation scale factor)'); ax.set_ylabel('Δχ²  (Planck 2018 + DESI DR2 BAO)')
+    ax.legend(loc='upper left',bbox_to_anchor=(0.1,1.0),fontsize=8)
+    ax.set_title('Planck and DESI allow the plate to form any time before a ≈ 5 × 10⁻⁶',fontsize=9,loc='left'); save(f,'I7_planck_profile')
