@@ -318,4 +318,15 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   rerunning a fit cell skips fits already finished (errors are retried; a change of likelihoods starts fresh). The
   minimiser stops at 1500 evaluations (was 3000); `n_evals` is recorded per fit. Tested with a stand-in fit and a
   simulated interruption: 4 fits saved, the rerun ran only the remaining 6.
+- v3.3 (2026-12-11): run v1 (paper1_results_v1.json, Colab) gave Delta chi2 (TC physical - LCDM) = +0.002, but fits that
+  are physically the same as the physical a_f (-9, -7, -6, a_f free) spread from -1.7 to +3.6 in chi2: minimiser noise
+  (Cobaya bobyqa rhoend 0.05, one start), so its 95% bound (-5.61; -5.73 with the best fit as reference) was not reliable.
+  A later file (v3) reused the v1 fits with the -5.5 and -4.75 points dropped (bound -5.67); not a new run.
+  v3.3: every fit starts near the v1 LCDM best fit (Gaussian, about half the Planck 1-sigma), best_of 3, rhoend 0.005,
+  max_evals 2000; grid -7, -6, -5.75, -5.5, -5.25, -5, -4.75 (no free-a_f fit); results in paper1_results_v3.json.
+  The fit code is one setup cell (run_all_fits) used both in the notebook and by a background process (Cells A, B).
+  Each fit records provenance, start time, run time, evaluations; the Results cell ignores entries without the v3.3 tag
+  or shorter than 1 minute, reports the minimiser noise (spread of LCDM, TC physical and -7; want < 0.5) and the 95%
+  bound by linear and sqrt(Delta chi2) interpolation. Tested with a stand-in Cobaya: interrupted and resumed run, the
+  background path, v1-style entries refitted, 0-minute entries refused, known crossing (-5.5) recovered by both methods.
 
