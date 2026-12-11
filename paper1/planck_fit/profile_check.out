@@ -1,0 +1,44 @@
+1. fits (all must be finished v3.3 fits)
+   lcdm            ok  started 2026-12-11 16:45:39 UTC   20.6 min   91 evals (best of 3)
+   tc_physical     ok  started 2026-12-11 17:06:16 UTC   16.6 min   49 evals (best of 3)
+   profile -7.0    ok  started 2026-12-11 17:22:50 UTC   16.1 min   58 evals (best of 3)
+   profile -6.0    ok  started 2026-12-11 17:38:59 UTC   17.3 min   73 evals (best of 3)
+   profile -5.75   ok  started 2026-12-11 17:56:18 UTC   21.7 min   90 evals (best of 3)
+   profile -5.5    ok  started 2026-12-11 18:18:00 UTC   18.6 min   85 evals (best of 3)
+   profile -5.25   ok  started 2026-12-11 18:36:39 UTC   15.5 min   53 evals (best of 3)
+   profile -5.0    ok  started 2026-12-11 18:52:07 UTC   16.2 min   49 evals (best of 3)
+   profile -4.75   ok  started 2026-12-11 19:08:17 UTC   20.1 min   65 evals (best of 3)
+   likelihoods: planck_2018_lowl.TT, planck_2018_lowl.EE_sroll2, planck_2018_highl_plik.TTTEEE_lite_native, planck_2018_lensing.native, bao.desi_dr2 | tau prior: False
+   stored chi2 - (likelihoods + A_planck prior) = -28.23 +- 0.00 (constant: uniform priors)
+
+2. plate at the physical a_f (log10 a_f = -15.68) vs LCDM
+   likelihoods + A_planck prior  : Delta chi2 = +1.423
+   likelihoods only              : Delta chi2 = -0.020
+   chi2 by likelihood (LCDM, physical):
+     planck_2018_lowl.TT                              22.872    22.482
+     planck_2018_lowl.EE_sroll2                      390.341   390.073
+     planck_2018_highl_plik.TTTEEE_lite_native       587.121   587.225
+     planck_2018_lensing.native                        9.537     9.617
+     bao.desi_dr2                                     12.289    12.744
+     A_planck prior                                    0.371     1.814   (A_planck 1.00152, 1.00337)
+
+3-4. minimiser noise and the 95% bound
+   [likelihoods + A_planck prior] equivalent fits: {'lcdm': 1022.53, 'tc_physical': 1023.96, 'profile -7.0': 1023.63, 'profile -6.0': 1022.38}  spread (noise) 1.58
+     ref lowest : -7:  1.25  -6:  0.00  -5.75:  1.60  -5.5:  1.66  -5.25:  8.52  -5: 12.37  -4.75: 30.89
+                  crossing between grid points (-5.5, -5.25); linear -5.415, sqrt -5.391
+     ref highest: -7: -0.33  -6: -1.58  -5.75:  0.02  -5.5:  0.08  -5.25:  6.94  -5: 10.79  -4.75: 29.32
+                  crossing between grid points (-5.5, -5.25); linear -5.357, sqrt -5.317
+   [likelihoods only] equivalent fits: {'lcdm': 1022.16, 'tc_physical': 1022.14, 'profile -7.0': 1023.58, 'profile -6.0': 1022.34}  spread (noise) 1.44
+     ref lowest : -7:  1.44  -6:  0.20  -5.75:  1.83  -5.5: -1.09  -5.25:  8.65  -5: 12.58  -4.75: 31.05
+                  crossing between grid points (-5.5, -5.25); linear -5.384, sqrt -5.330
+     ref highest: -7:  0.00  -6: -1.24  -5.75:  0.39  -5.5: -2.53  -5.25:  7.21  -5: 11.14  -4.75: 29.61
+                  crossing between grid points (-5.5, -5.25); linear -5.361, sqrt -5.314
+   95% bound on log10 a_f over all choices: -5.41 to -5.31; conservative log10 a_f < -5.3
+     log10 a_f =  -5.41: w0 = a_f^3/4 = 1.5e-17
+     log10 a_f =  -5.31: w0 = a_f^3/4 = 2.9e-17
+     log10 a_f =  -5.30: w0 = a_f^3/4 = 3.1e-17
+   physical log10 a_f = -15.68: 10.4 decades inside the bound
+
+5. cross-check: profiled Delta chi2 <= fixed-parameter estimate (TT/TE/EE, Planck-like noise)
+   log10 a_f = -5.5: profiled   1.66 (high-l plik  -1.51) <= fixed-parameter   2.7: True
+   log10 a_f = -5.0: profiled  12.37 (high-l plik +13.73) <= fixed-parameter  34.1: True

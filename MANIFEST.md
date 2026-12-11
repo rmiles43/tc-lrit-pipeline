@@ -12,7 +12,7 @@ Run `./setup_paths.sh` once (it builds `<repo>/.work`, or `$TCLRIT_WORK` if set;
 | Background fit: Planck distance priors + DESI DR2 BAO, w0 bound | paper1/cmb/bgfit2.py | `python3 cmb/bgfit2.py` |
 | Small-scale bound dD/D0 <= 1.3e-22 | paper1/smallscale/grow_lat.py, scan_lat.py | `cd smallscale && python3 scan_lat.py` |
 | Formation kappa = 449, M = 617 MeV | paper1/formation_form.py | `python3 formation_form.py` |
-| Patched-CLASS Planck + DESI fit (v3.1: patch validated, fits pending) | paper1/Paper1_Planck_fit_v3.ipynb, ini/ | Colab |
+| Patched-CLASS Planck + DESI fit (v3.3 run, 2026-12-11): Delta chi2 (physical - LCDM) -0.02 (likelihoods) / +1.42 (with A_planck prior), minimiser noise 1.4-1.6; 95% bound log10 a_f < -5.41 to -5.31 (conservative -5.3, w0 < 3e-17) | paper1/Paper1_Planck_fit_v3.ipynb (run in Colab); results paper1/planck_fit/paper1_results_v3.json, paper1_profile_v3.png; check paper1/planck_fit/profile_check.py | `cd paper1/planck_fit && python3 profile_check.py` (recomputes every number from the results file; the fits themselves need Colab) |
 | CLASS check (v3.1): plate vs plain w = 0 fluid 2.7e-6; plate vs LCDM TT 5.0e-4, EE 1.25e-3 (sampling noise; estimated Delta chi2 0.018) | paper1/ini/lcdm_2018_newtonian.ini, fluid0_2018_newtonian.ini, plate_2018_newtonian.ini, compare.py | build CLASS with the notebook's patch cell, run it on the three .ini files, then `python3 compare.py` (see its docstring) |
 | Input uncertainties: M = 617 ± 7 MeV, m_c = 5.03 ± 0.06 GeV, T_f = 277 ± 4 GeV, σ/m = 0.145 ± 0.005 | paper1/uncertainties.py | `python3 uncertainties.py` |
 | Transfer coupling for C2 vs coherence: incoherent fraction per tick at formation, lowest allowed T_D by operator dimension, reading-2 tension | paper1/c2_coherence.py | `python3 c2_coherence.py` |
@@ -329,4 +329,14 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   or shorter than 1 minute, reports the minimiser noise (spread of LCDM, TC physical and -7; want < 0.5) and the 95%
   bound by linear and sqrt(Delta chi2) interpolation. Tested with a stand-in Cobaya: interrupted and resumed run, the
   background path, v1-style entries refitted, 0-minute entries refused, known crossing (-5.5) recovered by both methods.
+- Run v3 (notebook v3.3, Colab CPU runtime, 2026-12-11 16:45-19:28 UTC, 9 fits of 15-22 min, best of 3 starts):
+  paper1/planck_fit/paper1_results_v3.json and paper1_profile_v3.png (the plot as made in Colab; its axis labels show
+  raw TeX). profile_check.py recomputes from the file: all 9 fits carry the v3.3 provenance; stored chi2 = likelihoods
+  + A_planck Gaussian prior - 28.23 (uniform priors). Physical vs LCDM: Delta chi2 -0.020 (likelihoods), +1.423 with the
+  A_planck prior (A_planck 1.0034 vs 1.0015). Minimiser noise (spread of LCDM, physical, -7, -6): 1.58 (1.44 likelihoods
+  only), above the 0.5 target. The Delta chi2 = 4 crossing lies between grid points -5.5 and -5.25 for the lowest and the
+  highest of those fits as reference and both chi2 definitions; interpolated -5.41 to -5.31 (linear and sqrt);
+  conservative 95% bound log10 a_f < -5.3, w0 = a_f^3/4 < 3.1e-17; physical value 10.4 decades inside. Cross-check:
+  profiled Delta chi2 below the fixed-parameter estimate at -5.5 (1.66 <= 2.7) and -5 (12.4 <= 34.1); the rise comes from
+  high-l plik (+13.7 at -5). paper1_results_v1.json (run v1, before v3.3) is kept for the record only.
 
