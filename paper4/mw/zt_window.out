@@ -1,0 +1,20 @@
+Outer-mass fit (10 points), best over Md = 6.0-7.0e10 and M200 = 1.0-1.5e12:
+  z_T=0.005 (t=0.072 Gyr): chi2=15.4 Md=7.0e+10 M200=1.35e+12 wall=61 kpc
+  z_T=0.010 (t=0.144 Gyr): chi2=15.2 Md=7.0e+10 M200=1.35e+12 wall=70 kpc
+  z_T=0.020 (t=0.286 Gyr): chi2=14.7 Md=7.0e+10 M200=1.35e+12 wall=80 kpc
+  z_T=0.030 (t=0.426 Gyr): chi2=14.8 Md=7.0e+10 M200=1.20e+12 wall=73 kpc
+  z_T=0.036 (t=0.509 Gyr): chi2=14.2 Md=7.0e+10 M200=1.20e+12 wall=76 kpc
+  z_T=0.058 (t=0.807 Gyr): chi2=13.8 Md=7.0e+10 M200=1.10e+12 wall=80 kpc
+  z_T=0.070 (t=0.965 Gyr): chi2=14.2 Md=7.0e+10 M200=1.10e+12 wall=85 kpc
+  z_T=0.080 (t=1.095 Gyr): chi2=13.9 Md=7.0e+10 M200=1.00e+12 wall=80 kpc
+  z_T=0.100 (t=1.350 Gyr): chi2=14.2 Md=7.0e+10 M200=1.00e+12 wall=86 kpc
+  z_T=0.120 (t=1.597 Gyr): chi2=15.7 Md=7.0e+10 M200=1.00e+12 wall=91 kpc
+  z_T=0.130 (t=1.719 Gyr): chi2=16.9 Md=7.0e+10 M200=1.00e+12 wall=94 kpc
+  z_T=0.140 (t=1.838 Gyr): chi2=18.3 Md=7.0e+10 M200=1.00e+12 wall=95 kpc
+  z_T=0.150 (t=1.956 Gyr): chi2=19.6 Md=7.0e+10 M200=1.00e+12 wall=98 kpc
+  z_T=0.200 (t=2.520 Gyr): chi2=21.3 Md=7.0e+10 M200=1.35e+12 wall=143 kpc
+minimum chi2 = 13.8 at z_T = 0.058
+  upper edge, dchi2 = 1: z_T = 0.107
+  lower edge, dchi2 = 1: 0.030
+  upper edge, dchi2 = 4: z_T = 0.136
+  lower edge, dchi2 = 4: none above z_T = 0.005
