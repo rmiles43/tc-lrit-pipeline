@@ -50,15 +50,15 @@ if 'II1' in which:
     ax.set_xscale('log'); ax.set_xlim(5,400); ax.set_ylim(0,14); ax.set_xlabel('radius r (kpc)'); ax.set_ylabel('enclosed mass (10¹¹ M☉)'); ax.legend(loc='upper left',fontsize=8)
     ax.set_title('Fig. 1  The bathtub: open charge fills capacity until it is spent (Milky Way model)',fontsize=9,loc='left'); save(f,'II1_bathtub')
 if 'II2' in which:
-    f,ax=plt.subplots(figsize=(6,3.8)); ts=np.array([0.02,0.06,0.1,0.2,0.3,0.4,0.51,0.65,0.81,1.0,1.5,2.0])
+    f,ax=plt.subplots(figsize=(6,3.8)); ts=np.array([0.02,0.06,0.1,0.2,0.3,0.4,0.51,0.65,0.81,0.965,1.2,1.5,2.0])
     for Mh,col,ls in ((1.0e12,K1,'-'),(1.2e12,K2,'--'),(1.5e12,K3,'-.')):
         S=Wm.build(7e10,Mh,Wm.cD(Mh)); P=V.prep(S,N=10000,seed=4,rsamp=3.0)
         rw=[V.run(S,t,vf=825.,P=P)['rw'] for t in ts]; ax.plot(ts,rw,color=col,ls=ls,marker='o',ms=3,label=f'M₂₀₀ = {Mh/1e12:.1f} × 10¹² M☉')
     ax.plot(ts,825*1.0227*ts,color=GR,lw=1,ls=':'); ax.text(0.12,150,'free front at v_f',fontsize=8,color='#555')
-    ax.axvline(0.81,color='#333',lw=1); ax.text(0.83,10,'today (z_T ≈ 0.058)',fontsize=8)
+    ax.axvline(0.965,color='#333',lw=1); ax.text(0.985,10,'today (z_T = 0.070)',fontsize=8)
     ax.axvline(0.51,color=GR,lw=1,ls='--'); ax.text(0.37,190,'one-path\nz_T = 0.036',fontsize=8,color='#555')
     ax.set_xlim(0,2.05); ax.set_ylim(0,220); ax.set_xlabel('time since the switch (Gyr)'); ax.set_ylabel('filled edge r_w (kpc)'); ax.legend(loc='upper right',fontsize=8)
-    ax.set_title('The Milky Way wall: fast to 50 kpc, then paced by droplet infall',fontsize=9,loc='left'); save(f,'II2_wall_timeline')
+    ax.set_title('The Milky Way wall: fast to 50 kpc, then paced by the infall of closed charge',fontsize=9,loc='left'); save(f,'II2_wall_timeline')
 if 'III1' in which:
     os.chdir(W0+'/a0'); sys.path.insert(0,W0+'/a0')
     src=open(W0+'/lam/exact_horizon.py').read().split("print()\nfor e in")[0]
