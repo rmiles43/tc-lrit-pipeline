@@ -1,0 +1,6 @@
+exact peaks: n=193 g=1692279474 (ln 21.25), n=204 g=5338164024 (ln 22.40)
+S(peak envelope) at 200 triangles = 21.98 nats -> z_T = 0.070; eps2 window shift +0.68 nat
+size-resolved, n = 190-230: S = 0.0 to 23.7 nats -> z_T = 0.036 to 0.072; mean S 13.5 -> 0.057
+  earlier extrapolation from n<=34 (ln n): S = 13.7 nats -> z_T = 0.057
+  earlier extrapolation from n<=34 (n^1/4): S = 16.7 nats -> z_T = 0.061
+  earlier extrapolation from n<=34 (sqrt n): S = 21.1 nats -> z_T = 0.068

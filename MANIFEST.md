@@ -37,7 +37,8 @@ Run `./setup_paths.sh` once (it builds `<repo>/.work`, or `$TCLRIT_WORK` if set;
 | Horizon requirement eps1 = 16.58 / 17.16 (shape entropy) and Lambda offsets | paper3/exact_horizon.py | `cd a0 && python3 ../exact_horizon.py` |
 | Continuum (CNT) reconstruction, eps1 = 17.71; origin of 16.21 | paper3/horizon_bd.py, a0/fopen2.py | `python3 horizon_bd.py` |
 | Shape counts to 34 triangles | paper3/a0/shapecount.py | `python3 shapecount.py 34 1` |
-| Switch shape entropy and z_T = 0.058 (0.054–0.068) | paper3/p3_switch_entropy.py | `python3 p3_switch_entropy.py` |
+| Exact minimum-wall shape counts g(n), n ≤ 240 (hull decomposition; equals shapecount.py for n ≤ 34) | paper3/a0/shapecount_exact.py → shapecount_exact_240.pkl/.out | `cd a0 && python3 shapecount_exact.py 240` (about 40 min; or by wall-level ranges in parallel) |
+| Switch shape entropy S = 22.0 nats (exact peak envelope at 200 triangles) and z_T = 0.070 | paper3/p3_switch_entropy.py → p3_switch_entropy.out | `python3 p3_switch_entropy.py` |
 
 ## TC-LRIT IV: galactic dynamics
 | Table or number | Script | Command |
