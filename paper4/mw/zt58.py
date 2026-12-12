@@ -7,7 +7,7 @@ import numpy as np, sys; sys.path.insert(0,WORK+'/xr/ad'); sys.path.insert(0,WOR
 import adlaw as AL, traffic2 as T, mwshape as W, v1sim as V
 exec(open('chi_new.py').read().split('for a0 in')[0].split('G=T.G')[1])
 AL.setlaw(0.862,'adopted')
-cases=(("z_T=0.036",0.509),("z_T=0.054",0.75),("z_T=0.058",0.81),("z_T=0.067",0.93))
+cases=(("z_T=0.036",0.509),("z_T=0.054",0.75),("z_T=0.058",0.81),("z_T=0.067",0.93),("z_T=0.070",0.965))
 print("Walls today (v_f = 825 km/s):")
 for Mh in (1.0e12,1.2e12,1.5e12):
     S=W.build(7e10,Mh,W.cD(Mh))

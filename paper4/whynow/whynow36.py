@@ -1,4 +1,5 @@
 import numpy as np
+import sys; ZT=float(sys.argv[1]) if len(sys.argv)>1 else 0.036   # switch redshift (0.070 from the exact shape entropy)
 from scipy.integrate import quad
 from scipy.optimize import brentq
 H0=67.4/977.8  # 1/Gyr
@@ -12,11 +13,11 @@ z_of_t=lambda t: np.interp(t,tt[::-1],zz[::-1])
 OLz=lambda z: OL/E(z)**2
 yH=lambda z: np.pi*(1-OLz(z))/np.sqrt(OLz(z))
 print(f"t0={t0:.3f} Gyr; y_H(0)={yH(0):.3f}")
-for zT in (0.036,0.039):
+for zT in (ZT,0.039):
     print(f"  z_T={zT}: t_T={t_of_z(zT):.3f} Gyr (lookback {t0-t_of_z(zT):.3f}), Omega_L(z_T)={OLz(zT):.4f}, y_H={yH(zT):.3f}, t_T*H_L={t_of_z(zT)*H0*np.sqrt(OL):.4f}")
 zeq=brentq(lambda z: OLz(z)-0.5,0,2); print(f"  Lambda-matter equality z={zeq:.3f}, t={t_of_z(zeq):.2f} Gyr")
 # --- dependence on Lambda: switch at fixed y_sw => fixed Omega_L,T; t_T scales with 1/H_L
-yT=yH(0.036)
+yT=yH(ZT)
 OLT=brentq(lambda o: np.pi*(1-o)/np.sqrt(o)-yT,0.01,0.99); print(f"switch threshold: Omega_L,T = {OLT:.4f} for y_sw = {yT:.3f}")
 def tT_for(OLnow):  # flat universe with same H0*sqrt(Om) matter normalisation, varying Lambda
     HL=H0*np.sqrt(OL)*np.sqrt(OLnow/OL)  # placeholder
@@ -49,10 +50,10 @@ priors={'SFR + 4.5 Gyr, extrapolated decline':p_obs('exp'),'SFR + 4.5 Gyr, Behro
 print("\nprobabilities (observer time t_obs drawn from prior):")
 for lab,p in priors.items():
     cdf=lambda a,b: np.trapezoid(p[(tgrid>=a)&(tgrid<=b)],tgrid[(tgrid>=a)&(tgrid<=b)])
-    tT=t_of_z(0.036); d=t0-tT
+    tT=t_of_z(ZT); d=t0-tT
     pa=cdf(tT,tT+d); pn=cdf(tT-d,tT+d)
     # marginalise t_T over eps_p range (z_T uniform 0.031-0.048 in t)
-    ts=np.linspace(t_of_z(0.036),t_of_z(0.036),41); pam=np.mean([cdf(x,x+d) for x in ts])
+    ts=np.linspace(t_of_z(ZT),t_of_z(ZT),41); pam=np.mean([cdf(x,x+d) for x in ts])
     # LCDM coincidence for comparison: observer sees 0.5<Omega_L<0.8, and sees Omega_L within +-0.025 of the switch value
     ta,tb=t_of_z(brentq(lambda z: OLz(z)-0.5,0,3)),t_of_z(brentq(lambda z: OLz(z)-0.8,-0.9,0) if OLz(-0.0)<0.8 else 0)
     # times for Omega_L=0.8 lies in future: solve via H_L t relation

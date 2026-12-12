@@ -1,0 +1,12 @@
+t0=13.796 Gyr; y_H(0)=1.196
+  z_T=0.07: t_T=12.831 Gyr (lookback 0.965), Omega_L(z_T)=0.6397, y_H=1.415, t_T*H_L=0.7320
+  z_T=0.039: t_T=13.246 Gyr (lookback 0.550), Omega_L(z_T)=0.6597, y_H=1.316, t_T*H_L=0.7557
+  Lambda-matter equality z=0.296, t=10.30 Gyr
+switch threshold: Omega_L,T = 0.6397 for y_sw = 1.415
+in units of 1/H_L: switch at H_L t = 0.7320, today 0.7871; equality 0.5876
+future SFR e-fold: extrapolated MD 5.37 Gyr; Behroozi-Peeples-like 526 Gyr
+
+probabilities (observer time t_obs drawn from prior):
+  SFR + 4.5 Gyr, extrapolated decline     : P(within 0.97 Gyr after switch)=0.045; either side=0.102; eps_p-marginalised=0.045; | LCDM: P(0.5<Omega_L<0.8)=0.32; P(after switch at all)=0.26
+  SFR + 4.5 Gyr, Behroozi-Peeples tail    : P(within 0.97 Gyr after switch)=0.013; either side=0.029; eps_p-marginalised=0.013; | LCDM: P(0.5<Omega_L<0.8)=0.09; P(after switch at all)=0.79
+  uniform 5-50 Gyr                        : P(within 0.97 Gyr after switch)=0.021; either side=0.043; eps_p-marginalised=0.021; | LCDM: P(0.5<Omega_L<0.8)=0.15; P(after switch at all)=0.83

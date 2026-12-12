@@ -1,0 +1,10 @@
+Walls today (v_f = 825 km/s):
+  M200=1.0e+12: z_T=0.036: 62 kpc  z_T=0.054: 71 kpc  z_T=0.058: 72 kpc  z_T=0.067: 76 kpc  z_T=0.070: 77 kpc
+  M200=1.2e+12: z_T=0.036: 77 kpc  z_T=0.054: 87 kpc  z_T=0.058: 89 kpc  z_T=0.067: 93 kpc  z_T=0.070: 94 kpc
+  M200=1.5e+12: z_T=0.036: 106 kpc  z_T=0.054: 116 kpc  z_T=0.058: 119 kpc  z_T=0.067: 122 kpc  z_T=0.070: 124 kpc
+Outer-mass fit (10 points):
+  z_T=0.036 (t=0.509 Gyr): best chi2=14.2 Md=7.0e+10 M200=1.20e+12 wall=77 kpc M100/M50=1.71
+  z_T=0.054 (t=0.75 Gyr): best chi2=14.1 Md=7.0e+10 M200=1.10e+12 wall=78 kpc M100/M50=1.69
+  z_T=0.058 (t=0.81 Gyr): best chi2=13.8 Md=7.0e+10 M200=1.10e+12 wall=80 kpc M100/M50=1.71
+  z_T=0.067 (t=0.93 Gyr): best chi2=14.1 Md=7.0e+10 M200=1.10e+12 wall=85 kpc M100/M50=1.75
+  z_T=0.070 (t=0.965 Gyr): best chi2=14.2 Md=7.0e+10 M200=1.10e+12 wall=85 kpc M100/M50=1.76

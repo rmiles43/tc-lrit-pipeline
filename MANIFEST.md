@@ -45,10 +45,10 @@ Run `./setup_paths.sh` once (it builds `<repo>/.work`, or `$TCLRIT_WORK` if set;
 |---|---|---|
 | Matched SPARC comparison (chi2, BIC, subsamples) | shared/sparc_data/ic2.py, ic3.py; paper4/p4_bic.py | `python3 ic2.py tc` etc.; `python3 p4_bic.py` |
 | a0 scan, cap scan, free bulge M/L | shared/sparc_data/ic3.py | `python3 ic3.py tc 1 1.0 all`; `LCAP=1.0 python3 ic3.py tc 1 1.0 all` |
-| Milky Way walls and outer-mass fit for z_T = 0.036–0.067 | paper4/mw/zt58.py | `python3 zt58.py` |
+| Milky Way walls and outer-mass fit for z_T = 0.036–0.070 | paper4/mw/zt58.py → zt58.out | `python3 zt58.py` |
 | Satellites: survivors, outer-first test, 72 and 69 samples | paper4/satellites/sat_local.py | `cd .work/emerge && python3 ../../paper4/satellites/sat_local.py` |
-| Why-now probability | paper4/whynow/whynow36.py | edit z_T, `python3 whynow36.py` |
-| Group lensing ratios, ring, edge shell | paper4/lens/wall_ratios.py | `python3 lens/wall_ratios.py 0.062` |
+| Why-now probability | paper4/whynow/whynow36.py → whynow36_0.070.out | `python3 whynow36.py 0.070` (default 0.036) |
+| Group lensing ratios, ring, edge shell | paper4/lens/wall_ratios.py → wall_ratios_0.070.out | `python3 lens/wall_ratios.py 0.070` (from .work; 0.062 for the earlier value) |
 | Lensing forecast with LSS covariance | paper4/lens/forecast2.py (+ lss.py, forecast.py) | `python3 lens/forecast2.py` |
 | ATLAS3D Jeans models | paper4/atlas3d/ | see scripts |
 | DiskMass phantom geometry | paper4/diskmass/ | see scripts |
