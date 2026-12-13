@@ -1,0 +1,12 @@
+Walls today (v_f = 825 km/s):
+  M200=1.0e+12: Planck -1 sigma, z_T=0.043: 66 kpc  Planck, z_T=0.031: 59 kpc  Planck +1 sigma, z_T=0.020: 50 kpc
+  M200=1.2e+12: Planck -1 sigma, z_T=0.043: 81 kpc  Planck, z_T=0.031: 74 kpc  Planck +1 sigma, z_T=0.020: 64 kpc
+  M200=1.5e+12: Planck -1 sigma, z_T=0.043: 111 kpc  Planck, z_T=0.031: 103 kpc  Planck +1 sigma, z_T=0.020: 94 kpc
+Outer-mass fit (10 points):
+  Planck -1 sigma, z_T=0.043 (t=0.605 Gyr): best chi2=14.1 Md=7.0e+10 M200=1.20e+12 wall=81 kpc M100/M50=1.74
+  Planck, z_T=0.031 (t=0.443 Gyr): best chi2=14.6 Md=7.0e+10 M200=1.20e+12 wall=74 kpc M100/M50=1.69
+  Planck +1 sigma, z_T=0.020 (t=0.282 Gyr): best chi2=14.7 Md=7.0e+10 M200=1.35e+12 wall=80 kpc M100/M50=1.79
+
+real	0m54.703s
+user	0m54.366s
+sys	0m0.100s

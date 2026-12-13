@@ -1,0 +1,20 @@
+1. The switch as a fixed Omega_Lambda (independent of Omega_m0 and H0)
+   Milky Way: D_sw = 1.9353, Omega_L(z_T) = 0.6648
+     at the exact P10 target 244.27: 0.6645
+     largest single term: 0.6664; extra-wall bound: 0.6629
+     ln N x10 / /10: 0.6626 / 0.6670
+   dwarf: Omega_L(z_T) = 0.6665
+   group: Omega_L(z_T) = 0.6608
+   cluster: Omega_L(z_T) = 0.6581
+2. H0 drops out of z_T: y_H = (1/2) Omega_m(z) c H(z) / a0 with a0 = c H0 sqrt(Omega_L0) / 2 pi
+   H0 = 67.4: z_T = 0.0312; time since switch 0.442 Gyr
+   H0 = 73.0: z_T = 0.0312; time since switch 0.408 Gyr
+3. z_T and time since the switch by assumed cosmology (Milky Way; groups)
+   Planck 2018      Om=0.3150: MW z_T 0.0312 (pipeline 0.0312), 0.443 Gyr ago (closed form 0.443); groups z_T 0.0373, walls at z=0.01/0.02/0.03: 323/203/85 kpc
+   Planck -1 sigma  Om=0.3077: MW z_T 0.0430 (pipeline 0.0430), 0.605 Gyr ago (closed form 0.605); groups z_T 0.0491, walls at z=0.01/0.02/0.03: 459/339/221 kpc
+   Planck +1 sigma  Om=0.3223: MW z_T 0.0197 (pipeline 0.0197), 0.282 Gyr ago (closed form 0.282); groups z_T 0.0257, walls at z=0.01/0.02/0.03: 188/68/0 kpc
+   DESI DR2 BAO     Om=0.2975: MW z_T 0.0599 (pipeline 0.0599), 0.833 Gyr ago (closed form 0.833); groups z_T 0.0662, walls at z=0.01/0.02/0.03: 651/531/413 kpc
+   Pantheon+        Om=0.3340: MW z_T 0.0019 (pipeline 0.0019), 0.027 Gyr ago (closed form 0.027); groups z_T 0.0077, walls at z=0.01/0.02/0.03: 0/0/0 kpc
+   DES-SN5YR        Om=0.3520: MW z_T -0.0245 (pipeline -0.0245): no switch yet, in 0.36 Gyr; groups z_T -0.0187
+   check: group walls at z_T = 0.037 exactly (Planck): 319/200/82 kpc (wall_ratios_0.037.out: 319/200/82)
+4. Slopes at Planck: dz_T/dOm = -1.59; dz_T/dOmega_L,sw = -1.54
