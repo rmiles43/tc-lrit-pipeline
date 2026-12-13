@@ -21,3 +21,23 @@ Satellites, TC alone by luminosity (where the survivors are needed):
    1e+04 <= L_V < 1e+05: median pred/obs 0.46 over 12
    1e+05 <= L_V < 1e+06: median pred/obs 0.72 over 23
    1e+06 <= L_V < 1e+09: median pred/obs 0.96 over 12
+
+Faint isolated dwarfs, TC alone (stars M*/L_V = 2, plus 1.33 M_HI with the stars' scale):
+Galaxy            L_V  sigma obs  TC (a_h) TC (circ)   Wolf  pred/obs (a_h, circ)  satellites at this L (TC alone)   isolation
+Phoenix       7.7e+05   9.3-0.7+0.7       5.7       5.7    5.9   0.61  0.62         0.72 (N=15)              first infall (Blana+20); backsplash P~0.43 (Buck+19)
+Leo T         1.8e+05   7.5-1.6+1.6       4.6       4.6    4.8   0.62  0.62         0.65 (N=23)              backsplash (Blana+20)
+Tucana        5.6e+05   6.2-1.3+1.6       5.1       5.1    5.3   0.82  0.83         0.72 (N=18)              may have passed the MW (Teyssier+12)
+Eridanus II   5.9e+04   6.9-0.9+1.2       2.9       2.9    3.0   0.42  0.42         0.46 (N=13)              370 kpc; first infall or past apocentre (Li+17)
+And XXVIII    3.7e+05   6.6-2.1+2.9       4.6       4.6    4.8   0.70  0.70         0.72 (N=20)              374 kpc from M31
+   median pred/obs: 0.62 (semi-major radius), 0.62 (circularized); chi2 (circularized) = 50.6 for 5
+   satellites over the same luminosity range (6e+04-8e+05 x/3): TC alone median 0.61 (N=32); with survivors 0.82 overall
+   Tucana with the earlier sigma = 15.8 (Fraternali+09): pred/obs 0.33
+   without Leo T (backsplash): median 0.66
+
+If bounded like satellites (survivors; A = 3.2e+07 from the satellite fit):
+   Phoenix      pred/obs 0.78
+   Leo T        pred/obs 0.75
+   Tucana       pred/obs 0.83
+   Eridanus II  pred/obs 0.77
+   And XXVIII   pred/obs 1.07
+   median 0.78

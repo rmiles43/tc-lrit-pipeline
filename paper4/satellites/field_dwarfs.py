@@ -53,3 +53,38 @@ for U in (1.0,0.5):
 print("Satellites, TC alone by luminosity (where the survivors are needed):")
 for lo,hi in ((1e2,1e4),(1e4,1e5),(1e5,1e6),(1e6,1e9)):
     m=(Ls>=lo)&(Ls<hi); print(f"   {lo:.0e} <= L_V < {hi:.0e}: median pred/obs {np.median(rs[m]):.2f} over {m.sum()}")
+
+# ---- Faint isolated dwarfs (L_V < 1e6 Lsun), where satellites need survivors -------------------------------------
+# name, D_helio (kpc), M_V, a_h (semi-major half-light, kpc), ellipticity, sigma, -err, +err, M_HI (Msun), note
+# Sources: Solo dwarfs IV (Higgs et al. 2021, Table 1) for Phoenix, Leo T, Tucana, And XXVIII; Tucana sigma from
+# Taibi et al. 2020 (6.2; the earlier 15.8 of Fraternali et al. 2009 is shown as a variant); Eridanus II from
+# Li et al. 2017 (sigma) and Crnojevic et al. 2016 (structure); HI from Putman et al. 2021 (detections; limits as 0).
+FAINT=(('Phoenix',415,-9.89,0.274,0.30,9.3,0.7,0.7,1.2e5,'first infall (Blana+20); backsplash P~0.43 (Buck+19)'),
+       ('Leo T',409,-8.3,0.167,0.12,7.5,1.6,1.6,2.8e5,'backsplash (Blana+20)'),
+       ('Tucana',887,-9.54,0.284,0.48,6.2,1.3,1.6,0.0,'may have passed the MW (Teyssier+12)'),
+       ('Eridanus II',366,-7.1,0.280,0.48,6.9,0.9,1.2,0.0,'370 kpc; first infall or past apocentre (Li+17)'),
+       ('And XXVIII',661,-9.1,0.316,0.42,6.6,2.1,2.9,0.0,'374 kpc from M31'))
+print("\nFaint isolated dwarfs, TC alone (stars M*/L_V = 2, plus 1.33 M_HI with the stars' scale):")
+print(f"{'Galaxy':12s} {'L_V':>8s} {'sigma obs':>10s} {'TC (a_h)':>9s} {'TC (circ)':>9s} {'Wolf':>6s}  pred/obs (a_h, circ)  satellites at this L (TC alone)   isolation")
+FR=[]; FRc=[]; FZ=[]
+for n,d,MV,a,e,s,em,ep,HI,note in FAINT:
+    L=10**(-0.4*(MV-4.83)); rc=a*np.sqrt(1-e)
+    p,w=sigma_TC(L,a,1.33*HI,1.0); pc,_=sigma_TC(L,rc,1.33*HI,1.0)
+    m=(Ls>L/3)&(Ls<3*L); sat=np.median(rs[m]) if m.any() else float('nan')
+    FR.append(p/s); FRc.append(pc/s); FZ.append(J.pull(pc,s,em,ep))
+    print(f"{n:12s} {L:8.1e} {s:5.1f}-{em}+{ep} {p:9.1f} {pc:9.1f} {w:6.1f}   {p/s:.2f}  {pc/s:.2f}         {sat:.2f} (N={m.sum()})              {note}")
+print(f"   median pred/obs: {np.median(FR):.2f} (semi-major radius), {np.median(FRc):.2f} (circularized); chi2 (circularized) = {np.sum(np.square(FZ)):.1f} for {len(FAINT)}")
+Lf=np.array([10**(-0.4*(x[2]-4.83)) for x in FAINT]); m=(Ls>=Lf.min()/3)&(Ls<=Lf.max()*3)
+print(f"   satellites over the same luminosity range ({Lf.min():.0e}-{Lf.max():.0e} x/3): TC alone median {np.median(rs[m]):.2f} (N={m.sum()}); with survivors 0.82 overall")
+n,d,MV,a,e,s,em,ep,HI,note=FAINT[2]; L=10**(-0.4*(MV-4.83)); pc,_=sigma_TC(L,a*np.sqrt(1-e))
+print(f"   Tucana with the earlier sigma = 15.8 (Fraternali+09): pred/obs {pc/15.8:.2f}")
+rx=[x for x,(nm,*_) in zip(FRc,FAINT) if nm!='Leo T']; print(f"   without Leo T (backsplash): median {np.median(rx):.2f}")
+# Rescue check: if field dwarfs were bounded too (domain ending at the Jacobi radius about the nearest host at their
+# present distance), survivors as for satellites. Abundance-matching normalization A fitted to the satellites (mode surv).
+Abest=min(((stats(A,'surv')[0],A) for A in np.logspace(4.5,7.5,13)))[1]
+print(f"\nIf bounded like satellites (survivors; A = {Abest:.1e} from the satellite fit):")
+rr=[]
+for n,d,MV,a,e,s,em,ep,HI,note in FAINT:
+    L=10**(-0.4*(MV-4.83)); h='M31' if n=='And XXVIII' else 'MW'; dh=374 if n=='And XXVIII' else d
+    p=predict(n,h,dh,L,a*np.sqrt(1-e),Abest,'surv'); rr.append(p/s); print(f"   {n:12s} pred/obs {p/s:.2f}")
+print(f"   median {np.median(rr):.2f}")
