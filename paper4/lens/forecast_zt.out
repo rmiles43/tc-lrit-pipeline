@@ -1,0 +1,24 @@
+Group counts, M200c = 10^12.85-10^13.75 Msun (+/-0.45 dex about the 2e13 model), per 1000 deg^2:
+  0.01-0.05: Sheth-Tormen 228.0, Tinker 2008 256.6
+  0.01-0.025: Sheth-Tormen 27.5, Tinker 2008 30.9
+  0.01-0.035: Sheth-Tormen 78.0, Tinker 2008 87.7
+  current: 5000 deg^2 x gas-poor fraction 0.3: 363 gas-poor groups at 0.01-0.05
+  Stage IV: 7500 deg^2 x gas-poor fraction 0.3: 545 gas-poor groups at 0.01-0.05
+
+Forecast, TC truth; Lambda-CDM M200 refitted; LSS covariance included (boost 1)
+  Planck 2018 (group epoch 0.037)  f_b=0.035 current : N= 147 at 0.01-0.037; TC vs LCDM 2.1 sigma, vs MOND 3.1 sigma | Monte Carlo median 1.8 sigma, mean dchi2 3.3, P(dchi2>9) 0.08
+  Planck 2018 (group epoch 0.037)  f_b=0.035 Stage IV: N= 221 at 0.01-0.037; TC vs LCDM 4.3 sigma, vs MOND 6.0 sigma
+  Planck 2018 (group epoch 0.037)  f_b=0.005 current : N= 147 at 0.01-0.037; TC vs LCDM 2.8 sigma, vs MOND 4.6 sigma | Monte Carlo median 2.6 sigma, mean dchi2 6.9, P(dchi2>9) 0.35
+  Planck 2018 (group epoch 0.037)  f_b=0.005 Stage IV: N= 221 at 0.01-0.037; TC vs LCDM 5.9 sigma, vs MOND 8.5 sigma
+  Planck -1 sigma (0.049)          f_b=0.035 current : N= 342 at 0.01-0.049; TC vs LCDM 3.7 sigma, vs MOND 4.4 sigma
+  Planck -1 sigma (0.049)          f_b=0.035 Stage IV: N= 513 at 0.01-0.049; TC vs LCDM 8.0 sigma, vs MOND 9.1 sigma
+  Planck -1 sigma (0.049)          f_b=0.005 current : N= 342 at 0.01-0.049; TC vs LCDM 5.0 sigma, vs MOND 6.7 sigma
+  Planck -1 sigma (0.049)          f_b=0.005 Stage IV: N= 513 at 0.01-0.049; TC vs LCDM 10.9 sigma, vs MOND 13.1 sigma
+  Planck +1 sigma (0.026)          f_b=0.035 current : N=  50 at 0.01-0.026; TC vs LCDM 1.1 sigma, vs MOND 1.9 sigma
+  Planck +1 sigma (0.026)          f_b=0.035 Stage IV: N=  74 at 0.01-0.026; TC vs LCDM 2.3 sigma, vs MOND 3.5 sigma
+  Planck +1 sigma (0.026)          f_b=0.005 current : N=  50 at 0.01-0.026; TC vs LCDM 1.5 sigma, vs MOND 2.7 sigma
+  Planck +1 sigma (0.026)          f_b=0.005 Stage IV: N=  74 at 0.01-0.026; TC vs LCDM 3.1 sigma, vs MOND 4.8 sigma
+  140 groups over 0.01-0.05 (TC-LRIT IV's assumption), z_T = 0.037, f_b=0.035: 1.3 sigma vs LCDM; walls by slice [279 200 121  43   0   0] kpc
+  140 groups over 0.01-0.05 (TC-LRIT IV's assumption), z_T = 0.037, f_b=0.005: 1.8 sigma vs LCDM; walls by slice [279 200 121  43   0   0] kpc
+
+

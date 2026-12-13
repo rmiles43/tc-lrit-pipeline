@@ -1,0 +1,10 @@
+current f_b=0.035 boost=1.0 R<=2000: TC vs LCDM 2.4 sigma (shape only 2.7); TC vs MOND 1.9 sigma
+Euclid/LSST f_b=0.035 boost=1.0 R<=2000: TC vs LCDM 10.3 sigma (shape only 14.9); TC vs MOND 7.9 sigma
+current f_b=0.035 boost=3.0 R<=2000: TC vs LCDM 2.2 sigma (shape only 2.7); TC vs MOND 1.7 sigma
+Euclid/LSST f_b=0.035 boost=3.0 R<=2000: TC vs LCDM 8.2 sigma (shape only 14.9); TC vs MOND 6.3 sigma
+current f_b=0.035 boost=1.0 R<=700: TC vs LCDM 2.2 sigma (shape only 2.3); TC vs MOND 1.7 sigma
+current f_b=0.005 boost=1.0 R<=2000: TC vs LCDM 3.3 sigma (shape only 3.7); TC vs MOND 3.1 sigma
+Euclid/LSST f_b=0.005 boost=1.0 R<=2000: TC vs LCDM 13.9 sigma (shape only 20.6); TC vs MOND 12.4 sigma
+current f_b=0.005 boost=3.0 R<=2000: TC vs LCDM 3.0 sigma (shape only 3.7); TC vs MOND 2.7 sigma
+Euclid/LSST f_b=0.005 boost=3.0 R<=2000: TC vs LCDM 11.2 sigma (shape only 20.6); TC vs MOND 9.8 sigma
+current f_b=0.005 boost=1.0 R<=700: TC vs LCDM 3.0 sigma (shape only 3.1); TC vs MOND 2.8 sigma
