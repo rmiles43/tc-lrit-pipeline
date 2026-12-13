@@ -30,7 +30,7 @@ FIELD=(('NGC 6822',98e6,0.478,23.2,1.2,1.2,'MW',563),('IC 1613',100e6,1.040,10.8
        ('Phoenix',Lv(-9.89),0.274*np.sqrt(0.70),9.3,0.7,0.7,'MW',409),('Leo T',Lv(-8.3),0.167*np.sqrt(0.88),7.5,1.6,1.6,'MW',418),
        ('Tucana',Lv(-9.54),0.284*np.sqrt(0.52),6.2,1.3,1.6,'MW',883),('Eridanus II',Lv(-7.1),0.280*np.sqrt(0.52),6.9,0.9,1.2,'MW',366),
        ('And XXVIII',Lv(-9.1),0.316*np.sqrt(0.58),6.6,2.1,2.9,'M31',374))
-A=min(((stats(Aa,'surv')[0],Aa) for Aa in np.logspace(4.5,7.5,13)))[1]
+A=min(((stats(Aa,"surv")[0],Aa) for Aa in np.logspace(4.5,10,23)))[1]   # grid of sat_local.py (TC-LRIT IV satellite fit)
 print(f"Satellite fit (survivors): A = {A:.1e}; satellites median pred/obs {stats(A,'surv')[1]:.2f}, TC alone {stats(1e6,'TC')[1]:.2f}")
 def halo(L):
     Mst=2*L; Mp=1e10*(Mst/A)**(1/1.8); c=cDM(Mp); r200=(3*Mp/(4*np.pi*200*rho_c))**(1/3); return Mst,Mp,c,r200
@@ -60,3 +60,15 @@ for lab,m in (('all 12',Lall>0),('faint (L < 1e6)',Lall<1e6),('bright (L > 1e6)'
     print(f"   {lab:18s}: median pred/obs TC alone {np.median(np.array(res['TC'])[m]):.2f}, bounded {np.median(np.array(res['A'])[m]):.2f} (method B {np.median(np.array(res['B'])[m]):.2f}); "
           f"chi2 TC alone {np.sum(np.square(np.array(zz['TC'])[m])):.1f}, bounded {np.sum(np.square(np.array(zz['A'])[m])):.1f} for {m.sum()}")
 print("\nTurnaround radius exceeds r_fill for every dwarf: it does not bound. Isolated dwarfs hold no hot gas (P7 absent).")
+# Joint test: one halo normalization A for the 72 satellites (survivors) and the 12 field dwarfs (Jacobi-bounded)
+print("\nJoint fit, one A for satellites (survivors) and field dwarfs (Jacobi-bounded):")
+print(f"{'A':>8s} {'chi2 sat':>9s} {'chi2 field':>10s} {'chi2 faint':>10s} {'total':>7s} {'sat median':>10s} {'faint median':>12s}")
+best=None
+for Aa in np.logspace(6.5,9.5,13):
+    cs=stats(Aa,'surv'); zf=[];rf=[];Lf=[]
+    for n,L,Re,s,em,ep,h,d in FIELD:
+        p=predict(n,h,d,L,Re,Aa,'surv'); zf.append(J.pull(p,s,em,ep)); rf.append(p/s); Lf.append(L)
+    zf=np.array(zf); rf=np.array(rf); Lf=np.array(Lf); fa=Lf<1e6
+    tot=cs[0]+np.sum(zf**2); best=min(best or (tot,Aa),(tot,Aa))
+    print(f"{Aa:8.1e} {cs[0]:9.0f} {np.sum(zf**2):10.1f} {np.sum(zf[fa]**2):10.1f} {tot:7.0f} {cs[1]:10.2f} {np.median(rf[fa]):12.2f}")
+print(f"   best joint A = {best[1]:.1e} (total chi2 {best[0]:.0f})")

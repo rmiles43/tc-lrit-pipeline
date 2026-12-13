@@ -1,20 +1,37 @@
-Satellite fit (survivors): A = 3.2e+07; satellites median pred/obs 1.04, TC alone 0.54
+Satellite fit (survivors): A = 1.8e+08; satellites median pred/obs 0.82, TC alone 0.54
 
 Galaxy            L_V  r_fill   r_ta    r_J  f_surv  TC alone bounded A bounded B  (pred/obs)
-NGC 6822      9.8e+07     67k   267k   108k    0.00      0.93      0.93      1.00
-IC 1613       1.0e+08     67k   268k    87k    0.00      1.83      1.83      1.92
-VV 124        9.0e+06     58k   172k   135k    0.00      1.14      1.14      1.20
-Pegasus dIrr  6.6e+06     57k   162k    49k    0.15      0.78      0.88      0.91
-Leo A         6.0e+06     57k   159k    82k    0.00      1.43      1.43      1.49
-Cetus         3.0e+06     55k   140k    62k    0.00      0.94      0.94      0.98
-Aquarius      1.2e+06     52k   118k    83k    0.00      0.79      0.79      0.82
-Phoenix       7.7e+05     51k   109k    32k    0.37      0.60      0.78      0.79
-Leo T         1.8e+05     47k    83k    25k    0.47      0.51      0.75      0.74
-Tucana        5.6e+05     50k   103k    65k    0.00      0.83      0.83      0.87
-Eridanus II   5.9e+04     44k    68k    18k    0.60      0.42      0.77      0.77
-And XXVIII    3.7e+05     49k    95k    23k    0.53      0.70      1.07      1.06
-   all 12            : median pred/obs TC alone 0.81, bounded 0.91 (method B 0.94); chi2 TC alone 149.2, bounded 103.2 for 12
-   faint (L < 1e6)   : median pred/obs TC alone 0.60, bounded 0.78 (method B 0.79); chi2 TC alone 54.8, bounded 13.4 for 5
-   bright (L > 1e6)  : median pred/obs TC alone 0.94, bounded 0.94 (method B 1.00); chi2 TC alone 94.4, bounded 89.8 for 7
+NGC 6822      9.8e+07     26k   194k    78k    0.00      0.93      0.93      1.00
+IC 1613       1.0e+08     26k   195k    63k    0.00      1.83      1.83      1.92
+VV 124        9.0e+06     22k   125k    98k    0.00      1.14      1.14      1.20
+Pegasus dIrr  6.6e+06     22k   118k    35k    0.00      0.78      0.78      0.81
+Leo A         6.0e+06     22k   116k    60k    0.00      1.43      1.43      1.49
+Cetus         3.0e+06     21k   102k    45k    0.00      0.94      0.94      0.98
+Aquarius      1.2e+06     20k    86k    60k    0.00      0.79      0.79      0.82
+Phoenix       7.7e+05     19k    79k    23k    0.00      0.60      0.60      0.63
+Leo T         1.8e+05     18k    60k    18k    0.00      0.51      0.51      0.53
+Tucana        5.6e+05     19k    75k    47k    0.00      0.83      0.83      0.87
+Eridanus II   5.9e+04     17k    49k    13k    0.23      0.42      0.54      0.55
+And XXVIII    3.7e+05     19k    69k    17k    0.11      0.70      0.76      0.79
+   all 12            : median pred/obs TC alone 0.81, bounded 0.81 (method B 0.84); chi2 TC alone 149.2, bounded 141.6 for 12
+   faint (L < 1e6)   : median pred/obs TC alone 0.60, bounded 0.60 (method B 0.63); chi2 TC alone 54.8, bounded 47.2 for 5
+   bright (L > 1e6)  : median pred/obs TC alone 0.94, bounded 0.94 (method B 1.00); chi2 TC alone 94.4, bounded 94.4 for 7
 
 Turnaround radius exceeds r_fill for every dwarf: it does not bound. Isolated dwarfs hold no hot gas (P7 absent).
+
+Joint fit, one A for satellites (survivors) and field dwarfs (Jacobi-bounded):
+       A  chi2 sat chi2 field chi2 faint   total sat median faint median
+ 3.2e+06      4697      276.0        2.4    4973       1.27         1.05
+ 5.6e+06      3680      195.3        0.9    3876       1.21         0.99
+ 1.0e+07      2821      131.0        2.1    2952       1.16         0.93
+ 1.8e+07      2116       94.6        6.6    2211       1.10         0.84
+ 3.2e+07      1565      103.2       13.4    1668       1.04         0.78
+ 5.6e+07      1167      118.0       23.7    1285       0.97         0.71
+ 1.0e+08       939      133.1       38.7    1072       0.89         0.62
+ 1.8e+08       891      141.6       47.2    1033       0.82         0.60
+ 3.2e+08       982      147.5       53.1    1130       0.76         0.60
+ 5.6e+08      1139      149.2       54.8    1288       0.73         0.60
+ 1.0e+09      1302      149.2       54.8    1451       0.68         0.60
+ 1.8e+09      1464      149.2       54.8    1613       0.63         0.60
+ 3.2e+09      1503      149.2       54.8    1652       0.58         0.60
+   best joint A = 1.8e+08 (total chi2 1033)
