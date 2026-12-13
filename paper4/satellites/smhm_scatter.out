@@ -18,3 +18,4 @@ nodes 11: A=1.0e+08 sigma*=0.6: sat 405 field 102.3 total 507
 nodes 11: A=1.8e+07 sigma*=1.0: sat 373 field 98.9 total 472
 nodes 11: A=1.0e+07 sigma*=1.0: sat 380 field 99.5 total 479
 nodes 11: A=5.6e+06 sigma*=1.0: sat 399 field 99.3 total 498
+TC alpha 2.1 sigma 0: A 3.2e+08 sat 836 field(bounded) 136.2 faint 41.8 faint median 0.62

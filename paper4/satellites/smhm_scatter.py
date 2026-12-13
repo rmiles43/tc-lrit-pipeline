@@ -25,7 +25,7 @@ def stat(A,sig,gal):
 Lf=np.array([x[3] for x in FLD]); faint=Lf<1e6; Ls=np.array([x[3] for x in SAT]); uf=Ls<1e5
 print(f"alpha = {ALPHA}, {NODES} nodes")
 print(f"{'sigma*':>6s} {'A':>8s} {'sat':>6s} {'field':>6s} {'faint':>6s} {'total':>6s} | {'sat med':>7s} {'UF med':>6s} {'faint med':>9s}")
-Agrid={1.8:np.logspace(7.0,8.0,5),2.1:np.logspace(7.25,8.25,5),2.4:np.logspace(7.5,8.5,5),2.7:np.logspace(7.75,8.75,5)}[ALPHA]
+Agrid={1.8:np.logspace(7.0,8.0,5),2.1:np.logspace(8.0,9.0,5),2.4:np.logspace(7.5,8.5,5),2.7:np.logspace(7.75,8.75,5)}[ALPHA]
 for sig in (0.0,0.3,0.6,1.0):
     best=None
     for A in Agrid:
