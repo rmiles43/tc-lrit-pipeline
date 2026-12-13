@@ -1,0 +1,4 @@
+STRIP=P08 PERI=1.0: -2lnL relative to the f = 0 normalisation (comparable with fit_scatter.py)
+TC   : grid 198.51 at (logA 7.61, sigma 1.1, f 0.20) | Nelder-Mead 198.23 at (logA 7.762, sigma 1.054, f 0.221) | floor only, sigma 0: 211.49; sigma 0.3: 207.52
+LCDM : grid 199.65 at (logA 7.39, sigma 1.2, f 0.20) | Nelder-Mead 199.61 at (logA 7.536, sigma 1.147, f 0.206) | floor only, sigma 0: 212.64; sigma 0.3: 209.07
+3 parameters each: LCDM - TC = +1.4; with P12 as an extra TC parameter dAIC -0.6, dBIC -3.0

@@ -1,0 +1,43 @@
+STRIP=P08 PERI=1.0 STRIPTC=1
+corrected sample: 70 satellites; NGC 147/185 main body mc
+tabulated in 142 s
+STRIP=P08 PERI=1.0: 70 satellites + 12 isolated dwarfs; sigma = scatter of log M* at fixed halo mass
+TC    best: -2lnL = 241.96 at log A = 6.093, sigma = 1.560 (1-sigma range 1.36-1.80) | grid 241.96 at (6.10, 1.56) | Simpson 4x 241.96 at (6.093, 1.560)
+       at best: satellites 188.4, isolated 53.6, faint isolated (L<1e6) 8.7
+LCDM  best: -2lnL = 206.32 at log A = 5.609, sigma = 1.694 (1-sigma range 1.52-1.90) | grid 206.32 at (5.58, 1.70) | Simpson 4x 206.32 at (5.609, 1.694)
+       at best: satellites 176.7, isolated 29.6, faint isolated (L<1e6) 7.4
+
+profile -2lnL (A refitted) against sigma:   sigma   TC    LCDM   LCDM-TC
+    0.0    720.2   845.4  +125.2
+    0.1    619.0   732.5  +113.5
+    0.2    486.5   566.2   +79.7
+    0.3    402.0   453.6   +51.7
+    0.4    351.1   381.2   +30.1
+    0.5    319.6   331.9   +12.3
+    0.6    296.3   296.8    +0.5
+    0.7    278.9   271.4    -7.6
+    0.8    266.8   252.7   -14.2
+    0.9    258.3   238.8   -19.5
+    1.0    252.4   228.6   -23.8
+    1.1    248.2   221.1   -27.2
+    1.2    245.4   215.6   -29.8
+    1.3    243.6   211.7   -31.9
+    1.4    242.5   209.1   -33.4
+    1.5    242.0   207.4   -34.6
+    1.6    242.0   206.6   -35.4
+    1.7    242.3   206.3   -36.0
+    1.8    242.9   206.6   -36.3
+    1.9    243.7   207.3   -36.4
+    2.0    244.7   208.3   -36.4
+    2.5    251.2   218.3   -32.9
+    3.0    290.0   283.9    -6.0
+
+shared sigma (joint fit to both models' likelihood): 1.64; there TC 242.1, LCDM 206.4, LCDM-TC -35.7
+
+separate sigma, 2 parameters each: Delta(-2lnL) = LCDM - TC = -35.6; dAIC = dBIC = -35.6; with P12 as one extra TC parameter: dAIC = -37.6, dBIC = -40.0 (ln 82 = 4.41)
+
+fixed-sigma check against strip_runs (A on the 13-point grid, 7-node Hermite equivalent via the table):
+   0.0: exact quadrature: TC 616 + 105.6 = 721 | LCDM 750 + 96.4 = 847 | lead +125
+   0.3: exact quadrature: TC 318 + 84.4 = 402 | LCDM 379 + 75.9 = 455 | lead +53
+   0.6: exact quadrature: TC 226 + 71.2 = 297 | LCDM 246 + 51.2 = 297 | lead -0
+   1.0: exact quadrature: TC 197 + 55.1 = 253 | LCDM 194 + 35.1 = 229 | lead -24

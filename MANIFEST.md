@@ -379,3 +379,11 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   fit (Appendix F, Figure 7). Fresh-clone reproduce.py: 88 of 88 identical (80 text outputs from 73 commands, i.e. 74
   Paper I scripts; 8 figures), 1177 s. Paper I code paragraph and the cover letter cite this tag and DOI.
 
+
+## Fitted stellar-to-halo scatter (Paper II Section 11, referee point 1)
+| Result | Script | Output |
+|---|---|---|
+| Scatter sigma fitted with A, both models; profiles; exact-quadrature fixed-sigma rows; checks (A) 7-node Hermite, (C) Simpson 4x, (D) 2000 direct quantiles | `paper4/satellites/fit_scatter.py` (`STRIP=NONE PERI=1.0`) | `fit_scatter_NONE_1.0.out` |
+| Same, stripped subhalos (P08, EN21; pericentre 1.0, 0.5) | `paper4/satellites/fit_scatter_runs.sh` | `fit_scatter_{P08,EN21}_{1.0,0.5}.out` |
+| Sensitivity: scatter plus fractional error floor | `paper4/satellites/fit_scatter_floor.py` | `fit_scatter_floor_*.out` |
+Tables `fit_scatter_tab_*.npz` are regenerated on first run (about 1.5 min each).

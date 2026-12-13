@@ -1,0 +1,47 @@
+STRIP=NONE PERI=1.0 STRIPTC=1
+corrected sample: 70 satellites; NGC 147/185 main body mc
+tabulated in 84 s
+STRIP=NONE PERI=1.0: 70 satellites + 12 isolated dwarfs; sigma = scatter of log M* at fixed halo mass
+TC    best: -2lnL = 244.77 at log A = 5.830, sigma = 1.663 (1-sigma range 1.44-1.92) | grid 244.77 at (5.84, 1.66) | Simpson 4x 244.77 at (5.830, 1.663)
+       at best: satellites 191.0, isolated 53.8, faint isolated (L<1e6) 8.9
+LCDM  best: -2lnL = 211.22 at log A = 5.094, sigma = 1.867 (1-sigma range 1.68-2.08) | grid 211.22 at (5.12, 1.86) | Simpson 4x 211.22 at (5.094, 1.867)
+       at best: satellites 181.5, isolated 29.8, faint isolated (L<1e6) 7.8
+
+profile -2lnL (A refitted) against sigma:   sigma   TC    LCDM   LCDM-TC
+    0.0    766.1   910.3  +144.2
+    0.1    655.3   800.4  +145.1
+    0.2    513.7   628.6  +114.9
+    0.3    422.4   504.6   +82.2
+    0.4    366.7   422.5   +55.8
+    0.5    332.1   365.8   +33.7
+    0.6    307.1   325.2   +18.1
+    0.7    288.1   295.3    +7.2
+    0.8    274.6   273.0    -1.6
+    0.9    265.1   256.3    -8.8
+    1.0    258.3   243.7   -14.6
+    1.1    253.5   234.2   -19.3
+    1.2    250.1   227.0   -23.1
+    1.3    247.7   221.6   -26.1
+    1.4    246.2   217.7   -28.4
+    1.5    245.3   214.9   -30.3
+    1.6    244.8   213.0   -31.8
+    1.7    244.8   211.9   -32.9
+    1.8    245.0   211.3   -33.7
+    1.9    245.5   211.2   -34.3
+    2.0    246.2   211.6   -34.7
+    2.5    251.5   218.6   -33.0
+    3.0    289.6   280.8    -8.8
+
+shared sigma (joint fit to both models' likelihood): 1.78; there TC 245.0, LCDM 211.4, LCDM-TC -33.6
+
+separate sigma, 2 parameters each: Delta(-2lnL) = LCDM - TC = -33.5; dAIC = dBIC = -33.5; with P12 as one extra TC parameter: dAIC = -35.5, dBIC = -38.0 (ln 82 = 4.41)
+check (A) 7-node Hermite, direct predict, at the TC optimum: 281.93 (dense grid 244.77)
+check (A) 7-node Hermite, direct predict, at the LCDM optimum: 324.68 (dense grid 211.22)
+check (D) 2000 quantiles, direct predict, at the TC optimum: 244.76 (dense grid 244.77)
+check (D) 2000 quantiles, direct predict, at the LCDM optimum: 211.22 (dense grid 211.22)
+
+fixed-sigma check against strip_runs (A on the 13-point grid, 7-node Hermite equivalent via the table):
+   0.0: exact quadrature: TC 653 + 118.4 = 771 | LCDM 817 + 96.4 = 914 | lead +142
+   0.3: exact quadrature: TC 338 + 84.4 = 423 | LCDM 428 + 77.2 = 505 | lead +82
+   0.6: exact quadrature: TC 236 + 71.2 = 307 | LCDM 274 + 51.2 = 325 | lead +18
+   1.0: exact quadrature: TC 204 + 55.1 = 259 | LCDM 209 + 35.5 = 244 | lead -15
