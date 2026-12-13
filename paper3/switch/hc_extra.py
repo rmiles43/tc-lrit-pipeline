@@ -202,4 +202,4 @@ if __name__ == '__main__':
     import sys, pickle, time
     nset = [int(x) for x in sys.argv[2].split(',')]; ex = int(sys.argv[1]); t0 = time.time()
     r = count_sizes(nset, ex); print(ex, sorted(r.items()), f'{time.time()-t0:.0f}s', flush=True)
-    pickle.dump(r, open(f'extra_walls_ex{ex}.pkl', 'wb'))
+    pickle.dump(r, open(f'extra_walls_ex{ex}_' + '_'.join(map(str, nset)) + '.pkl', 'wb'))
