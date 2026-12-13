@@ -4,3 +4,11 @@ LCDM alpha 2.4 sigma* 0.6: best A 1.0e+08, satellites 292 (72), median 0.97
    field dwarfs (12): 48.8, faint (5): 7.0, faint median 0.84, bright median 1.10
 LCDM alpha 2.1 sigma* 0.0: best A 5.6e+08, satellites 863 (72), median 0.83
    field dwarfs (12): 91.3, faint (5): 22.9, faint median 0.70, bright median 1.02
+LCDM alpha 2.4 sigma* 0.0: best A 1.0e+09, satellites 829 (72), median 0.86
+   field dwarfs (12): 84.6, faint (5): 19.9, faint median 0.74, bright median 1.01
+LCDM alpha 2.4 sigma* 0.3: best A 3.2e+08, satellites 477 (72), median 0.93
+   field dwarfs (12): 69.0, faint (5): 11.4, faint median 0.80, bright median 1.06
+LCDM alpha 2.4 sigma* 1.0: best A 1.0e+07, satellites 226 (72), median 1.04
+   field dwarfs (12): 38.0, faint (5): 5.1, faint median 0.91, bright median 1.18
+LCDM alpha 1.8 sigma* 0.6: best A 3.2e+07, satellites 266 (72), median 0.91
+   field dwarfs (12): 44.2, faint (5): 8.4, faint median 0.78, bright median 1.12
