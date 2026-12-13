@@ -1,0 +1,14 @@
+group switch z_T=0.035; v_f=825 km/s; adopted law a0=0.862, cap 0.8
+  typical gas-poor (3.5%)
+   z=0.01: r_w=296 kpc | ratio@120: TC 0.43 LCDM 0.96 MOND 0.84 | stacked 0.1-2 Mpc: TC 0.68 LCDM 0.93 MOND 0.63 | slope inside: TC -0.65 LCDM -0.54 | TC/LCDM at 0.8,0.95,1.1,1.3 r_w: [0.45 0.25 0.91 0.93] | droplets in r_w 1.02e+13, capacity filled 6.02e+12
+   z=0.02: r_w=176 kpc | ratio@120: TC 0.40 LCDM 0.96 MOND 0.84 | stacked 0.1-2 Mpc: TC 0.56 LCDM 0.93 MOND 0.63 | slope inside: TC -0.79 LCDM -0.45 | TC/LCDM at 0.8,0.95,1.1,1.3 r_w: [0.37 0.04 0.89 0.91] | droplets in r_w 6.01e+12, capacity filled 2.91e+12
+   z=0.03: r_w=58 kpc | ratio@120: TC 0.88 LCDM 0.96 MOND 0.84 | stacked 0.1-2 Mpc: TC 0.90 LCDM 0.93 MOND 0.63 | droplets in r_w 1.38e+12, capacity filled 5.52e+11
+   z=0.04: r_w=0 kpc | ratio@120: TC 0.96 LCDM 0.96 MOND 0.84 | stacked 0.1-2 Mpc: TC 0.93 LCDM 0.93 MOND 0.63 | droplets in r_w 0.00e+00, capacity filled 0.00e+00
+   z=0.05: r_w=0 kpc | ratio@120: TC 0.96 LCDM 0.96 MOND 0.84 | stacked 0.1-2 Mpc: TC 0.93 LCDM 0.93 MOND 0.63 | droplets in r_w 0.00e+00, capacity filled 0.00e+00
+  baryon-poor (0.5%)
+   z=0.01: r_w=296 kpc | ratio@120: TC 0.17 LCDM 0.89 MOND 0.38 | stacked 0.1-2 Mpc: TC 0.48 LCDM 0.88 MOND 0.26 | slope inside: TC nan LCDM -0.51 | TC/LCDM at 0.8,0.95,1.1,1.3 r_w: [ 0.12 -0.3   0.8   0.83] | droplets in r_w 1.02e+13, capacity filled 2.80e+12
+   z=0.02: r_w=176 kpc | ratio@120: TC 0.13 LCDM 0.89 MOND 0.38 | stacked 0.1-2 Mpc: TC 0.34 LCDM 0.88 MOND 0.26 | slope inside: TC nan LCDM -0.41 | TC/LCDM at 0.8,0.95,1.1,1.3 r_w: [ 0.06 -0.47  0.8   0.83] | droplets in r_w 6.01e+12, capacity filled 1.40e+12
+   z=0.03: r_w=58 kpc | ratio@120: TC 0.78 LCDM 0.89 MOND 0.38 | stacked 0.1-2 Mpc: TC 0.84 LCDM 0.88 MOND 0.26 | droplets in r_w 1.38e+12, capacity filled 2.82e+11
+   z=0.04: r_w=0 kpc | ratio@120: TC 0.89 LCDM 0.89 MOND 0.38 | stacked 0.1-2 Mpc: TC 0.88 LCDM 0.88 MOND 0.26 | droplets in r_w 0.00e+00, capacity filled 0.00e+00
+   z=0.05: r_w=0 kpc | ratio@120: TC 0.89 LCDM 0.89 MOND 0.38 | stacked 0.1-2 Mpc: TC 0.88 LCDM 0.88 MOND 0.26 | droplets in r_w 0.00e+00, capacity filled 0.00e+00
+  control z=0.09: r_w=0, TC ratio@120 0.96 (LCDM 0.96)
