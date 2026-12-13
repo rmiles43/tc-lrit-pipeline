@@ -44,6 +44,7 @@ Run `./setup_paths.sh` once (it builds `<repo>/.work`, or `$TCLRIT_WORK` if set;
 | Attempt count ln N (P10): N = N_b c t / d_p, t = age at the switch; 244.05 Milky Way, 242.0 / 248.0 / 251.0 dwarf / group / cluster; checks: projected-spacing clock (note of 6 Nov), self-consistent window from the exact barrier | paper3/switch/lnN.py → lnN.out | `python3 lnN.py` |
 | Switch as a fixed Omega_Lambda (0.665 Milky Way) and z_T by assumed cosmology (Planck +-1 sigma, DESI DR2, Pantheon+, DES-SN5YR); H0 independence; group walls by cosmology | paper3/switch/cosmo_sens.py → cosmo_sens.out | `python3 cosmo_sens.py` |
 | Milky Way walls and outer-mass fit at Planck +-1 sigma in Omega_m | paper4/mw/zt_cosmo.py → zt_cosmo.out | `python3 zt_cosmo.py` (in paper4/mw) |
+| Error budget of z_T: rate sum, P10 target, strip width (W = 12 at D = 1.9 and 2.2), fit residuals at the dominant sizes, exact counts one wall above the minimum at every dominant size, attempt count, wall cost, Omega_m | paper3/switch/zt_budget.py → zt_budget.out (inputs scan_W12_D*.pkl, extra_walls_*.pkl from hc_extra.py) | `python3 zt_budget.py` |
 | Switch epoch from the exact barrier (Becker–Döring sum, P11 single-triangle D_H): z_T = 0.031 (Milky Way; 0.0316 at the exact P10 target), 0.029 / 0.037 / 0.041 (dwarf / group / cluster) | paper3/switch/switch_exact.py → switch_exact.out | `python3 switch_exact.py` |
 
 ## TC-LRIT IV: galactic dynamics

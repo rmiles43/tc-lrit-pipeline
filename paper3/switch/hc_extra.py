@@ -1,5 +1,5 @@
 """Counts of minimal-wall shapes and of shapes one wall above the minimum (hull method of a0/shapecount_exact.py,
-extended). Usage: python3 hc_extra.py EX n1,n2,...  (EX = 0 or 1).  Checked against enumeration for n <= 22."""
+extended). Usage: python3 hc_extra.py EX n1,n2,...  (EX = 0, 1 or 2).  Checked against enumeration for n <= 22."""
 """Exact count of minimum-site-perimeter fixed polyiamonds by hull decomposition (bitmask version
 of hullcount2.py; same method).  Usage: python3 hullcount3.py N [w_lo w_hi]  -> pickle of counts.
 
@@ -174,13 +174,13 @@ def count_hull(T, a, b, c, dmax, ex=0):
 
 
 def count_sizes(nset, ex):
-    """g(n, wmin(n)+ex) for n in nset: hulls of walls wmin(n)+ex (shapes with the hull's walls) and, for ex=1,
-    hulls of walls wmin(n) (shapes one wall above their hull)."""
+    """g(n, wmin(n)+ex) for n in nset: hulls of walls wmin(n)+ex (shapes with the hull's walls) and hulls of walls
+    wmin(n)+ex-e holding shapes e walls above their hull, e = 1..ex."""
     out = defaultdict(int)
     levels = sorted(set(wmin(n) for n in nset))
     for w0 in levels:
         ns = [n for n in nset if wmin(n) == w0]; nlo = min(ns)
-        for hw, e in ((w0+ex, 0),) + (((w0, 1),) if ex == 1 else ()):
+        for hw, e in tuple((w0+ex-e, e) for e in range(ex+1)):
             for T, a, b, c, A in hulls_all(hw):
                 if A < nlo: continue
                 dmax = A - nlo

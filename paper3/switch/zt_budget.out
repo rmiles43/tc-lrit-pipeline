@@ -1,0 +1,24 @@
+Adopted: z_T = 0.0312, D_sw = 1.9353, Omega_L(z_T) = 0.6648
+Strip width at D = 2.2 (a, b, c; rms residual; largest n):
+   W=9: a=17.1456 b=1.42319 c=-0.094 rms 0.128 max 1.418 n<=90
+   W=10: a=17.1484 b=1.42384 c=-0.113 rms 0.109 max 1.419 n<=122
+   W=11: a=17.1485 b=1.42387 c=-0.113 rms 0.095 max 1.420 n<=144
+   W=12: a=17.1480 b=1.42378 c=-0.109 rms 0.084 max 1.420 n<=166
+   D=1.9: W=9 a=17.0252 b=1.82404 c=-0.128; W=12 a=17.0279 b=1.82474 c=-0.144
+   residuals at the trough sizes (raw G minus fit): {121: np.float64(0.002), 130: np.float64(0.003), 139: np.float64(0.003)}
+
+Item                                                                         dz_T  dOmega_L    dD_sw
+Rate sum: largest term + continuum prefactors                             -0.0026   +0.0017  -0.0087 
+P10 target 244.27 (age, Becker-Doring holds Zeldovich and rim)            +0.0004   -0.0003  +0.0013 
+Strip width: W = 12 in place of W = 9 (difference at D = 2.2)             +0.0000   -0.0000  +0.0001 
+Strip width: W = 12 in place of W = 9 (difference at D = 1.9, next to the switch)  +0.0000   -0.0000  +0.0002 
+Fit residuals at trough sizes (W = 12)                                    -0.0000   -0.0000  +0.0001 relative to the W row
+Shapes one wall above the minimum (exact at n = 112,120,121,129,130,138,139,146,147,148,149,150,159)  +0.0006   -0.0004  +0.0021 
+Attempt count N x10                                                       +0.0034   -0.0022  +0.0113 
+Attempt count N /10                                                       -0.0034   +0.0022  -0.0116 
+Wall cost eps2 -0.1 nat                                                   +0.0042   -0.0027  +0.0142 
+Wall cost eps2 +0.1 nat                                                   -0.0043   +0.0028  -0.0143 
+Omega_m -0.0073 (Planck 1 sigma)                                          +0.0118   +0.0000  +0.0000 cosmology
+Omega_m +0.0073 (Planck 1 sigma)                                          -0.0115   +0.0000  +0.0000 cosmology
+
+Note: items are shifts from the adopted calculation, not independent errors; see Section 9 for the combination.
