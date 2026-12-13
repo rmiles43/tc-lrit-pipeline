@@ -41,7 +41,7 @@ def count(zlo, zhi, area_deg2, lM_lo, lM_hi, kind):
 
 # ---------------- forecast at a given switch epoch ----------------
 _cov = {}
-def forecast_zt(zT, zlo, zhi, Ntot, neff, zs_src, fbp, boost=1.0, nsl=6, mc=0, seed=1):
+def forecast_zt(zT, zlo, zhi, Ntot, neff, zs_src, fbp, boost=1.0, nsl=6, mc=0, seed=1, lss=True, Rmax=2000):
     edges = np.linspace(zlo, zhi, nsl + 1); zc = 0.5 * (edges[1:] + edges[:-1])
     dV = np.array([quad(lambda z: Dc(z)**2 / E(z), a, b)[0] for a, b in zip(edges[:-1], edges[1:])])
     Nz = Ntot * dV / dV.sum()
@@ -52,8 +52,9 @@ def forecast_zt(zT, zlo, zhi, Ntot, neff, zs_src, fbp, boost=1.0, nsl=6, mc=0, s
         key = (round(zl, 5), zs_src, boost)
         if key not in _cov: _cov[key] = cov_annuli(Rb / Dl, zs_src, boost) * Sc**2
         sh = sigma_bins(zl, 1.0, neff, zs_src)**2
-        C = (np.diag(sh) + _cov[key]) / N; Ci = np.linalg.inv(C)
-        L = np.array([lcdm_dsig(zl, fbp, m) for m in lMg])
+        sel = Rm <= Rmax
+        C = ((np.diag(sh) + (_cov[key] if lss else 0)) / N)[np.ix_(sel, sel)]; Ci = np.linalg.inv(C)
+        L = np.array([lcdm_dsig(zl, fbp, m)[sel] for m in lMg]); P['TC'] = P['TC'][sel]; P['MOND'] = P['MOND'][sel]
         for i in range(len(lMg)): d = L[i] - P['TC']; chiL[i] += d @ Ci @ d
         dm = P['MOND'] - P['TC']; chiM += dm @ Ci @ dm
         slices.append((P['TC'], L, C, Ci, P['rw']))
