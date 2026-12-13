@@ -1,0 +1,12 @@
+slope 1.8
+main-body photometry for ['NGC 147', 'NGC 185'] {'NGC 147': (-14.6, np.float64(0.4785353800922143)), 'NGC 185': (-14.8, np.float64(0.4222551361440143))}
+[72] LCDM   best A=1.8e+08 chi2=876 median 0.83 | classical 0.97 ultra-faint 0.70
+[72] surv   best A=1.8e+08 chi2=735 median 0.82 | classical 0.96 ultra-faint 0.71
+[72] local  best A=1.8e+08 chi2=849 median 0.83 | classical 0.99 ultra-faint 0.70
+dropped ['Canes Venatici I', 'Draco', 'Ursa Minor']
+[69] LCDM   best A=3.2e+08 chi2=449 median 0.80 | classical 0.93 ultra-faint 0.66
+[69] surv   best A=3.2e+08 chi2=371 median 0.82 | classical 0.94 ultra-faint 0.66
+[69] local  best A=5.6e+08 chi2=411 median 0.76 | classical 0.91 ultra-faint 0.62
+TC 72 Spearman(pred/obs, L)= 0.68 chi2 1413
+surv 72 Spearman(pred/obs, L)= 0.39 chi2 735
+LCDM 72 Spearman(pred/obs, L)= 0.38 chi2 876

@@ -1,0 +1,7 @@
+corrected sample: 70 satellites; NGC 147/185 main body mc
+scatter 0.0: surv A=5.6e+08: satellites 653, field 118.3, total 771
+scatter 0.0: LCDM A=5.6e+08: satellites 817, field 96.4, total 914
+corrected sample: 70 satellites; NGC 147/185 main body mc
+scatter 0.6: surv A=1.0e+08: satellites 237, field 71.4, total 309
+scatter 0.6: LCDM A=1.0e+08: satellites 276, field 51.2, total 327
+saved fig_dwarfs_data.npz

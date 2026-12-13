@@ -1,0 +1,7 @@
+STRIP=NONE PERI=1.0 STRIPTC=1
+corrected sample: 70 satellites; NGC 147/185 main body mc
+EFE off (TC only), scatter 0.0 dex
+NGC 147 inputs: pipeline
+   population M*/L (dIrr 1.0, transition 1.5)  : TC sat 653 field 118.4 total 771 | ΛCDM sat 817 field 96.4 total 914 | ΛCDM ahead by -142
+      A: TC 5.6e+08, ΛCDM 5.6e+08; faint field (5): TC 44.8 (median 0.67), ΛCDM 17.9 (median 0.78)
+      IC 1613 TC 1.50 ΛCDM 1.41; Leo A TC 1.18 ΛCDM 1.33

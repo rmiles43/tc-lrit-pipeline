@@ -9,7 +9,7 @@ W0=WORK; OUT=W0+'/figs'
 K1,K2,K3,K4,GR='#257de0','#f47230','#00b894','#f2a600','#8a8a8a'
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'axes.grid':True,'grid.color':'#e6e6e6','grid.linewidth':0.6,
                      'lines.linewidth':2,'legend.frameon':False,'figure.dpi':150,'axes.edgecolor':'#9a9a9a','axes.labelcolor':'#333','xtick.color':'#555','ytick.color':'#555'})
-which=sys.argv[1:] or ['I0','I1','I2','I4','I5','I6','I7','II1','II2','III1','IV1','IV2','IV3']
+which=sys.argv[1:] or ['I0','I1','I2','I4','I5','I6','I7','II1','II2','II3','II4','III1','IV1','IV2','IV3']
 def save(f,n): f.tight_layout(); f.savefig(f'{OUT}/{n}.png'); plt.close(f); print('saved',n,flush=True)
 e=np.e
 if 'I1' in which:
@@ -234,3 +234,28 @@ if 'I7' in which:
     ax.set_xlabel('log₁₀ a_f  (formation scale factor)'); ax.set_ylabel('Δχ²  (Planck 2018 + DESI DR2 BAO)')
     ax.legend(loc='upper left',bbox_to_anchor=(0.1,1.0),fontsize=8)
     ax.set_title('Planck and DESI allow the plate to form any time before a ≈ 5 × 10⁻⁶',fontsize=9,loc='left'); save(f,'I7_planck_profile')
+
+if 'II3' in which:   # the switch barrier F(n) near the critical nucleus (TC-LRIT II, Section 9)
+    _here=os.path.join(_tclrit_repo(),'paper3','switch'); _src=open(os.path.join(_here,'switch_exact.py')).read()
+    _src=_src.split('print("1. Strip convergence')[0]+_src[_src.index('Ds=[1.7'):_src.index('print("2. W = 9')]+_src[_src.index('coef=lambda'):_src.index('Om,OL=0.315')]
+    _g={'__file__':os.path.join(_here,'switch_exact.py')}; exec(_src,_g)
+    f,ax=plt.subplots(figsize=(6.4,3.8)); nn=_g['ns']
+    for D,col,ls in ((1.90,K3,'-'),(1.935,K1,'-'),(2.00,K2,'-')):
+        F=_g['F'](D); m=(nn>=80)&(nn<=200); ax.plot(nn[m],F[m],color=col,ls=ls,lw=1.6,label=f'D_H = {D}'+(' (switch)' if D==1.935 else ''))
+    F=_g['F'](1.935); k=np.argmax(F); ax.plot(nn[k],F[k],'o',color=K1,ms=6); ax.text(nn[k]-2,F[k]+4.5,f'critical nucleus: {nn[k]} triangles, {_g["wm"][k]} walls',fontsize=8,color='#333')
+    ax.axhline(244,color=GR,lw=1,ls=':'); ax.text(199,244.6,'ln N = 244 (Milky Way attempts, P10)',fontsize=8,color='#555',ha='right',va='bottom')
+    ax.set_xlabel('nucleus size n (triangles)'); ax.set_ylabel('F(n) = G(n, w_min) − ln g(n)  (nats)'); ax.set_xlim(80,200)
+    ax.legend(loc='lower right',fontsize=8)
+    ax.set_title('Fig. 3  Nucleation barrier of open plate in closed plate, exact contractions and shape counts',fontsize=9,loc='left'); save(f,'II3_barrier')
+if 'II4' in which:   # dwarfs: predicted/observed against luminosity (TC-LRIT II, Section 11)
+    d=np.load(os.path.join(_tclrit_repo(),'paper4','satellites','fig_dwarfs_data.npz'))
+    f,axs=plt.subplots(1,2,figsize=(8.4,3.8),sharey=True)
+    for ax,sg in zip(axs,('0.0','0.6')):
+        for mode,col,lab in (('surv',K1,'TC (P12)'),('LCDM',K2,'ΛCDM')):
+            ax.scatter(d['L_sat'],d[f'{mode}_{sg}_sat'],s=14,color=col,alpha=0.55,edgecolor='none',label=f'{lab}, satellites')
+            ax.scatter(d['L_fld'],d[f'{mode}_{sg}_fld'],s=34,facecolor='white',edgecolor=col,lw=1.4,marker='D',label=f'{lab}, isolated dwarfs')
+        ax.axhline(1,color=GR,lw=1); ax.set_xscale('log'); ax.set_yscale('log'); ax.set_ylim(0.25,4.5)
+        ax.set_yticks([0.25,0.5,1,2,4]); ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v,_: f'{v:g}')); ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+        ax.set_xlabel('L_V (L☉)'); ax.set_title(f'halo scatter {float(sg):g} dex',fontsize=9)
+    axs[0].set_ylabel('predicted / observed σ'); axs[1].legend(loc='upper left',fontsize=7)
+    f.suptitle('Fig. 4  Local Group dwarfs: predicted over observed dispersion, slope 2.4, normalisation fitted per model',fontsize=9,x=0.01,ha='left'); save(f,'II4_dwarfs')
