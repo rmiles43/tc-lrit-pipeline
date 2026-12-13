@@ -64,6 +64,7 @@ Run `./setup_paths.sh` once (it builds `<repo>/.work`, or `$TCLRIT_WORK` if set;
 | Adopted dwarf model (alpha 2.4, scatter 0.6 dex, Jacobi boundary for every dwarf): satellites and 12 field dwarfs, survivor probabilities | paper4/satellites/adopted_dwarfs.py → adopted_dwarfs.out | `python3 paper4/satellites/adopted_dwarfs.py` |
 | LCDM satellites and field dwarfs with the same halo model (fair comparison) | paper4/satellites/lcdm_scatter.py → lcdm_scatter.out | `python3 paper4/satellites/lcdm_scatter.py 2.4 0.6` |
 | Population-dependent M*/L for star-forming field dwarfs; external-field variant of TC; TC against LCDM at 0 and 0.6 dex scatter | paper4/satellites/ml_efe.py → ml_efe.out | `python3 paper4/satellites/ml_efe.py EFE SIGMA` |
+| NGC 147: main-body against tidal-tail photometry, rotation, orbit timing; full TC/LCDM comparison with main-body inputs | paper4/satellites/ngc147.py → ngc147.out; ml_efe.py (N147=mc or harris, ONLYPOP=1) → ml_efe_ngc147.out | `python3 paper4/satellites/ngc147.py` |
 | Satellites: survivors, outer-first test, 72 and 69 samples | paper4/satellites/sat_local.py | `cd .work/emerge && python3 ../../paper4/satellites/sat_local.py` |
 | Why-now probability | paper4/whynow/whynow36.py → whynow36_0.031.out (and _0.070) | `python3 whynow36.py 0.031` (default 0.036) |
 | Group lensing ratios, ring, edge shell | paper4/lens/wall_ratios.py → wall_ratios_0.037.out (group epoch), _0.035, _0.031, _0.070 | `python3 lens/wall_ratios.py 0.037` (from .work) |

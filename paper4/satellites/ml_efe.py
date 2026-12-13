@@ -22,6 +22,10 @@ exec(core)
 GN_GRID=np.logspace(-16,-7,4000); GT_GRID=J.g_own(GN_GRID)
 Bs=open(R+'/paper4/satellites/bounding.py').read(); exec(Bs[Bs.index('Lv=lambda'):Bs.index('A=min(')])
 SAT=[(n,h,d,L,Re,s,em,ep) for n,h,d,L,Re,s,em,ep in rows]
+N147=os.environ.get('N147','')   # main-body inputs for NGC 147: 'mc' (McConnachie 2012) or 'harris' (Harris et al. 2013 M_V)
+if N147:
+    MV={'mc':-14.6,'harris':-15.46}[N147]; Re147=0.623*np.sqrt(1-0.46)
+    SAT=[(n,h,d,(10**(-0.4*(MV-4.83)) if n=='NGC 147' else L),(Re147 if n=='NGC 147' else Re),s,em,ep) for n,h,d,L,Re,s,em,ep in SAT]
 FLD=[(n,h,d,L,Re,s,em,ep) for n,L,Re,s,em,ep,h,d in FIELD]
 xh,wh=np.polynomial.hermite_e.hermegauss(NODES); wh=wh/wh.sum()
 MODE='surv'
@@ -46,7 +50,10 @@ def run(ul,grids):
     return res
 grids={'LCDM':np.logspace(7.5,9.0,4),'surv':np.logspace(7.5,9.0,4)} if SG>0 else {'LCDM':np.logspace(8.5,9.5,3),'surv':np.logspace(8.25,9.25,3)}
 print(f"EFE {'on' if EFE else 'off'} (TC only), scatter {SG} dex")
-for lab,ul in (('M*/L_V = 2 for all',{}),('population M*/L (dIrr 1.0, transition 1.5)',UDIRR),('dIrr 0.6, transition 1.0',{k:(0.6 if v==1.0 else 1.0) for k,v in UDIRR.items()})):
+VARS=(('M*/L_V = 2 for all',{}),('population M*/L (dIrr 1.0, transition 1.5)',UDIRR),('dIrr 0.6, transition 1.0',{k:(0.6 if v==1.0 else 1.0) for k,v in UDIRR.items()}))
+if os.environ.get('ONLYPOP'): VARS=VARS[1:2]
+print('NGC 147 inputs:',N147 or 'pipeline')
+for lab,ul in VARS:
     out={}
     for MODE in ('LCDM','surv'):
         r=run(ul,{MODE:grids[MODE]})[MODE]; out[MODE]=r

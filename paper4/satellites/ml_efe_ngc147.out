@@ -1,0 +1,16 @@
+EFE off (TC only), scatter 0.0 dex
+NGC 147 inputs: mc
+   population M*/L (dIrr 1.0, transition 1.5)  : TC sat 644 field 118.4 total 762 | ΛCDM sat 778 field 100.2 total 878 | ΛCDM ahead by -116
+      IC 1613 TC 1.50 ΛCDM 1.35; Leo A TC 1.18 ΛCDM 1.27
+EFE off (TC only), scatter 0.6 dex
+NGC 147 inputs: mc
+   population M*/L (dIrr 1.0, transition 1.5)  : TC sat 234 field 71.4 total 305 | ΛCDM sat 258 field 51.2 total 309 | ΛCDM ahead by -4
+      IC 1613 TC 1.51 ΛCDM 1.53; Leo A TC 1.19 ΛCDM 1.43
+EFE off (TC only), scatter 0.0 dex
+NGC 147 inputs: harris
+   population M*/L (dIrr 1.0, transition 1.5)  : TC sat 704 field 118.4 total 822 | ΛCDM sat 789 field 100.2 total 889 | ΛCDM ahead by -67
+      IC 1613 TC 1.50 ΛCDM 1.35; Leo A TC 1.18 ΛCDM 1.27
+EFE off (TC only), scatter 0.6 dex
+NGC 147 inputs: harris
+   population M*/L (dIrr 1.0, transition 1.5)  : TC sat 294 field 71.4 total 365 | ΛCDM sat 270 field 51.2 total 321 | ΛCDM ahead by 44
+      IC 1613 TC 1.51 ΛCDM 1.53; Leo A TC 1.19 ΛCDM 1.43

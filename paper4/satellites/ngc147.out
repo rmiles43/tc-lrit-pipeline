@@ -1,0 +1,9 @@
+inputs                                          L_V    R_e | TC alone / sigma_obs: 16.0  17.0(k=1/3) 18.1(k=1/2) | Wolf | Newtonian stars
+pipeline (Crnojevic 2014, incl. tails)      3.6e+08  1.051 |                         1.83        1.73        1.62 | 1.96 | 1.07
+Harris 2013 mag, McConnachie R_e            1.3e+08  0.458 |                         1.51        1.42        1.33 | 1.63 | 0.97
+McConnachie 2012 mag and R_e                5.9e+07  0.458 |                         1.15        1.08        1.02 | 1.23 | 0.65
+McConnachie mag, Geha r_eff                 5.9e+07  0.271 |                         1.26        1.19        1.12 | 1.38 | 0.85
+   NGC 147 -2lnL [pipeline (Crnojevic 2014, incl. tails)]: TC 177.7 (0 dex) / 177.7 (0.6 dex); ΛCDM 52.2 / 34.6
+   NGC 147 -2lnL [Harris 2013 mag, McConnachie R_e]: TC 65.9 (0 dex) / 66.5 (0.6 dex); ΛCDM 11.4 / 12.4
+   NGC 147 -2lnL [McConnachie 2012 mag and R_e]: TC 5.8 (0 dex) / 6.5 (0.6 dex); ΛCDM 0.8 / 0.6
+Orbit: pericentre 0.3-0.5 Gyr ago; crossing time at r_1/2 (main body) 37 Myr -> 8-13 crossing times since
