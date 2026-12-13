@@ -7,7 +7,9 @@ TC alone and Lambda-CDM. Two methods for TC: A = isotropic Jeans (predict(), lum
 4/3 R_e (bounding.py method B, Wolf-type estimator); they were cross-checked in bounding.py and are again here.
 Inputs: Tucana B (Sand et al. 2022: M_V -6.9, r_h 80 pc, D = 1.4 Mpc from the Milky Way);
 Pegasus W (McQuinn et al. 2023: M_V -7.20, r_h 100 pc, 915 kpc from the Milky Way, 348 kpc from M31);
-Leo P (McQuinn et al. 2013/2015: M_V -9.37, D = 1.62 Mpc; r_h ~ 0.57 kpc, provisional). Ellipticities are not used.
+Leo P (McQuinn et al. 2015: M_V -9.27, D = 1.62 Mpc, M*/L_V = 1.25 from its star formation history; half-light radius
+not measured: R_e = 0.15-0.34 kpc, the upper end the radius at which its resolved stars reach the background, Rhode et al. 2013,
+0.725 arcmin). Ellipticities are not used.
 Usage: python3 p12_predictions.py"""
 import os, sys, numpy as np
 os.environ.setdefault('TCLRIT_WORK', '/home/claude/work/pipeline/.work')
@@ -20,7 +22,8 @@ Lv = lambda MV: 10**(-0.4*(MV-4.83))
 # name, L_V, R_e (kpc), M*/L_V, nearest giant, distance to it (kpc)
 NEW = (('Tucana B', Lv(-6.9), 0.080, 2.0, 'MW', 1400.0),
        ('Pegasus W', Lv(-7.20), 0.100, 2.0, 'M31', 348.0),
-       ('Leo P', Lv(-9.37), 0.57, 1.0, 'MW', 1620.0))
+       ('Leo P (R_e 0.15)', Lv(-9.27), 0.15, 1.25, 'MW', 1620.0), ('Leo P (R_e 0.25)', Lv(-9.27), 0.25, 1.25, 'MW', 1620.0),
+       ('Leo P (R_e 0.34)', Lv(-9.27), 0.34, 1.25, 'MW', 1620.0))
 # also re-derive two measured faint dwarfs as a check of the machinery against adopted_dwarfs.py / bounding.py
 CHECK = [(n, L, Re, UDIRR.get(n, 2.0), h, d, s) for n, h, d, L, Re, s, em, ep in FLD if n in ('Leo T', 'Eridanus II', 'Tucana', 'Phoenix', 'And XXVIII')]
 A = 1e8; SIG = 0.6; ALPHA = 2.4
@@ -55,4 +58,4 @@ for lab, rows_ in (('advance', NEW), ('check', [(n, L, Re, U, h, d) for n, L, Re
         extra = ''
         if lab == 'check':
             s = [x for x in CHECK if x[0] == n][0][6]; extra = f" | observed {s:.1f}"
-        print(f"{n:12s} {L:8.1e} {d:7.0f}k {rt:5.0f}k {rf:5.0f}k {ps:7.2f} {fs:5.2f} | {f3(o['P12']):>18s} {f3(o['B']):>18s} {o['TC'][0]:8.1f} {f3(o['LCDM']):>16s}{extra}", flush=True)
+        print(f"{n:17s} {L:8.1e} {d:7.0f}k {rt:5.0f}k {rf:5.0f}k {ps:7.2f} {fs:5.2f} | {f3(o['P12']):>18s} {f3(o['B']):>18s} {o['TC'][0]:8.1f} {f3(o['LCDM']):>16s}{extra}", flush=True)
