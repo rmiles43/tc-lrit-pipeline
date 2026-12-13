@@ -1,0 +1,10 @@
+[72] LCDM   best A=1.8e+08 chi2=925 median 0.83 | classical 0.97 ultra-faint 0.70
+[72] surv   best A=1.8e+08 chi2=891 median 0.82 | classical 0.98 ultra-faint 0.71
+[72] local  best A=1.8e+08 chi2=1005 median 0.83 | classical 0.99 ultra-faint 0.70
+dropped ['Canes Venatici I', 'Draco', 'Ursa Minor']
+[69] LCDM   best A=5.6e+08 chi2=467 median 0.76 | classical 0.87 ultra-faint 0.62
+[69] surv   best A=3.2e+08 chi2=527 median 0.82 | classical 0.96 ultra-faint 0.66
+[69] local  best A=5.6e+08 chi2=567 median 0.76 | classical 0.95 ultra-faint 0.62
+TC 72 Spearman(pred/obs, L)= 0.69 chi2 1569
+surv 72 Spearman(pred/obs, L)= 0.41 chi2 891
+LCDM 72 Spearman(pred/obs, L)= 0.41 chi2 925

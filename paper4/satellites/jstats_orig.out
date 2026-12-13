@@ -1,0 +1,15 @@
+== adopted a0=0.862, Ups=2, N=72
+  MW classical     N=11 chi2 noEFE    934 EFE   1596 | med noEFE 0.76 EFE 0.54
+  MW ultra-faint   N=31 chi2 noEFE    317 EFE    569 | med noEFE 0.42 EFE 0.17
+  M31              N=30 chi2 noEFE    318 EFE    420 | med noEFE 0.74 EFE 0.48
+  All              N=72 chi2 noEFE   1569 EFE   2584 | med noEFE 0.54 EFE 0.31
+  All excl         N=69 chi2 noEFE    718 EFE   1220 | med noEFE 0.54 EFE 0.31
+  Draco            pred 4.39 (EFE 3.29) obs 9.55  pull -20.7 (EFE -25.0)
+  Ursa Minor       pred 4.35 (EFE 2.77) obs 8.86  pull -18.8 (EFE -25.4)
+  Canes Venatici I pred 4.21 (EFE 3.71) obs 7.66  pull -8.4 (EFE -9.6)
+  Andromeda V      pred 4.82 (EFE 3.32) obs 10.50  pull -5.2 (EFE -6.5)
+  Andromeda VI     pred 7.75 (EFE 7.60) obs 13.20  pull -4.2 (EFE -4.3)
+  Antlia II        pred 5.25 (EFE 1.76) obs 5.98  pull -2.0 (EFE -11.7)
+  NGC 147          pred 29.33 (EFE 28.99) obs 16.00  pull +13.3 (EFE +13.0)
+  Fornax           pred 12.75 (EFE 12.29) obs 12.10  pull +3.3 (EFE +1.0)
+  Crater II        pred 3.68 (EFE 1.26) obs 2.34  pull +3.2 (EFE -3.6)
