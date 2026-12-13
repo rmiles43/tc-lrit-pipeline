@@ -41,7 +41,8 @@ Run `./setup_paths.sh` once (it builds `<repo>/.work`, or `$TCLRIT_WORK` if set;
 | Switch shape entropy, peak envelope at 200 triangles (superseded by the exact barrier below) | paper3/p3_switch_entropy.py → p3_switch_entropy.out | `python3 p3_switch_entropy.py` |
 | Exact bubble free energies in closed plate, strips 7–11 wide | paper3/switch/bubble.py, scan.py → scan_W*_D*.pkl | `python3 scan.py 9 2.2` (seconds per D at W = 9) |
 | One-extra-wall shape counts (checked against enumeration to n = 22) | paper3/switch/hc_extra.py → extra_walls_146-150.pkl | `python3 hc_extra.py 1 146,147,148,149,150` (about 14 min) |
-| Switch epoch from the exact barrier (Becker–Döring sum, P11 single-triangle D_H): z_T = 0.031 (Milky Way), 0.024 / 0.035 / 0.038 (dwarf / group / cluster) | paper3/switch/switch_exact.py → switch_exact.out | `python3 switch_exact.py` |
+| Attempt count ln N (P10): N = N_b c t / d_p, t = age at the switch; 244.05 Milky Way, 242.0 / 248.0 / 251.0 dwarf / group / cluster; checks: projected-spacing clock (note of 6 Nov), self-consistent window from the exact barrier | paper3/switch/lnN.py → lnN.out | `python3 lnN.py` |
+| Switch epoch from the exact barrier (Becker–Döring sum, P11 single-triangle D_H): z_T = 0.031 (Milky Way; 0.0316 at the exact P10 target), 0.029 / 0.037 / 0.041 (dwarf / group / cluster) | paper3/switch/switch_exact.py → switch_exact.out | `python3 switch_exact.py` |
 
 ## TC-LRIT IV: galactic dynamics
 | Table or number | Script | Command |
@@ -52,7 +53,7 @@ Run `./setup_paths.sh` once (it builds `<repo>/.work`, or `$TCLRIT_WORK` if set;
 | Switch window from the Milky Way outer mass in the wall model: Δχ² = 4 at z_T = 0.136, none below 0.005 (replaces the aperture window 0.021–0.068) | paper4/mw/zt_window.py → zt_window.out | `cd .work/rev6 && python3 zt_window.py` |
 | Satellites: survivors, outer-first test, 72 and 69 samples | paper4/satellites/sat_local.py | `cd .work/emerge && python3 ../../paper4/satellites/sat_local.py` |
 | Why-now probability | paper4/whynow/whynow36.py → whynow36_0.031.out (and _0.070) | `python3 whynow36.py 0.031` (default 0.036) |
-| Group lensing ratios, ring, edge shell | paper4/lens/wall_ratios.py → wall_ratios_0.035.out (group epoch), _0.031, _0.070 | `python3 lens/wall_ratios.py 0.035` (from .work) |
+| Group lensing ratios, ring, edge shell | paper4/lens/wall_ratios.py → wall_ratios_0.037.out (group epoch), _0.035, _0.031, _0.070 | `python3 lens/wall_ratios.py 0.037` (from .work) |
 | Lensing forecast with LSS covariance | paper4/lens/forecast2.py (+ lss.py, forecast.py) | `python3 lens/forecast2.py` |
 | ATLAS3D Jeans models | paper4/atlas3d/ | see scripts |
 | DiskMass phantom geometry | paper4/diskmass/ | see scripts |

@@ -1,0 +1,19 @@
+1. Note check, t = 12.9 Gyr: projected-spacing clock c/l, l = R/sqrt(N_b)
+   dwarf     N_b=1.55e+67 l=7.85e-14 m ln N=245.0
+   Milky Way N_b=1.19e+68 l=8.49e-14 m ln N=246.9
+   group     N_b=5.95e+69 l=9.60e-14 m ln N=250.7
+   cluster   N_b=1.19e+71 l=8.95e-14 m ln N=253.8
+2. Adopted P10 count, clock c/d_p, t = age of the universe at the switch
+   system         M_b     raw    ln N  z_T(BD) z_T(max)  t (Gyr)
+   dwarf      1.3e+10  248.83  242.01    0.029    0.026    13.39
+   Milky Way  1.0e+11  250.87  244.05    0.032    0.029    13.35
+   group      5.0e+12  254.78  247.96    0.037    0.035    13.27
+   cluster    1.0e+14  257.77  250.95    0.041    0.039    13.21
+   (BD: Becker-Doring sum against raw + window, since it already holds the Zeldovich and rim factors;
+    max: largest single term against the full continuum ln N)
+3. Self-consistent window from the exact barrier (target ln(N_b c tau / d_p))
+   dwarf     tau= 20.9 Myr, ln(tau/t)= -6.46 (drafts -6.6), target  242.37: z_T = 0.029
+   Milky Way tau= 20.4 Myr, ln(tau/t)= -6.48 (drafts -6.6), target  244.39: z_T = 0.032
+   group     tau= 19.5 Myr, ln(tau/t)= -6.52 (drafts -6.6), target  248.25: z_T = 0.037
+   cluster   tau= 18.9 Myr, ln(tau/t)= -6.55 (drafts -6.6), target  251.22: z_T = 0.042
+4. Milky Way: ln N = 244.05, z_T = 0.032, D_H = 1.937, age 13.35 Gyr

@@ -24,9 +24,9 @@
    D=2.05: max F 270.7 at n=159 (31 walls); Becker-Doring 268.9
    D=2.1: max F 283.2 at n=181 (33 walls); Becker-Doring 281.1
 5. Shapes one wall above the minimum, 30-wall trough (lower F by): n=146: -0.01, n=147: -0.03, n=148: -0.10, n=149: -0.50, n=150: -2.12
-6. Switch, B = ln N with ln N = 244 + ln(M_b / 1.6e11 Msun)
-   dwarf     ln N=239.4: z_T = 0.024 (max term 0.022, extra-wall bound 0.027); lookback 0.346 Gyr
-   Milky Way ln N=244.0: z_T = 0.031 (max term 0.029, extra-wall bound 0.034); lookback 0.443 Gyr
-   group     ln N=246.3: z_T = 0.035 (max term 0.032, extra-wall bound 0.037); lookback 0.489 Gyr
-   cluster   ln N=248.6: z_T = 0.038 (max term 0.036, extra-wall bound 0.041); lookback 0.535 Gyr
-   Milky Way adopted: z_T = 0.031, Omega_L = 0.665, D_H = 1.935, drive 3.55 nats per element
+6. Switch by system (P10: N = N_b c t / d_p, t = age at the switch, baryon masses of the 6 Nov note; see lnN.py)
+   dwarf     ln N=242.01 (BD target 242.23): z_T = 0.0286 (max term 0.026, extra-wall bound 0.032); lookback 0.406 Gyr
+   Milky Way ln N=244.05 (BD target 244.27): z_T = 0.0316 (max term 0.029, extra-wall bound 0.035); lookback 0.448 Gyr
+   group     ln N=247.96 (BD target 248.18): z_T = 0.0373 (max term 0.035, extra-wall bound 0.040); lookback 0.526 Gyr
+   cluster   ln N=250.95 (BD target 251.17): z_T = 0.0415 (max term 0.039, extra-wall bound 0.044); lookback 0.584 Gyr
+   Milky Way adopted (quoted at target 244; the P10 target above gives 0.0316): z_T = 0.031, Omega_L = 0.665, D_H = 1.935, drive 3.55 nats per element

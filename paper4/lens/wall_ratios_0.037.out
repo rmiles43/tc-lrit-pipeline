@@ -1,0 +1,16 @@
+group switch z_T=0.037; v_f=825 km/s; adopted law a0=0.862, cap 0.8
+  typical gas-poor (3.5%)
+   z=0.01: r_w=319 kpc | ratio@120: TC 0.45 LCDM 0.96 MOND 0.84 | stacked 0.1-2 Mpc: TC 0.71 LCDM 0.93 MOND 0.63 | slope inside: TC -0.64 LCDM -0.56 | TC/LCDM at 0.8,0.95,1.1,1.3 r_w: [0.46 0.27 0.92 0.93] | droplets in r_w 1.09e+13, capacity filled 6.68e+12
+   z=0.02: r_w=200 kpc | ratio@120: TC 0.43 LCDM 0.96 MOND 0.84 | stacked 0.1-2 Mpc: TC 0.73 LCDM 0.93 MOND 0.63 | slope inside: TC -0.71 LCDM -0.47 | TC/LCDM at 0.8,0.95,1.1,1.3 r_w: [0.39 0.1  0.86 0.88] | droplets in r_w 6.89e+12, capacity filled 3.47e+12
+   z=0.03: r_w=82 kpc | ratio@120: TC 0.87 LCDM 0.96 MOND 0.84 | stacked 0.1-2 Mpc: TC 0.90 LCDM 0.93 MOND 0.63 | slope inside: TC -1.34 LCDM -0.33 | TC/LCDM at 0.8,0.95,1.1,1.3 r_w: [ 0.32 -0.09  0.81  0.85] | droplets in r_w 2.26e+12, capacity filled 9.31e+11
+   z=0.04: r_w=0 kpc | ratio@120: TC 0.96 LCDM 0.96 MOND 0.84 | stacked 0.1-2 Mpc: TC 0.93 LCDM 0.93 MOND 0.63 | droplets in r_w 0.00e+00, capacity filled 0.00e+00
+   z=0.05: r_w=0 kpc | ratio@120: TC 0.96 LCDM 0.96 MOND 0.84 | stacked 0.1-2 Mpc: TC 0.93 LCDM 0.93 MOND 0.63 | droplets in r_w 0.00e+00, capacity filled 0.00e+00
+  baryon-poor (0.5%)
+/home/claude/work/pipeline/.work/lens/wall_ratios.py:39: RuntimeWarning: invalid value encountered in log
+  out['slopeTC']=np.polyfit(np.log(Rs),np.log(f(Mt,Rs)),1)[0]; out['slopeL']=np.polyfit(np.log(Rs),np.log(f(lcdm_p,Rs)),1)[0]
+   z=0.01: r_w=319 kpc | ratio@120: TC 0.21 LCDM 0.89 MOND 0.38 | stacked 0.1-2 Mpc: TC 0.54 LCDM 0.88 MOND 0.26 | slope inside: TC nan LCDM -0.52 | TC/LCDM at 0.8,0.95,1.1,1.3 r_w: [ 0.12 -0.31  0.8   0.83] | droplets in r_w 1.09e+13, capacity filled 3.08e+12
+   z=0.02: r_w=200 kpc | ratio@120: TC 0.18 LCDM 0.89 MOND 0.38 | stacked 0.1-2 Mpc: TC 0.59 LCDM 0.88 MOND 0.26 | slope inside: TC nan LCDM -0.44 | TC/LCDM at 0.8,0.95,1.1,1.3 r_w: [ 0.08 -0.4   0.73  0.78] | droplets in r_w 6.89e+12, capacity filled 1.66e+12
+   z=0.03: r_w=82 kpc | ratio@120: TC 0.75 LCDM 0.89 MOND 0.38 | stacked 0.1-2 Mpc: TC 0.84 LCDM 0.88 MOND 0.26 | slope inside: TC nan LCDM -0.29 | TC/LCDM at 0.8,0.95,1.1,1.3 r_w: [ 0.01 -0.57  0.7   0.76] | droplets in r_w 2.26e+12, capacity filled 4.69e+11
+   z=0.04: r_w=0 kpc | ratio@120: TC 0.89 LCDM 0.89 MOND 0.38 | stacked 0.1-2 Mpc: TC 0.88 LCDM 0.88 MOND 0.26 | droplets in r_w 0.00e+00, capacity filled 0.00e+00
+   z=0.05: r_w=0 kpc | ratio@120: TC 0.89 LCDM 0.89 MOND 0.38 | stacked 0.1-2 Mpc: TC 0.88 LCDM 0.88 MOND 0.26 | droplets in r_w 0.00e+00, capacity filled 0.00e+00
+  control z=0.09: r_w=0, TC ratio@120 0.96 (LCDM 0.96)
