@@ -1,0 +1,12 @@
+check, z_T=0.062 typical: shell fraction z=0.01/0.03/0.05: [np.float64(0.14), np.float64(0.35), np.float64(0.55)]
+z_T=0.037 typical: [np.float64(0.39), np.float64(0.5), np.float64(0.59)] baryon-poor: [np.float64(0.72), np.float64(0.76), np.float64(0.79)]
+  old 0.062 z=0.01: r_w=604; slope 50-200 TC -0.55 (endpoints -0.55), LCDM -0.57 (-0.58); min TC dsig 22.7
+  old 0.062 z=0.02: r_w=484; slope 50-200 TC -0.56 (endpoints -0.55), LCDM -0.57 (-0.58); min TC dsig 22.9
+  old 0.062 z=0.03: r_w=366; slope 50-200 TC -0.58 (endpoints -0.56), LCDM -0.58 (-0.58); min TC dsig 22.1
+  0.037 z=0.01: r_w=319; slope 50-200 TC -0.60 (endpoints -0.59), LCDM -0.57 (-0.58); min TC dsig 21.8
+  0.037 z=0.02: r_w=200; slope 50-200 TC nan (endpoints nan), LCDM -0.57 (-0.58); min TC dsig -21.7
+  0.037 z=0.03: r_w=82; slope 50-200 TC 0.42 (endpoints 0.02), LCDM -0.58 (-0.58); min TC dsig 10.5
+z_T=0.026 f_b=0.035:  z=0.01: r_w=191 ratio120 0.42; z=0.02: r_w=71 ratio120 0.86; z=0.03: r_w=0 ratio120 0.96
+z_T=0.026 f_b=0.005:  z=0.01: r_w=191 ratio120 0.16; z=0.02: r_w=71 ratio120 0.74; z=0.03: r_w=0 ratio120 0.89
+z_T=0.049 f_b=0.035:  z=0.01: r_w=457 ratio120 0.45; z=0.02: r_w=337 ratio120 0.43; z=0.03: r_w=219 ratio120 0.41
+z_T=0.049 f_b=0.005:  z=0.01: r_w=457 ratio120 0.21; z=0.02: r_w=337 ratio120 0.18; z=0.03: r_w=219 ratio120 0.14
