@@ -1,0 +1,15 @@
+1. The window z_T < 0.135 (Planck 2018, Delta chi2 = 4 on the Milky Way outer mass)
+   Omega_L(z_T) > 0.5980  (from H_Lambda^2/H(z)^2: 0.5980)
+   H0 = 67.4: time since the switch < 1.779 Gyr (closed form 1.779)
+   H0 = 73.0: time since the switch < 1.642 Gyr (closed form 1.642)
+   Window in time since the switch, other datasets (H0 = 67.4): z_T limit for the same time since the switch
+   DESI DR2 BAO: z_T < 0.1347, Omega_L(z_T) > 0.6177
+   Pantheon+: z_T < 0.1353, Omega_L(z_T) > 0.5768
+2. H0 and the time since the switch (Planck Omega_m; z_T fixed by Omega_L = 0.665, independent of H0)
+   Milky Way H0 = 67.4: 0.442 Gyr (closed form 0.442)
+   Milky Way H0 = 73.0: 0.408 Gyr (closed form 0.408)
+   groups    H0 = 67.4: 0.522 Gyr (closed form 0.522)
+   groups    H0 = 73.0: 0.482 Gyr (closed form 0.482)
+3. Gas-poor group walls at z = 0.01 / 0.02 / 0.03 (group switch z_T = 0.037)
+   H0 = 67.4: 319 / 200 / 82 kpc (closed form 319 / 200 / 82)
+   H0 = 73.0: 295 / 184 / 75 kpc (closed form 295 / 184 / 75)

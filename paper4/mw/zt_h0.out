@@ -1,0 +1,11 @@
+Walls today (v_f = 825 km/s):
+  M200=1.0e+12: H0=67.4, t=0.443 Gyr: 59 kpc  H0=73, t=0.408 Gyr: 57 kpc
+  M200=1.2e+12: H0=67.4, t=0.443 Gyr: 74 kpc  H0=73, t=0.408 Gyr: 72 kpc
+  M200=1.5e+12: H0=67.4, t=0.443 Gyr: 103 kpc  H0=73, t=0.408 Gyr: 102 kpc
+Outer-mass fit (10 points):
+  H0=67.4, t=0.443 Gyr (t=0.443 Gyr): best chi2=14.6 Md=7.0e+10 M200=1.20e+12 wall=74 kpc M100/M50=1.69
+  H0=73, t=0.408 Gyr (t=0.408 Gyr): best chi2=14.9 Md=7.0e+10 M200=1.20e+12 wall=72 kpc M100/M50=1.69
+
+real	0m34.464s
+user	0m34.333s
+sys	0m0.084s
