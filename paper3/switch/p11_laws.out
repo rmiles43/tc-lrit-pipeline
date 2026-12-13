@@ -1,0 +1,23 @@
+Switch field strengths from the barrier: {'Milky Way': 1.9353, 'dwarf': 1.9264, 'group': 1.9557, 'cluster': 1.9699}
+
+Law                                              D_H today Omega_L,sw  z_T (A)  z_T (B)           when  window group - MW dz
+Single triangle (P11, adopted)                       1.831     0.6648  +0.0312  +0.0312   0.44 Gyr ago     yes       +0.0061
+Lattice alone                                        2.257     0.7342  -0.0766  -0.0766      +1.18 Gyr      no       +0.0050
+Crossover w = 1 - e^-D, no cap                       2.195     0.7237  -0.0601  -0.0601      +0.91 Gyr      no       +0.0048
+Adopted galactic law (crossover, cap 0.8)            1.996     0.6981  -0.0202  -0.0202      +0.30 Gyr      no       +0.0069
+D = y (no deficit)                                   1.196     0.5452  +0.2196  +0.2196   2.73 Gyr ago      no       +0.0055
+Galactic variant: w = 1 - e^-D/3, cap 0.8            1.996     0.6968  -0.0183  -0.0183      +0.27 Gyr      no       +0.0052
+Galactic variant: percolation weight, cap 0.8        1.996     0.6981  -0.0202  -0.0202      +0.30 Gyr      no       +0.0069  (y not monotone)
+
+Laws with a Milky Way switch inside the window: 1 of 7
+
+P11 by system (Omega_L at the switch; z_T Planck 2018; time before today):
+   Milky Way: Omega_L,sw = 0.6648, z_T = 0.0312 (B 0.0312), 0.443 Gyr ago
+   dwarf    : Omega_L,sw = 0.6665, z_T = 0.0286 (B 0.0286), 0.406 Gyr ago
+   group    : Omega_L,sw = 0.6608, z_T = 0.0373 (B 0.0373), 0.527 Gyr ago
+   cluster  : Omega_L,sw = 0.6581, z_T = 0.0415 (B 0.0415), 0.584 Gyr ago
+   group switches 84 Myr before a Milky Way-mass galaxy; at equal wall speed the group wall leads by 71 kpc at any later epoch
+
+Group lead over the Milky Way (Myr) by law, at Planck 2018 (laws with both switches in the past):
+   Single triangle (P11, adopted)                       84 Myr
+   D = y (no deficit)                                   59 Myr
