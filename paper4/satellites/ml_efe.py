@@ -22,6 +22,12 @@ exec(core)
 GN_GRID=np.logspace(-16,-7,4000); GT_GRID=J.g_own(GN_GRID)
 Bs=open(R+'/paper4/satellites/bounding.py').read(); exec(Bs[Bs.index('Lv=lambda'):Bs.index('A=min(')])
 SAT=[(n,h,d,L,Re,s,em,ep) for n,h,d,L,Re,s,em,ep in rows]
+CORR=os.environ.get('CORR','')   # main-body photometry for NGC 147/185 (McConnachie 2012) and no double counting
+if CORR:
+    MB={'NGC 147':(-14.6,0.623*np.sqrt(1-0.41)),'NGC 185':(-14.8,0.458*np.sqrt(1-0.15))}
+    if CORR=='harris': MB['NGC 147']=(-15.46,0.623*np.sqrt(1-0.41))
+    SAT=[(n,h,d,(10**(-0.4*(MB[n][0]-4.83)) if n in MB else L),(MB[n][1] if n in MB else Re),s,em,ep) for n,h,d,L,Re,s,em,ep in SAT if n not in ('Eridanus II','Andromeda XXVIII')]
+    print('corrected sample:',len(SAT),'satellites; NGC 147/185 main body',CORR)
 N147=os.environ.get('N147','')   # main-body inputs for NGC 147: 'mc' (McConnachie 2012) or 'harris' (Harris et al. 2013 M_V)
 if N147:
     MV={'mc':-14.6,'harris':-15.46}[N147]; Re147=0.623*np.sqrt(1-0.46)
@@ -48,7 +54,7 @@ def run(ul,grids):
             if best is None or ss+sf<best[0]: best=(ss+sf,A,ss,sf,mf)
         res[mode]=best
     return res
-grids={'LCDM':np.logspace(7.5,9.0,4),'surv':np.logspace(7.5,9.0,4)} if SG>0 else {'LCDM':np.logspace(8.5,9.5,3),'surv':np.logspace(8.25,9.25,3)}
+grids={'LCDM':np.logspace(7.0,9.0,5),'surv':np.logspace(7.0,9.0,5)} if SG>=0.9 else {'LCDM':np.logspace(7.5,9.0,4),'surv':np.logspace(7.5,9.0,4)} if SG>0 else {'LCDM':np.logspace(8.5,9.5,3),'surv':np.logspace(8.25,9.25,3)}
 print(f"EFE {'on' if EFE else 'off'} (TC only), scatter {SG} dex")
 VARS=(('M*/L_V = 2 for all',{}),('population M*/L (dIrr 1.0, transition 1.5)',UDIRR),('dIrr 0.6, transition 1.0',{k:(0.6 if v==1.0 else 1.0) for k,v in UDIRR.items()}))
 if os.environ.get('ONLYPOP'): VARS=VARS[1:2]
@@ -60,6 +66,9 @@ for lab,ul in VARS:
     names=[g[0] for g in FLD]
     tcm=out['surv'][4]; lcm=out['LCDM'][4]
     print(f"   {lab:44s}: TC sat {out['surv'][2]:.0f} field {out['surv'][3]:.1f} total {out['surv'][0]:.0f} | ΛCDM sat {out['LCDM'][2]:.0f} field {out['LCDM'][3]:.1f} total {out['LCDM'][0]:.0f} | ΛCDM ahead by {out['surv'][0]-out['LCDM'][0]:.0f}")
+    faint5=[g for g in FLD if g[3]<1e6]; fa={}
+    for MODE in ('surv','LCDM'): fa[MODE]=stat(out[MODE][1],SG,faint5)
+    print(f"      A: TC {out['surv'][1]:.1e}, ΛCDM {out['LCDM'][1]:.1e}; faint field (5): TC {fa['surv'][0]:.1f} (median {np.median(fa['surv'][1]):.2f}), ΛCDM {fa['LCDM'][0]:.1f} (median {np.median(fa['LCDM'][1]):.2f})")
     print(f"      IC 1613 TC {tcm[names.index('IC 1613')]:.2f} ΛCDM {lcm[names.index('IC 1613')]:.2f}; Leo A TC {tcm[names.index('Leo A')]:.2f} ΛCDM {lcm[names.index('Leo A')]:.2f}")
     if EFE or lab.startswith('M*/L_V = 2'):
         MODE='surv'; i=[g[0] for g in SAT].index('NGC 147'); g=SAT[i]
