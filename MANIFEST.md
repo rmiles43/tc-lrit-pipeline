@@ -59,6 +59,7 @@ Run `./setup_paths.sh` once (it builds `<repo>/.work`, or `$TCLRIT_WORK` if set;
 | Field-dwarf test of Proposition 4: seven isolated dwarfs (Kirby et al. 2014; HI from Putman et al. 2021) under TC alone, against satellites by luminosity | paper4/satellites/field_dwarfs.py → field_dwarfs.out | `python3 paper4/satellites/field_dwarfs.py` |
 | Bounding mechanisms for all dwarfs: turnaround, hot boundary, Jacobi radius about the dominant giant; survivors and dispersions for 12 field dwarfs (two methods) | paper4/satellites/bounding.py → bounding.out | `python3 paper4/satellites/bounding.py` |
 | Alternatives for faint dwarfs: switch timing by mass, post-switch mass loss, acceleration floor vs SPARC, deep-regime law variants, M*/L and binaries | paper4/satellites/dwarf_alternatives.py → dwarf_alternatives.out | `python3 paper4/satellites/dwarf_alternatives.py` |
+| Halo adjustment: stellar-mass-halo-mass slope fitted jointly to satellites and field dwarfs (bounded and unbounded) | paper4/satellites/smhm_joint.py → smhm_joint.out | `python3 paper4/satellites/smhm_joint.py` |
 | Satellites: survivors, outer-first test, 72 and 69 samples | paper4/satellites/sat_local.py | `cd .work/emerge && python3 ../../paper4/satellites/sat_local.py` |
 | Why-now probability | paper4/whynow/whynow36.py → whynow36_0.031.out (and _0.070) | `python3 whynow36.py 0.031` (default 0.036) |
 | Group lensing ratios, ring, edge shell | paper4/lens/wall_ratios.py → wall_ratios_0.037.out (group epoch), _0.035, _0.031, _0.070 | `python3 lens/wall_ratios.py 0.037` (from .work) |
