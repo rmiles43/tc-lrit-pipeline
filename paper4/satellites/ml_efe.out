@@ -1,0 +1,36 @@
+EFE off (TC only), scatter 0.0 dex
+   M*/L_V = 2 for all                          : TC sat 815 field 132.9 total 948 | ΛCDM sat 829 field 84.6 total 914 | ΛCDM ahead by 35
+      IC 1613 TC 1.83 ΛCDM 1.54; Leo A TC 1.43 ΛCDM 1.39
+      NGC 147 (TC, median halo) pred/obs 1.83
+   population M*/L (dIrr 1.0, transition 1.5)  : TC sat 815 field 118.4 total 934 | ΛCDM sat 829 field 100.2 total 929 | ΛCDM ahead by 4
+      IC 1613 TC 1.50 ΛCDM 1.35; Leo A TC 1.18 ΛCDM 1.27
+   dIrr 0.6, transition 1.0                    : TC sat 815 field 136.8 total 952 | ΛCDM sat 829 field 120.2 total 950 | ΛCDM ahead by 3
+      IC 1613 TC 1.31 ΛCDM 1.25; Leo A TC 1.03 ΛCDM 1.20
+EFE off (TC only), scatter 0.6 dex
+   M*/L_V = 2 for all                          : TC sat 405 field 102.1 total 507 | ΛCDM sat 292 field 48.8 total 341 | ΛCDM ahead by 166
+      IC 1613 TC 1.83 ΛCDM 1.72; Leo A TC 1.43 ΛCDM 1.55
+      NGC 147 (TC, median halo) pred/obs 1.83
+   population M*/L (dIrr 1.0, transition 1.5)  : TC sat 405 field 71.4 total 476 | ΛCDM sat 292 field 51.2 total 343 | ΛCDM ahead by 133
+      IC 1613 TC 1.51 ΛCDM 1.53; Leo A TC 1.19 ΛCDM 1.43
+   dIrr 0.6, transition 1.0                    : TC sat 405 field 66.0 total 471 | ΛCDM sat 292 field 57.2 total 349 | ΛCDM ahead by 121
+      IC 1613 TC 1.31 ΛCDM 1.43; Leo A TC 1.04 ΛCDM 1.35
+EFE on (TC only), scatter 0.0 dex
+   M*/L_V = 2 for all                          : TC sat 890 field 91.1 total 981 | ΛCDM sat 829 field 84.6 total 914 | ΛCDM ahead by 67
+      IC 1613 TC 1.79 ΛCDM 1.54; Leo A TC 1.41 ΛCDM 1.39
+      NGC 147 (TC, median halo) pred/obs 1.66
+   population M*/L (dIrr 1.0, transition 1.5)  : TC sat 890 field 67.7 total 958 | ΛCDM sat 829 field 100.2 total 929 | ΛCDM ahead by 28
+      IC 1613 TC 1.45 ΛCDM 1.35; Leo A TC 1.16 ΛCDM 1.27
+      NGC 147 (TC, median halo) pred/obs 1.66
+   dIrr 0.6, transition 1.0                    : TC sat 890 field 83.4 total 973 | ΛCDM sat 829 field 120.2 total 950 | ΛCDM ahead by 24
+      IC 1613 TC 1.25 ΛCDM 1.25; Leo A TC 1.13 ΛCDM 1.20
+      NGC 147 (TC, median halo) pred/obs 1.66
+EFE on (TC only), scatter 0.6 dex
+   M*/L_V = 2 for all                          : TC sat 362 field 89.1 total 452 | ΛCDM sat 292 field 48.8 total 341 | ΛCDM ahead by 111
+      IC 1613 TC 1.82 ΛCDM 1.72; Leo A TC 1.51 ΛCDM 1.55
+      NGC 147 (TC, median halo) pred/obs 1.81
+   population M*/L (dIrr 1.0, transition 1.5)  : TC sat 362 field 51.4 total 414 | ΛCDM sat 292 field 51.2 total 343 | ΛCDM ahead by 71
+      IC 1613 TC 1.53 ΛCDM 1.53; Leo A TC 1.38 ΛCDM 1.43
+      NGC 147 (TC, median halo) pred/obs 1.81
+   dIrr 0.6, transition 1.0                    : TC sat 362 field 45.1 total 408 | ΛCDM sat 292 field 57.2 total 349 | ΛCDM ahead by 58
+      IC 1613 TC 1.39 ΛCDM 1.43; Leo A TC 1.30 ΛCDM 1.35
+      NGC 147 (TC, median halo) pred/obs 1.81
