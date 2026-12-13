@@ -52,3 +52,20 @@ for g in SAT+FLD:
 a,b=np.array(offs['LCDM']),np.array(offs['surv'])
 print(f"   {len(a)} galaxies: median offset ΛCDM {np.median(a):.2f} dex, TC {np.median(b):.2f} dex; TC needs more in {np.mean(b>a+0.02):.0%} of them")
 print(f"   in units of the halo-mass spread (0.25 dex): ΛCDM {np.median(a)/0.25:.1f}, TC {np.median(b)/0.25:.1f}")
+# Which galaxies carry TC's excess at 0.6 dex (both models at A = 1e8)?
+print("\nPer-galaxy excess of TC over ΛCDM at 0.6 dex, A = 1e8 (-2 ln L):")
+rows_=[]
+for g in SAT+FLD:
+    n,h,d,L,Re,s,em,ep=g; m0=10+np.log10(2*L/1e8)/ALPHA
+    cT,_=per(1e8,0.6,'surv',g); cL,_=per(1e8,0.6,'LCDM',g)
+    tcal=predict(n,h,d,L,Re,10**m0,'TC')/s
+    lo=[predict(n,h,d,L,Re,10**(m0+dm),'surv')/s for dm in (-0.5,0,0.5)]; ll=[predict(n,h,d,L,Re,10**(m0+dm),'LCDM')/s for dm in (-0.5,0,0.5)]
+    rows_.append((cT-cL,n,L,tcal,lo,ll))
+rows_.sort(key=lambda r:-r[0]); tot=sum(r[0] for r in rows_)
+print(f"   total excess {tot:.0f} over {len(rows_)} galaxies")
+cls={'floor above data (TC alone > obs)':0,'needs more mass':0,'other':0}
+for ex,n,L,tcal,lo,ll in rows_:
+    k='floor above data (TC alone > obs)' if tcal>1.0 else ('needs more mass' if lo[1]<1 else 'other'); cls[k]+=ex
+for k,v in cls.items(): print(f"   {k}: {v:+.0f}")
+for ex,n,L,tcal,lo,ll in rows_[:10]:
+    print(f"   {n:14s} L={L:8.1e} excess {ex:+6.1f}; TC alone {tcal:.2f}; TC at -0.5/0/+0.5 dex {lo[0]:.2f}/{lo[1]:.2f}/{lo[2]:.2f}; ΛCDM {ll[0]:.2f}/{ll[1]:.2f}/{ll[2]:.2f}")
