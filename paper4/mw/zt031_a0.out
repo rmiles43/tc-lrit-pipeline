@@ -1,0 +1,6 @@
+check z_T=0.036 a0=0.862: best chi2=14.2 Md=7.0e+10 M200=1.20e+12 wall=77 kpc M100/M50=1.71
+z_T=0.031 a0=0.862: best chi2=14.6 Md=7.0e+10 M200=1.20e+12 wall=74 kpc M100/M50=1.69
+z_T=0.031 a0=0.9: best chi2=12.3 Md=7.0e+10 M200=1.20e+12 wall=70 kpc M100/M50=1.66
+z_T=0.031 a0=1.0: best chi2=8.5 Md=7.0e+10 M200=1.35e+12 wall=73 kpc M100/M50=1.70
+check z_T=0.036 a0=0.9: best chi2=11.9 Md=7.0e+10 M200=1.20e+12 wall=74 kpc M100/M50=1.68
+check z_T=0.036 a0=1.0: best chi2=8.5 Md=7.0e+10 M200=1.20e+12 wall=66 kpc M100/M50=1.59

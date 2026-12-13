@@ -92,12 +92,13 @@ if 'IV1' in which:
     ax.set_title('Fig. 1  Radial acceleration relation and residuals at catalogue M/L',fontsize=9,loc='left'); save(f,'IV1_sparc_rar')
 if 'IV2' in which:
     r=None; best=(1e9,None)
-    S=Wm.build(7e10,1.1e12,Wm.cD(1.1e12)); M,rw=Wm.v1mass(S,t=0.81); r=S['r']
+    W=Wm; exec(open(os.path.join(_tclrit_repo(),'paper4/mw/chi_new.py')).read().split('for a0 in')[0].split('G=T.G')[1])   # v1: the particle model of zt58.py
+    S=Wm.build(7e10,1.2e12,Wm.cD(1.2e12)); M,rw=v1(S,0.443,825.); r=S['r']; chiTC=Wm.chi(M,r,((7e10-6.5e10)/0.5e10)**2)   # z_T = 0.031, best fit of zt58.py
     S0=Wm.build(7e10,1e12,10,ac=False); Mtc=S0['Mtc']
     bl=(1e9,None)
     S2=Wm.build(6.5e10,1.0e12,11,ac=False); ML=S2['Mb']+S2['Mdm']/T.fc; bl=(Wm.chi(ML,S2['r']),ML,S2['r'])
     f,ax=plt.subplots(figsize=(6,3.8))
-    ax.plot(r,M/1e11,color=K1,label=f'TC with the wall (z_T ≈ 0.058), χ² = 13.8'); ax.plot(S0['r'],Mtc/1e11,color=K1,ls=':',lw=1.5,label='TC with no wall, χ² = 21.3')
+    ax.plot(r,M/1e11,color=K1,label=f'TC with the wall (z_T = 0.031), χ² = {chiTC:.1f}'); ax.plot(S0['r'],Mtc/1e11,color=K1,ls=':',lw=1.5,label='TC with no wall, χ² = 21.3')
     ax.plot(bl[2],bl[1]/1e11,color=K2,ls='--',label=f'ΛCDM, free concentration, χ² = {bl[0]:.1f}')
     for x,m,e_,lab in Wm.data: ax.errorbar(x,m,e_,fmt='o',color='#333',ms=4,capsize=0,lw=1)
     ax.axvline(rw,color=GR,lw=1,ls='-.'); ax.text(rw+2,1,f'wall {rw:.0f} kpc',fontsize=8,color='#555')
@@ -106,15 +107,15 @@ if 'IV2' in which:
 if 'IV3' in which:
     os.chdir(W0); src=open('lens/wall_ratios.py').read().split('if __name__=="__main__":')[0]; exec(src)
     Rg=np.geomspace(30,2000,40); f,axs=plt.subplots(1,2,figsize=(8,3.6),sharey=True)
-    for ax,zl in zip(axs,(0.02,0.04)):
-        s=setup(zl,fbp=0.035); rw=vf_kpc_Gyr*(age(zl)-age(0.062)); Mt=tc_wall(s['Mp'],s['Mdm'],rw)[0]
+    for ax,zl in zip(axs,(0.01,0.02)):
+        s=setup(zl,fbp=0.035); rw=vf_kpc_Gyr*(age(zl)-age(0.037)); Mt=tc_wall(s['Mp'],s['Mdm'],rw)[0]
         rich=dsig(s['Mr']+s['Mdm'],Rg)
         ax.plot(Rg,dsig(Mt,Rg)/rich,color=K1,label='TC (wall, edge shell)'); ax.plot(Rg,dsig(s['Mp']+s['Mdm'],Rg)/rich,color=K2,ls='--',label='ΛCDM')
         ax.plot(Rg,dsig(mond(s['Mp']),Rg)/dsig(mond(s['Mr']),Rg),color=K3,ls='-.',label='MOND (poor/rich, both MOND)')
         ax.axvline(rw,color=GR,lw=1,ls=':'); ax.text(rw*1.05,1.05,f'r_w = {rw:.0f} kpc',fontsize=8,color='#555')
         ax.set_xscale('log'); ax.set_xlabel('projected radius R (kpc)'); ax.set_title(f'lens z = {zl}',fontsize=9); ax.axhline(0,color='#ccc',lw=0.8)
     axs[0].set_ylabel('gas-poor / gas-rich ΔΣ'); axs[0].set_ylim(0,1.25); axs[1].legend(loc='lower left',fontsize=7.5)
-    f.suptitle('Fig. 3  Predicted lensing ratio for typical gas-poor groups (3.5% baryons); the step and dip at the wall r_w',fontsize=9,x=0.01,ha='left'); save(f,'IV3_lensing_ring')
+    f.suptitle('Fig. 3  Predicted lensing ratio, typical gas-poor groups (3.5% baryons), group epoch z_T = 0.037',fontsize=9,x=0.01,ha='left'); save(f,'IV3_lensing_ring')
 
 if 'I0' in which:
     Dl,go=np.load(W0+'/a0/lat_fopen.npy'); mu=2/e
