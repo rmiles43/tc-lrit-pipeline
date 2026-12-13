@@ -1,0 +1,20 @@
+Satellite fit (survivors): A = 3.2e+07; satellites median pred/obs 1.04, TC alone 0.54
+
+Galaxy            L_V  r_fill   r_ta    r_J  f_surv  TC alone bounded A bounded B  (pred/obs)
+NGC 6822      9.8e+07     67k   267k   108k    0.00      0.93      0.93      1.00
+IC 1613       1.0e+08     67k   268k    87k    0.00      1.83      1.83      1.92
+VV 124        9.0e+06     58k   172k   135k    0.00      1.14      1.14      1.20
+Pegasus dIrr  6.6e+06     57k   162k    49k    0.15      0.78      0.88      0.91
+Leo A         6.0e+06     57k   159k    82k    0.00      1.43      1.43      1.49
+Cetus         3.0e+06     55k   140k    62k    0.00      0.94      0.94      0.98
+Aquarius      1.2e+06     52k   118k    83k    0.00      0.79      0.79      0.82
+Phoenix       7.7e+05     51k   109k    32k    0.37      0.60      0.78      0.79
+Leo T         1.8e+05     47k    83k    25k    0.47      0.51      0.75      0.74
+Tucana        5.6e+05     50k   103k    65k    0.00      0.83      0.83      0.87
+Eridanus II   5.9e+04     44k    68k    18k    0.60      0.42      0.77      0.77
+And XXVIII    3.7e+05     49k    95k    23k    0.53      0.70      1.07      1.06
+   all 12            : median pred/obs TC alone 0.81, bounded 0.91 (method B 0.94); chi2 TC alone 149.2, bounded 103.2 for 12
+   faint (L < 1e6)   : median pred/obs TC alone 0.60, bounded 0.78 (method B 0.79); chi2 TC alone 54.8, bounded 13.4 for 5
+   bright (L > 1e6)  : median pred/obs TC alone 0.94, bounded 0.94 (method B 1.00); chi2 TC alone 94.4, bounded 89.8 for 7
+
+Turnaround radius exceeds r_fill for every dwarf: it does not bound. Isolated dwarfs hold no hot gas (P7 absent).
