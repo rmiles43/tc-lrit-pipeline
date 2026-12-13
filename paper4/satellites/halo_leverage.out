@@ -1,0 +1,24 @@
+ΛCDM step 0.2: median slope 0.388; fraction with slope < 0.02 (halo-blind) 0.00; faint (L<1e6) median 0.387, bright 0.389
+ΛCDM step 0.1: median slope 0.388; fraction with slope < 0.02 (halo-blind) 0.00; faint (L<1e6) median 0.387, bright 0.389
+   overpredicted by >15% even with a halo 0.5 dex lighter: 19 (Antlia II, Bootes III, Crater II, Grus I, Hercules, Tucana V, Andromeda II, Andromeda XV)
+   IC 1613      pred/obs at -0.5 / median / +0.5 dex halo: 1.50 / 1.79 / 2.13
+   Leo A        pred/obs at -0.5 / median / +0.5 dex halo: 1.35 / 1.61 / 1.90
+   Eridanus II  pred/obs at -0.5 / median / +0.5 dex halo: 0.70 / 0.86 / 1.04
+   Phoenix      pred/obs at -0.5 / median / +0.5 dex halo: 0.69 / 0.84 / 1.00
+   Tucana       pred/obs at -0.5 / median / +0.5 dex halo: 0.98 / 1.19 / 1.41
+TC   step 0.2: median slope 0.427; fraction with slope < 0.02 (halo-blind) 0.07; faint (L<1e6) median 0.429, bright 0.360
+TC   step 0.1: median slope 0.425; fraction with slope < 0.02 (halo-blind) 0.12; faint (L<1e6) median 0.428, bright 0.332
+   overpredicted by >15% even with a halo 0.5 dex lighter: 14 (Antlia II, Bootes II, Bootes III, Crater II, Grus I, Hercules, Tucana V, Andromeda XV)
+   IC 1613      pred/obs at -0.5 / median / +0.5 dex halo: 1.83 / 1.83 / 1.84
+   Leo A        pred/obs at -0.5 / median / +0.5 dex halo: 1.43 / 1.43 / 1.59
+   Eridanus II  pred/obs at -0.5 / median / +0.5 dex halo: 0.56 / 0.81 / 1.04
+   Phoenix      pred/obs at -0.5 / median / +0.5 dex halo: 0.60 / 0.77 / 1.02
+   Tucana       pred/obs at -0.5 / median / +0.5 dex halo: 0.83 / 0.83 / 1.20
+
+Gain from scatter (no scatter -> 0.6 dex), split by whether the galaxy is over- or under-predicted without scatter:
+   ΛCDM: over-predicted 32 galaxies gain 133; under-predicted 52 gain 440
+   TC  : over-predicted 34 galaxies gain 134; under-predicted 50 gain 308; of the over-predicted gain, 108 from galaxies whose TC-alone floor already exceeds the data
+
+Halo offset needed to reach the data, galaxies under-predicted by both models at the median halo (A = 1e8):
+   37 galaxies: median offset ΛCDM 0.99 dex, TC 0.62 dex; TC needs more in 3% of them
+   in units of the halo-mass spread (0.25 dex): ΛCDM 4.0, TC 2.5
