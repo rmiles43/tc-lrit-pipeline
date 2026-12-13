@@ -6,6 +6,8 @@
    W=11: a=17.149 b=1.4239 c=-0.11  rms 0.10, max 1.42, n <= 144
    bulk lattice drive per face at D = 2.2: 1.4230
 2. W = 9 fits across D (fitted b against the independent bulk drive)
+   D=1.7: a=16.933 b=2.1294 bulk 2.1286 c=-0.15
+   D=1.8: a=16.980 b=1.9723 bulk 1.9717 c=-0.14
    D=1.9: a=17.025 b=1.8240 bulk 1.8235 c=-0.13
    D=2.0: a=17.068 b=1.6836 bulk 1.6832 c=-0.12
    D=2.1: a=17.108 b=1.5502 bulk 1.5499 c=-0.11

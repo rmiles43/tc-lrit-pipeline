@@ -24,7 +24,7 @@ for W in (7,8,9,10,11):
     (a,b,c),rms,mx,nmax=fit(os.path.join(H,f'scan_W{W}_D2.2.pkl'))
     print(f"   W={W:2d}: a={a:.3f} b={b:.4f} c={c:+.2f}  rms {rms:.2f}, max {mx:.2f}, n <= {nmax}")
 print(f"   bulk lattice drive per face at D = 2.2: {drive(2.2):.4f}")
-Ds=[1.9,2.0,2.1,2.2,2.3,2.4,2.5,2.6]; P=np.array([fit(os.path.join(H,f'scan_W9_D{D}.pkl'))[0] for D in Ds])
+Ds=[1.7,1.8,1.9,2.0,2.1,2.2,2.3,2.4,2.5,2.6]; P=np.array([fit(os.path.join(H,f'scan_W9_D{D}.pkl'))[0] for D in Ds])
 print("2. W = 9 fits across D (fitted b against the independent bulk drive)")
 for D,(a,b,c) in zip(Ds,P): print(f"   D={D}: a={a:.3f} b={b:.4f} bulk {drive(D):.4f} c={c:+.2f}")
 coef=lambda D: [np.interp(D,Ds,P[:,k]) for k in range(3)]
