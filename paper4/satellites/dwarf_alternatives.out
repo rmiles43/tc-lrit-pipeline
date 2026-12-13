@@ -1,0 +1,34 @@
+1. Switch epoch by baryonic mass (P10)
+   Milky Way    M_b=1.0e+11: z_T=0.0316, 0.448 Gyr ago
+   Phoenix      M_b=1.7e+06: z_T=0.0149, 0.214 Gyr ago
+   Leo T        M_b=7.3e+05: z_T=0.0136, 0.196 Gyr ago
+   Tucana       M_b=1.1e+06: z_T=0.0143, 0.205 Gyr ago
+   Eridanus II  M_b=1.2e+05: z_T=0.0108, 0.155 Gyr ago
+   And XXVIII   M_b=7.4e+05: z_T=0.0136, 0.196 Gyr ago
+2. Mass inside r_1/2 before (closed halo, satellite fit A = 1.8e8) and after (TC alone); observed (Wolf)
+   Phoenix      before 9.4e+06, after 7.2e+06 (23% lost); observed 1.8e+07; removal 0.36 Myr, t_dyn 32 Myr
+   Leo T        before 3.7e+06, after 2.3e+06 (37% lost); observed 8.2e+06; removal 0.25 Myr, t_dyn 27 Myr
+   Tucana       before 7.3e+06, after 5.5e+06 (25% lost); observed 7.3e+06; removal 0.32 Myr, t_dyn 43 Myr
+   Eridanus II  before 4.4e+06, after 1.7e+06 (62% lost); observed 8.9e+06; removal 0.32 Myr, t_dyn 38 Myr
+   And XXVIII   before 8.6e+06, after 5.2e+06 (40% lost); observed 9.7e+06; removal 0.38 Myr, t_dyn 48 Myr
+3. Acceleration floor added to the adopted law: SPARC chi2+prior
+   floor 0.00 a0: 11780
+   floor 0.02 a0: 12663
+   floor 0.05 a0: 15550
+   floor 0.10 a0: 24126
+   floor 0.20 a0: 53673
+   faint dwarfs need about 0.1-0.2 a0 at r_1/2: Phoenix 0.32, Leo T 0.30, Tucana 0.16, Eridanus II 0.20, And XXVIII 0.15
+4. Law variants in the deep regime: faint median pred/obs
+   w=D     cap  0.8: 0.60
+   w=D     cap 10.0: 0.60
+   w=D/3   cap  0.8: 0.60
+   w=D/3   cap 10.0: 0.60
+   w=perc  cap  0.8: 0.60
+   w=perc  cap 10.0: 0.60
+   deep-MOND check g = sqrt(gN a0) + gN: 0.61
+5. Needed M*/L (deep regime, from 2) and extra dispersion in quadrature
+   Phoenix      M*/L  15.4; extra 7.4 km/s
+   Leo T        M*/L  29.0; extra 6.4 km/s
+   Tucana       M*/L   4.2; extra 3.5 km/s
+   Eridanus II  M*/L  65.6; extra 6.3 km/s
+   And XXVIII   M*/L   8.4; extra 4.7 km/s
