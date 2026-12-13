@@ -1,0 +1,23 @@
+Satellites (Paper IV machinery): TC alone median pred/obs = 0.54 over 72
+
+Galaxy         sigma obs  TC stars   Wolf +gas (r_h) +gas (3 r_h)   pred/obs: stars, +gas r_h, +gas 3r_h
+NGC 6822        23.2+-1.2      21.6   23.2       26.9         23.0   0.93  1.16  0.99
+IC 1613         10.8+-0.9      19.7   20.8       21.9         20.3   1.83  2.03  1.88
+VV 124           9.6+-1.2      10.9   11.5       11.2         11.0   1.14  1.16  1.14
+Pegasus dIrr    12.3+-1.1       9.5    9.9       10.8          9.9   0.78  0.88  0.81
+Leo A            6.7+-1.3       9.6   10.0       12.0         10.3   1.43  1.79  1.53
+Cetus            8.3+-1.0       7.8    8.1        7.8          7.8   0.94  0.94  0.94
+Aquarius         7.9+-1.8       6.2    6.5        8.5          7.0   0.79  1.08  0.88
+   stars only (as for satellites)  : median pred/obs 0.94 (mean 1.12), chi2 = 94.4 for 7
+   stars + gas, gas scale r_h      : median pred/obs 1.16 (mean 1.29), chi2 = 151.3 for 7
+   stars + gas, gas scale 3 r_h    : median pred/obs 0.99 (mean 1.17), chi2 = 103.4 for 7
+   without NGC 6822 (rotating disc; dispersion may include rotation): median 1.04
+Satellites with L_V > 1e6: TC alone median pred/obs 0.96 over 12
+Satellites with L_V > 1e5 (classical): TC alone median pred/obs 0.76 over 35
+Field dwarfs, stars only with M*/L_V = 1.0: median pred/obs 0.78  (NGC 6822 0.74, IC 1613 1.50, VV 124 0.93, Pegasus dIrr 0.65, Leo A 1.18, Cetus 0.78, Aquarius 0.66)
+Field dwarfs, stars only with M*/L_V = 0.5: median pred/obs 0.66  (NGC 6822 0.60, IC 1613 1.24, VV 124 0.77, Pegasus dIrr 0.54, Leo A 0.98, Cetus 0.66, Aquarius 0.55)
+Satellites, TC alone by luminosity (where the survivors are needed):
+   1e+02 <= L_V < 1e+04: median pred/obs 0.35 over 25
+   1e+04 <= L_V < 1e+05: median pred/obs 0.46 over 12
+   1e+05 <= L_V < 1e+06: median pred/obs 0.72 over 23
+   1e+06 <= L_V < 1e+09: median pred/obs 0.96 over 12
