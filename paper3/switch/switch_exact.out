@@ -1,0 +1,30 @@
+1. Strip convergence at D = 2.2 (eps2 = 17.69): G = a walls - b n + c
+   W= 7: a=17.119 b=1.4160 c=+0.06  rms 0.18, max 1.40, n <= 48
+   W= 8: a=17.136 b=1.4208 c=-0.04  rms 0.15, max 1.41, n <= 67
+   W= 9: a=17.146 b=1.4232 c=-0.09  rms 0.13, max 1.42, n <= 90
+   W=10: a=17.148 b=1.4238 c=-0.11  rms 0.11, max 1.42, n <= 122
+   W=11: a=17.149 b=1.4239 c=-0.11  rms 0.10, max 1.42, n <= 144
+   bulk lattice drive per face at D = 2.2: 1.4230
+2. W = 9 fits across D (fitted b against the independent bulk drive)
+   D=1.9: a=17.025 b=1.8240 bulk 1.8235 c=-0.13
+   D=2.0: a=17.068 b=1.6836 bulk 1.6832 c=-0.12
+   D=2.1: a=17.108 b=1.5502 bulk 1.5499 c=-0.11
+   D=2.2: a=17.146 b=1.4232 bulk 1.4230 c=-0.09
+   D=2.3: a=17.182 b=1.3020 bulk 1.3019 c=-0.08
+   D=2.4: a=17.216 b=1.1861 bulk 1.1862 c=-0.07
+   D=2.5: a=17.249 b=1.0751 bulk 1.0753 c=-0.06
+   D=2.6: a=17.281 b=0.9686 bulk 0.9689 c=-0.05
+3. Cosmic field strength (P11, single triangle): D_H today 1.831, at z=0.05 1.999, at z=0.10 2.169
+4. Barrier (nats) against D
+   D=1.9: max F 238.4 at n=130 (28 walls); Becker-Doring 237.1
+   D=1.95: max F 248.7 at n=139 (29 walls); Becker-Doring 247.0
+   D=2.0: max F 259.5 at n=159 (31 walls); Becker-Doring 257.8
+   D=2.05: max F 270.7 at n=159 (31 walls); Becker-Doring 268.9
+   D=2.1: max F 283.2 at n=181 (33 walls); Becker-Doring 281.1
+5. Shapes one wall above the minimum, 30-wall trough (lower F by): n=146: -0.01, n=147: -0.03, n=148: -0.10, n=149: -0.50, n=150: -2.12
+6. Switch, B = ln N with ln N = 244 + ln(M_b / 1.6e11 Msun)
+   dwarf     ln N=239.4: z_T = 0.024 (max term 0.022, extra-wall bound 0.027); lookback 0.346 Gyr
+   Milky Way ln N=244.0: z_T = 0.031 (max term 0.029, extra-wall bound 0.034); lookback 0.443 Gyr
+   group     ln N=246.3: z_T = 0.035 (max term 0.032, extra-wall bound 0.037); lookback 0.489 Gyr
+   cluster   ln N=248.6: z_T = 0.038 (max term 0.036, extra-wall bound 0.041); lookback 0.535 Gyr
+   Milky Way adopted: z_T = 0.031, Omega_L = 0.665, D_H = 1.935, drive 3.55 nats per element

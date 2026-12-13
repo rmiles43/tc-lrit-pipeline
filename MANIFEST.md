@@ -38,7 +38,10 @@ Run `./setup_paths.sh` once (it builds `<repo>/.work`, or `$TCLRIT_WORK` if set;
 | Continuum (CNT) reconstruction, eps1 = 17.71; origin of 16.21 | paper3/horizon_bd.py, a0/fopen2.py | `python3 horizon_bd.py` |
 | Shape counts to 34 triangles | paper3/a0/shapecount.py | `python3 shapecount.py 34 1` |
 | Exact minimum-wall shape counts g(n), n ≤ 240 (hull decomposition; equals shapecount.py for n ≤ 34) | paper3/a0/shapecount_exact.py → shapecount_exact_240.pkl/.out | `cd a0 && python3 shapecount_exact.py 240` (about 40 min; or by wall-level ranges in parallel) |
-| Switch shape entropy S = 22.0 nats (exact peak envelope at 200 triangles) and z_T = 0.070 | paper3/p3_switch_entropy.py → p3_switch_entropy.out | `python3 p3_switch_entropy.py` |
+| Switch shape entropy, peak envelope at 200 triangles (superseded by the exact barrier below) | paper3/p3_switch_entropy.py → p3_switch_entropy.out | `python3 p3_switch_entropy.py` |
+| Exact bubble free energies in closed plate, strips 7–11 wide | paper3/switch/bubble.py, scan.py → scan_W*_D*.pkl | `python3 scan.py 9 2.2` (seconds per D at W = 9) |
+| One-extra-wall shape counts (checked against enumeration to n = 22) | paper3/switch/hc_extra.py → extra_walls_146-150.pkl | `python3 hc_extra.py 1 146,147,148,149,150` (about 14 min) |
+| Switch epoch from the exact barrier (Becker–Döring sum, P11 single-triangle D_H): z_T = 0.031 (Milky Way), 0.024 / 0.035 / 0.038 (dwarf / group / cluster) | paper3/switch/switch_exact.py → switch_exact.out | `python3 switch_exact.py` |
 
 ## TC-LRIT IV: galactic dynamics
 | Table or number | Script | Command |
