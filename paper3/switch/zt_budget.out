@@ -4,15 +4,16 @@ Strip width at D = 2.2 (a, b, c; rms residual; largest n):
    W=10: a=17.1484 b=1.42384 c=-0.113 rms 0.109 max 1.419 n<=122
    W=11: a=17.1485 b=1.42387 c=-0.113 rms 0.095 max 1.420 n<=144
    W=12: a=17.1480 b=1.42378 c=-0.109 rms 0.084 max 1.420 n<=166
+   W=13: a=17.1473 b=1.42366 c=-0.103 rms 0.076 max 1.420 n<=190
    D=1.9: W=9 a=17.0252 b=1.82404 c=-0.128; W=12 a=17.0279 b=1.82474 c=-0.144
-   residuals at the trough sizes (raw G minus fit): {121: np.float64(0.002), 130: np.float64(0.003), 139: np.float64(0.003)}
+   residuals at the trough sizes (raw G minus fit): {121: np.float64(0.001), 130: np.float64(0.001), 139: np.float64(0.002), 150: np.float64(0.003)}
 
 Item                                                                         dz_T  dOmega_L    dD_sw
 Rate sum: largest term + continuum prefactors                             -0.0026   +0.0017  -0.0087 
 P10 target 244.27 (age, Becker-Doring holds Zeldovich and rim)            +0.0004   -0.0003  +0.0013 
-Strip width: W = 12 in place of W = 9 (difference at D = 2.2)             +0.0000   -0.0000  +0.0001 
+Strip width: W = 13 in place of W = 9 (difference at D = 2.2)             +0.0000   -0.0000  +0.0001 
 Strip width: W = 12 in place of W = 9 (difference at D = 1.9, next to the switch)  +0.0000   -0.0000  +0.0002 
-Fit residuals at trough sizes (W = 12)                                    -0.0000   -0.0000  +0.0001 relative to the W row
+Fit residuals at trough sizes (W = 13)                                    -0.0000   -0.0000  +0.0001 relative to the W row
 Shapes one wall above the minimum (exact at n = 112,120,121,129,130,138,139,146,147,148,149,150,159)  +0.0006   -0.0004  +0.0021 
 Attempt count N x10                                                       +0.0034   -0.0022  +0.0113 
 Attempt count N /10                                                       -0.0034   +0.0022  -0.0116 
