@@ -1,0 +1,22 @@
+z      M200c   r500/arcmin  L_typ A / B (1e42)  gas-poor counts S  bkg B  S/N   err on hot-gas mass
+0.010  12.85    21.0     0.18 /   0.56   [A] S     39 B  1023 S/N   1.2 (  41%)  [B] S    126 B  1023 S/N   3.7 (  13%)  
+0.010  13.30    29.6     0.98 /   2.39   [A] S    220 B  2041 S/N   4.6 (  11%)  [B] S    536 B  2041 S/N  10.6 (   5%)  
+0.010  13.75    41.9     5.47 /  10.19   [A] S   1227 B  4072 S/N  16.9 (   3%)  [B] S   2288 B  4072 S/N  28.7 (   2%)  
+0.020  12.85    10.6     0.18 /   0.57   [A] S     10 B   260 S/N   0.6 (  85%)  [B] S     31 B   260 S/N   1.8 (  27%)  
+0.020  13.30    14.9     0.98 /   2.41   [A] S     54 B   520 S/N   2.3 (  22%)  [B] S    133 B   520 S/N   5.2 (  10%)  
+0.020  13.75    21.1     5.47 /  10.29   [A] S    302 B  1037 S/N   8.3 (   6%)  [B] S    569 B  1037 S/N  14.2 (   4%)  
+0.030  12.85     7.1     0.18 /   0.57   [A] S      4 B   118 S/N   0.4 ( 130%)  [B] S     14 B   118 S/N   1.2 (  42%)  
+0.030  13.30    10.1     0.98 /   2.43   [A] S     24 B   235 S/N   1.5 (  34%)  [B] S     59 B   235 S/N   3.4 (  15%)  
+0.030  13.75    14.2     5.47 /  10.39   [A] S    132 B   469 S/N   5.4 (   9%)  [B] S    252 B   469 S/N   9.4 (   5%)  
+0.037  12.85     5.8     0.18 /   0.57   [A] S      3 B    78 S/N   0.3 ( 163%)  [B] S      9 B    78 S/N   1.0 (  52%)  
+0.037  13.30     8.2     0.98 /   2.45   [A] S     15 B   156 S/N   1.2 (  42%)  [B] S     39 B   156 S/N   2.8 (  18%)  
+0.037  13.75    11.6     5.47 /  10.46   [A] S     86 B   312 S/N   4.3 (  12%)  [B] S    165 B   312 S/N   7.5 (   7%)  
+
+method A: fraction of the sample (by number) with the gas-poor threshold measured at S/N >= 5: 0.04; >= 3: 0.13
+method B: fraction of the sample (by number) with the gas-poor threshold measured at S/N >= 5: 0.19; >= 3: 0.40
+
+within r2500 (the classification radius), and with four times the exposure (eRASS:4 depth):
+  r2500, method A, exposure 200 s: fraction at S/N >= 5 0.10, >= 3 0.23
+  r2500, method A, exposure 800 s: fraction at S/N >= 5 0.30, >= 3 0.50
+  r2500, method B, exposure 200 s: fraction at S/N >= 5 0.33, >= 3 0.63
+  r2500, method B, exposure 800 s: fraction at S/N >= 5 0.74, >= 3 1.00

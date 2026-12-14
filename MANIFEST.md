@@ -424,3 +424,8 @@ Wolf tables `fit_noise_tab_wolf.npz` are regenerated on first run.
 | Figure 5 (stacked ΔΣ, current and Stage IV, errors with systematics) and the lensing pre-registration (frozen predictions per slice, bins, cuts, nuisance priors, covariances) | `paper4/lens/fig_prereg.py` (from .work) | `figures/II5_lensing.png`, `prereg/lensing_prereg.json`, `paper4/lens/fig_prereg.out` |
 | Combined evidence table, TC against ΛCDM, for this paper's data | `paper2/evidence/evidence_table.py` | `paper2/evidence/evidence_table.out` |
 | Dwarf variant table, without and with the shared intrinsic scatter | `paper4/satellites/variant_table.py` | `paper4/satellites/variant_table.out` |
+| Intrinsic scatter judged against simulations: Delta(-2 ln L) at fixed f; likelihood marginalised over f (APOSTLE, FIRE and log-uniform priors), profile and full-integration methods | `paper4/satellites/scat_prior.py` | `scat_prior.out` |
+| Lensing forecast with halo-to-halo scatter, concentration nuisance, misclassified groups, dilution and alignments; covariance-method check | `paper4/lens/forecast_sys2.py` (SURVEY=current|stage4, run from .work) | `forecast_sys2_current.out`, `forecast_sys2_stage4.out` |
+| eRASS1 feasibility of classifying gas-poor groups (two luminosity methods; r500 and r2500; 1x and 4x exposure) | `paper4/lens/erass_feasibility.py` | `erass_feasibility.out` |
+| Milky Way outer mass with correlated DESI errors (generalised chi^2; one DESI point at a time) | `paper4/mw/mw_cov.py` | `mw_cov.out` |
+| Dwarf pre-registration (advance predictions, scoring rule, sample sizes) | `prereg/make_dwarf_prereg.py` | `prereg/dwarf_prereg.json` |

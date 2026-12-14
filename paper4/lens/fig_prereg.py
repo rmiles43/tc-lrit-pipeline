@@ -16,6 +16,12 @@ sys.argv = ['x']
 exec(open('lens/forecast_sys.py').read().rsplit('if __name__ == "__main__":', 1)[0])
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 REPO = os.path.abspath('..')
+import re as _re
+_full = {}
+for _sv, _f in (('current', 'lens/forecast_sys2_current.out'), ('Stage IV', 'lens/forecast_sys2_stage4.out')):
+    for _l in open(_f):
+        _m = _re.search(r"f_b=([\d.]+): .*ALL ([\d.]+) sigma \(f_c 0.3: ([\d.]+)\).*second method \(covariance\) ([\d.]+)", _l)
+        if _m: _full[(_sv, float(_m.group(1)))] = dict(all_systematics_sigma=float(_m.group(2)), fc03_sigma=float(_m.group(3)), covariance_method_sigma=float(_m.group(4)))
 def N_in(A): return np.mean([count(0.01, ZT, A, 12.85, 13.75, k) for k in ('ST', 'T08')])*f_gp
 SURV = (('current', 5000.0, 7, 0.7, np.hypot(0.02, 0.004)), ('Stage IV', 7500.0, 30, 0.9, np.hypot(0.005, 0.0005)))
 PRI = dict(f=0.10, soff=40.0, A=0.2, m=None)
@@ -24,7 +30,10 @@ out = dict(description="TC-LRIT lensing pre-registration: stacked Delta Sigma of
                      relaxed=True, radial_bins_kpc=[float(x) for x in Rb], bin_average="area-weighted over each annulus"),
            nuisance_priors=dict(miscentred_fraction=[0.25, 0.10], rayleigh_scale_kpc=[80.0, 40.0], two_halo_amplitude=[1.0, 0.2],
                                 multiplicative_bias_sigma={s[0]: float(s[4]) for s in SURV}, peculiar_velocity_kms=300.0,
-                                bias_model="Tinker et al. 2010", Sigma_crit="averaged over a Smail n(z), median z_s 0.7 (current) / 0.9 (Stage IV)"),
+                                bias_model="Tinker et al. 2010", Sigma_crit="averaged over a Smail n(z), median z_s 0.7 (current) / 0.9 (Stage IV)",
+                                halo_to_halo="per-group mass from the Tinker et al. 2008 mass function over the bin, concentration 5 (M/2e13)^-0.1 with 0.15 dex scatter; covariance added",
+                                stack_concentration_lnc=[0.0, 0.10], misclassified_gas_rich_fraction=[0.2, 0.1],
+                                dilution_and_alignment_beta_at_100kpc=[0.0, 0.022], dilution_shape="(100 kpc / R)"),
            cosmology="Planck 2018; group epoch z_T = 0.037", surveys={}, R_kpc=[float(x) for x in Rm])
 fig, axs = plt.subplots(1, 2, figsize=(9.2, 4.0), sharey=True)
 for ax, (sv, A, ne, zm, sm) in zip(axs, SURV):
@@ -56,7 +65,7 @@ for ax, (sv, A, ne, zm, sm) in zip(axs, SURV):
         print(f"{sv:8s} {lab:11s}: N = {N:.0f}; significance with nuisances marginalised {sig:.2f} sigma; with the systematic covariance at "
               f"LCDM's best fit: slice by slice {dsl:.2f}, stacked {dst:.2f} (stacked <= slice by slice: {dst <= dsl + 1e-9}); "
               f"walls {min(x['r_wall_kpc'] for x in slices):.0f}-{max(x['r_wall_kpc'] for x in slices):.0f} kpc", flush=True)
-        rec[lab] = dict(significance_sigma=float(sig), LCDM_best=dict(log10M200=float(best[0]), f_mis=float(fL), s_off_kpc=float(soL),
+        rec[lab] = dict(significance_sigma=float(sig), significance_all_systematics=_full[(sv, fbp)], LCDM_best=dict(log10M200=float(best[0]), f_mis=float(fL), s_off_kpc=float(soL),
                         A_2h=float(AL), m=float(mL)), slices=slices, stack=dict(TC=T_.tolist(), LCDM_refit=L_.tolist(), MOND=M_.tolist(),
                         cov=Cst.tolist()))
         if lab == 'typical':
@@ -65,7 +74,7 @@ for ax, (sv, A, ne, zm, sm) in zip(axs, SURV):
             ax.plot(Rm, L_, '-', color='#d95f02', lw=1.6, label=f'ΛCDM refitted (log M₂₀₀ = {best[0]:.2f})')
             ax.plot(Rm, M_, '--', color='#555555', lw=1.3, label='MOND')
             rws = [x['r_wall_kpc'] for x in slices]; ax.axvspan(min(rws), max(rws), color='#eeeeee', zorder=0, label='wall radius across slices')
-            ax.set_title(f"{sv}: typical gas-poor groups, {sig:.1f}σ against ΛCDM", fontsize=9)
+            ax.set_title(f"{sv}: typical gas-poor groups, {_full[(sv, fbp)]['all_systematics_sigma']:.1f}σ against ΛCDM", fontsize=9)
         else:
             ax.plot(Rm, T_, ':', color='#1f77b4', lw=1.2, label='TC, baryon-poor groups')
     out['surveys'][sv] = dict(area_deg2=A, n_eff_arcmin2=ne, median_zs=zm, **rec)

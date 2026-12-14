@@ -1,0 +1,152 @@
+{
+ "description": "TC-LRIT advance predictions for faint isolated dwarfs, frozen before their dispersions are measured",
+ "model": {
+  "fit": "adopted model of TC-LRIT II Section 11: per-galaxy apertures, ELVES scatter at slope 2.39, rotation (k = 1/3, ln B > 1), tidal cut, shared binary dispersion and intrinsic scatter",
+  "TC_logA": 6.904,
+  "LCDM_logA": 6.596,
+  "sigma_b_kms": 1.811,
+  "intrinsic_scatter_f": 0.186,
+  "code": "paper4/satellites/p12_predictions_fit.py (FIT=scat)"
+ },
+ "decision_rule": "for each measured galaxy, the log ratio of the observable predictive densities (TC with P12 against LCDM) at the measured dispersion with its error; summed over galaxies; |sum| > 2.3 (factor 10) is decisive",
+ "galaxies": {
+  "Tucana B": {
+   "P_survive": 0.29,
+   "TC_P12_intrinsic_kms": {
+    "median": 2.8,
+    "p16": 2.8,
+    "p84": 4.3
+   },
+   "LCDM_intrinsic_kms": {
+    "median": 4.3,
+    "p16": 3.7,
+    "p84": 5.2
+   },
+   "TC_P12_observable_kms": {
+    "median": 3.6,
+    "p16": 2.8,
+    "p84": 4.8
+   },
+   "LCDM_observable_kms": {
+    "median": 4.7,
+    "p16": 3.7,
+    "p84": 5.9
+   }
+  },
+  "Pegasus W": {
+   "P_survive": 0.99,
+   "TC_P12_intrinsic_kms": {
+    "median": 4.6,
+    "p16": 3.5,
+    "p84": 5.8
+   },
+   "LCDM_intrinsic_kms": {
+    "median": 4.7,
+    "p16": 4.0,
+    "p84": 5.7
+   },
+   "TC_P12_observable_kms": {
+    "median": 4.9,
+    "p16": 3.7,
+    "p84": 6.4
+   },
+   "LCDM_observable_kms": {
+    "median": 5.1,
+    "p16": 4.0,
+    "p84": 6.4
+   }
+  },
+  "Leo P (R_e 0.15)": {
+   "P_survive": 0.1,
+   "TC_P12_intrinsic_kms": {
+    "median": 4.3,
+    "p16": 4.3,
+    "p84": 4.3
+   },
+   "LCDM_intrinsic_kms": {
+    "median": 5.8,
+    "p16": 4.7,
+    "p84": 7.3
+   },
+   "TC_P12_observable_kms": {
+    "median": 4.8,
+    "p16": 3.8,
+    "p84": 5.7
+   },
+   "LCDM_observable_kms": {
+    "median": 6.1,
+    "p16": 4.6,
+    "p84": 7.9
+   }
+  },
+  "Leo P (R_e 0.25)": {
+   "P_survive": 0.1,
+   "TC_P12_intrinsic_kms": {
+    "median": 4.3,
+    "p16": 4.3,
+    "p84": 4.3
+   },
+   "LCDM_intrinsic_kms": {
+    "median": 6.7,
+    "p16": 5.2,
+    "p84": 8.7
+   },
+   "TC_P12_observable_kms": {
+    "median": 4.7,
+    "p16": 3.8,
+    "p84": 5.7
+   },
+   "LCDM_observable_kms": {
+    "median": 6.9,
+    "p16": 5.1,
+    "p84": 9.2
+   }
+  },
+  "Leo P (R_e 0.34)": {
+   "P_survive": 0.1,
+   "TC_P12_intrinsic_kms": {
+    "median": 4.2,
+    "p16": 4.2,
+    "p84": 4.2
+   },
+   "LCDM_intrinsic_kms": {
+    "median": 7.2,
+    "p16": 5.4,
+    "p84": 9.6
+   },
+   "TC_P12_observable_kms": {
+    "median": 4.7,
+    "p16": 3.8,
+    "p84": 5.8
+   },
+   "LCDM_observable_kms": {
+    "median": 7.3,
+    "p16": 5.4,
+    "p84": 10.1
+   }
+  }
+ },
+ "sample_size": {
+  "note": "galaxies needed to separate the models by a factor 10, by measurement error eps (columns: mean, 50%, 84% of trials)",
+  "rows": [
+   "Tucana B          TC     0.05 |        1.11      1.11 |           9          8         16",
+   "Tucana B          LCDM   0.05 |        1.00      1.00 |          10          9         16",
+   "Tucana B          TC     0.10 |        0.94      0.96 |          10         10         18",
+   "Tucana B          LCDM   0.10 |        0.88      0.89 |          11         10         19",
+   "Tucana B          TC     0.20 |        0.61      0.60 |          15         15         29",
+   "Tucana B          LCDM   0.20 |        0.62      0.63 |          15         15         28",
+   "Pegasus W         TC     0.05 |        0.05      0.06 |         178        149        276",
+   "Pegasus W         LCDM   0.05 |        0.05      0.05 |         197        192        359",
+   "Pegasus W         TC     0.10 |        0.04      0.04 |         224        221       >400",
+   "Pegasus W         LCDM   0.10 |        0.04      0.04 |         243        226       >400",
+   "Pegasus W         TC     0.20 |        0.02      0.02 |         421       >400       >400",
+   "Pegasus W         LCDM   0.20 |        0.02      0.02 |         435       >400       >400",
+   "Leo P (R_e 0.25)  TC     0.05 |        1.76      1.78 |           6          5          9",
+   "Leo P (R_e 0.25)  LCDM   0.05 |        2.25      2.26 |           5          4          8",
+   "Leo P (R_e 0.25)  TC     0.10 |        1.58      1.58 |           6          6         10",
+   "Leo P (R_e 0.25)  LCDM   0.10 |        2.08      2.06 |           5          5          9",
+   "Leo P (R_e 0.25)  TC     0.20 |        1.15      1.13 |           8          8         14",
+   "Leo P (R_e 0.25)  LCDM   0.20 |        1.62      1.64 |           6          6         12"
+  ]
+ }
+}

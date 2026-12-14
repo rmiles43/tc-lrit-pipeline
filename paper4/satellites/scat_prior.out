@@ -1,0 +1,34 @@
+fixed f, shared sigma_b refitted:   f   sigma_b    TC      LCDM    LCDM-TC
+   0.00   0.00    217.55    210.98   -6.57
+   0.02   0.44    209.18    208.62   -0.56
+   0.04   0.71    201.38    203.81   +2.44
+   0.06   0.90    195.06    199.13   +4.08
+   0.08   1.09    190.19    195.33   +5.14
+   0.10   1.26    186.54    192.39   +5.85
+   0.12   1.42    183.91    190.17   +6.26
+   0.14   1.56    182.19    188.55   +6.36
+   0.16   1.68    181.27    187.46   +6.19
+   0.18   1.78    181.03    186.87   +5.84
+   0.20   1.87    181.35    186.74   +5.40
+   0.22   1.95    182.13    187.05   +4.93
+   0.24   2.01    183.29    187.76   +4.47
+   0.26   2.06    184.75    188.82   +4.07
+   0.28   2.10    186.46    190.17   +3.72
+   0.30   2.13    188.36    191.79   +3.43
+   0.32   2.15    190.41    193.61   +3.20
+   0.34   2.16    192.58    195.60   +3.02
+   0.36   2.17    194.85    197.72   +2.88
+   0.38   2.17    197.18    199.95   +2.76
+   0.40   2.16    199.58    202.24   +2.66
+
+method P (profile over log A and sigma_b, integrate over f): ln B (TC vs LCDM), and Delta(-2 ln L)-equivalent = 2 ln B
+  APOSTLE, Wolf estimator (Campbell et al. 2017): 23% in mass -> f 0.115: ln B = +2.99 (2 ln B = +5.97); posterior mean f: TC 0.157, LCDM 0.162
+  FIRE (Gonzalez-Samaniego et al. 2017): 68% range +19/-12% in mass -> f 0.08: ln B = +3.03 (2 ln B = +6.06); posterior mean f: TC 0.137, LCDM 0.137
+  broad: log-uniform 0.05-0.30: ln B = +2.81 (2 ln B = +5.61); posterior mean f: TC 0.176, LCDM 0.188
+
+method M (log A and sigma_b integrated as well, f grid step 0.02):
+  APOSTLE, Wolf estimator (Campbell et al. 2017): 23% in mass -> f 0.115: ln B = +3.09 (method P +2.99)
+  FIRE (Gonzalez-Samaniego et al. 2017): 68% range +19/-12% in mass -> f 0.08: ln B = +3.13 (method P +3.03)
+  broad: log-uniform 0.05-0.30: ln B = +2.90 (method P +2.81)
+
+LCDM - TC changes sign at f between: [np.float64(0.04)]

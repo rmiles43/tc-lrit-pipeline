@@ -1,0 +1,13 @@
+method 1: generalised chi^2 (DESI block correlated)
+  lambda 0.0: TC 14.6 (Md 7.0e+10 M200 1.20e+12 wall 74), LCDM 7.7 (Md 6.5e+10 M200 1.20e+12 c 12); Delta chi^2 = +6.9, ln B (TC vs LCDM) = -3.46
+  lambda 0.5: TC 14.3 (Md 7.0e+10 M200 1.20e+12 wall 74), LCDM 12.5 (Md 6.5e+10 M200 1.20e+12 c 12); Delta chi^2 = +1.7, ln B (TC vs LCDM) = -0.85
+  lambda 1.0: TC 20.0 (Md 7.0e+10 M200 1.20e+12 wall 74), LCDM 20.9 (Md 6.5e+10 M200 1.20e+12 c 12); Delta chi^2 = -0.9, ln B (TC vs LCDM) = +0.43
+  lambda 2.0: TC 33.9 (Md 7.0e+10 M200 1.20e+12 wall 74), LCDM 38.2 (Md 6.5e+10 M200 1.20e+12 c 12); Delta chi^2 = -4.3, ln B (TC vs LCDM) = +2.13
+method 2: the DESI block reduced to one point (independent errors)
+  keep DESI2 at 20 kpc: TC 3.0, LCDM 1.5; Delta chi^2 = +1.5
+  keep DESI2 at 30 kpc: TC 3.8, LCDM 1.3; Delta chi^2 = +2.5
+  keep DESI2 at 50 kpc: TC 8.6, LCDM 1.8; Delta chi^2 = +6.9
+  keep DESI2 at 70 kpc: TC 4.4, LCDM 2.3; Delta chi^2 = +2.1
+  keep DESI2 at 80 kpc: TC 2.5, LCDM 2.1; Delta chi^2 = +0.5
+  keep DESI1 at 100 kpc: TC 2.7, LCDM 2.5; Delta chi^2 = +0.2
+  range of Delta chi^2: +0.2 to +6.9; mean +2.3
