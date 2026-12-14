@@ -24,6 +24,26 @@ def obs(n, s_, em, ep):
         v, vp, vm, _ = WROT[n]; se = np.sqrt(s_**2 + ROTK*v**2)
         return se, np.sqrt((s_*em)**2 + (ROTK*v*vm)**2)/se, np.sqrt((s_*ep)**2 + (ROTK*v*vp)**2)/se
     return s_, em, ep
+APG = {}
+for item in os.environ.get('APGAL', '').split(';'):
+    if item: nm, a = item.rsplit(':', 1); APG[nm] = float(a)
+from scipy.integrate import cumulative_trapezoid as ctz
+def pred_ap_abel(n, h, d, L, Re, Mp, mode, a):
+    # independent route: project Sigma sigma_los^2(R) = 2 int_0^inf P(sqrt(R^2+u^2)) du by direct quadrature, then
+    # average over the aperture R < a R_e with weight 2 pi R Sigma(R)
+    U = UL.get(n, 2.0); Mst = U*L; c = cDM(Mp); rt = 10.0
+    for _ in range(30): rt = d*(nfw_M(rt, Mp, c)/(3*host_M(d, h)))**(1/3)
+    x = np.logspace(-3, 3.3, 3000); r = x*Re; rho = (1+x**2)**-2.5
+    Mr = Mst*x**3/(1+x**2)**1.5; gN = G*Mr*Ms/(r*kpc)**2; Md = nfw_M(np.minimum(r, rt), Mp, c)
+    if mode == 'LCDM': g = gN + G*Md*Ms/(r*kpc)**2
+    else:
+        gT = J.g_own(gN); Mph = (gT-gN)*(r*kpc)**2/(G*Ms)
+        f = max(0.0, 1-np.interp(rt, r, Mph)/nfw_M(rt, Mp, c)); g = gT + G*f*Md*Ms/(r*kpc)**2
+    Pp = ctz((rho*g)[::-1], -(r*kpc)[::-1], initial=0)[::-1]
+    R = np.linspace(1e-3, a, 120)*Re; u = np.logspace(-4, 3.3, 2000)*Re
+    rr = np.sqrt(R[:, None]**2 + u[None, :]**2)
+    SP = 2*np.trapezoid(np.interp(rr, r, Pp), u, axis=1); SR = 2*np.trapezoid(np.interp(rr, r, rho), u, axis=1)
+    return np.sqrt(np.trapezoid(R*SP, R)/np.trapezoid(R*SR, R))/1e3
 mg = np.arange(MMIN, 14.0, 0.002); sig = 0.02 + 0.47*np.clip(11.894 - mg, 0, None)
 q = (np.arange(1000) + 0.5)/1000
 out = {}
@@ -35,7 +55,10 @@ for mode, la, sb in (('surv', args[0], args[1]), ('LCDM', args[2], args[3])):
         logMs = np.log10(UL.get(n, 2.0)*L)
         w = 10**(-0.9*mg)*np.exp(-0.5*((logMs - la - ALPHA*(mg - 10))/sig)**2)/sig
         cdf = np.cumsum(w); cdf /= cdf[-1]; ms = np.interp(q, cdf, mg)
-        pr = np.sqrt(np.array([predict(n, h, d, L, Re, 10**m, mode) for m in ms])**2 + sb**2)
+        if n in APG and APG[n] < 100:
+            pr = np.sqrt(np.array([pred_ap_abel(n, h, d, L, Re, 10**m, mode, APG[n]) for m in ms[::10]])**2 + sb**2)
+        else:
+            pr = np.sqrt(np.array([predict(n, h, d, L, Re, 10**m, mode) for m in ms])**2 + sb**2)
         tot += -2*np.log(max(np.mean(np.exp(-0.5*np.array([J.pull(p, s_, em, ep) for p in pr])**2)), 1e-300))
     out[mode] = tot
     print(f"{mode}: -2lnL {tot:.2f} (log A {la}, sigma_b {sb})", flush=True)

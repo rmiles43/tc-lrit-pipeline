@@ -2,7 +2,8 @@
 The same model is applied to TC (P12 survivors) and Lambda-CDM; slope 2.4, population M*/L, main-body photometry.
 
 Components (environment switches):
-  EST = jeans | wolf | ap1 | ap2 | ap3 | apinf   (apN: projected dispersion inside N half-light radii; apinf reproduces jeans)
+  EST = jeans | wolf | ap1 | ap2 | ap3 | apinf | apgal (per-galaxy apertures from env APGAL)
+                         (apN: projected dispersion inside N half-light radii; apinf reproduces jeans)
                         predicted dispersion from the isotropic Jeans equation (as before) or from the mass inside the
                        3D half-light radius r_1/2 = 4/3 R_e, sigma^2 = G M(<r_1/2) / (3 r_1/2) (Wolf et al. 2010), which is
                        insensitive to the velocity anisotropy.
@@ -81,7 +82,16 @@ if EST.startswith('ap'):
             arr = np.array([[pred_ap(n, h, d, L, Re, 10**mm, m) for mm in MG] for n, h, d, L, Re, s_, em, ep in GAL])
             for k, lab in enumerate(('ap1', 'ap2', 'ap3', 'apinf')): T[f'{m}_{lab}'] = arr[:, :, k]
         np.savez(tf, **T); print(f"aperture tables in {time.time()-t0:.0f} s")
-    P = {m: T[f'{m}_{EST}'] for m in ('surv', 'LCDM')}
+    if EST == 'apgal':
+        # per-galaxy apertures APGAL="name:a;name:a" (in R_e); every other galaxy keeps the whole-galaxy value
+        P = {m: T[f'{m}_apinf'].copy() for m in ('surv', 'LCDM')}
+        for item in os.environ.get('APGAL', '').split(';'):
+            if not item: continue
+            nm, a = item.rsplit(':', 1); i = [g[0] for g in GAL].index(nm); n, h, d, L, Re, s_, em, ep = GAL[i]
+            for m in P: P[m][i] = [pred_ap(n, h, d, L, Re, 10**mm, m, apers=(float(a),))[0] for mm in MG]
+            print(f"   aperture: {nm} at {float(a):.2f} R_e")
+    else:
+        P = {m: T[f'{m}_{EST}'] for m in ('surv', 'LCDM')}
 if EST == 'wolf':
     tf = os.path.join(HERE, 'fit_noise_tab_wolf.npz')
     if os.path.exists(tf):

@@ -1,0 +1,18 @@
+   aperture: Fornax at 1000000.00 R_e
+   aperture: Leo I at 1000000.00 R_e
+   aperture: NGC 147 at 1000000.00 R_e
+   aperture: NGC 185 at 1000000.00 R_e
+   aperture: Draco at 1000000.00 R_e
+   aperture: VV 124 at 1000000.00 R_e
+   aperture: Andromeda II at 2.34 R_e
+   aperture: IC 1613 at 1.09 R_e
+   aperture: NGC 6822 at 1.44 R_e
+   aperture: Cassiopeia III at 1.30 R_e
+   aperture: Andromeda VII at 1.59 R_e
+   aperture: Andromeda XXI at 1.59 R_e
+   aperture: Andromeda XXV at 2.01 R_e
+EST=apgal CUT=pace SCAT=elves ROT=1.0 ROTK=0.333 ROTALL=1 EXCL=['IC 1613']: n = 78
+separately: TC sigma_b 0.00 -> 191.31; LCDM sigma_b 0.70 -> 205.50; LCDM - TC = +14.19
+shared sigma_b = 0.000 km/s: TC 191.31 (log A 6.178; Nelder-Mead 191.31), LCDM 205.68 (log A 5.838; Nelder-Mead 205.68); LCDM - TC = +14.36
+   shared sigma_b is one parameter for both; each model has 1 of its own: dAIC = dBIC = +14.36; with P12: dAIC +12.36, dBIC +10.01 (positive favours TC)
+   LCDM - TC at fixed sigma_b: 0.0: +14.4, 0.1: +14.4, 0.5: +13.9, 0.9: +12.7, 1.0: +12.6, 1.1: +12.4, 1.5: +10.2, 1.9: +7.0, 2.0: +6.5

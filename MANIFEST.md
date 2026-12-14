@@ -410,3 +410,5 @@ Wolf tables `fit_noise_tab_wolf.npz` are regenerated on first run.
 | Aperture-limited dispersions (1, 2, 3 R_e and global; isotropic projection) and fits under the adopted rules | `paper4/satellites/fit_noise.py` (EST=ap1/ap2/ap3/apinf), `fit_shared.py` | `fit_shared_ap*.out` (apinf reproduces jeans exactly) |
 | Kirby comparison with population mass-to-light ratios | `paper4/satellites/kirby_pop.py` | `kirby_pop.out` |
 | Milky Way walls with V = 0.971 and 0.979 v_f (two seeds; fit) | `paper4/mw/walls_v097.py` | `walls_v097.out` |
+| Per-galaxy apertures (Fornax, Leo I, NGC 147/185, Draco, VV 124 whole; And II 2.34 R_e; DEIMOS single-mask 5.15' for IC 1613, NGC 6822, Cas III, And VII, XXI, XXV); upper bound; without IC 1613 | `fit_noise.py` (EST=apgal, APGAL), `fit_shared.py`; ranking `ap_rank.py` | `fit_shared_apgal*.out`, `ap_rank.out` |
+| Independent check: Abel projection over the aperture, direct halo sampling | `fit_noise_check.py` (APGAL) | `fit_noise_check_apgal.out` |

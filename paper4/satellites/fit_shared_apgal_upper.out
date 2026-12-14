@@ -1,0 +1,6 @@
+   aperture: Andromeda II at 2.34 R_e
+EST=apgal CUT=pace SCAT=elves ROT=1.0 ROTK=0.333 ROTALL=1 EXCL=[]: n = 79
+separately: TC sigma_b 0.00 -> 209.83; LCDM sigma_b 0.80 -> 205.92; LCDM - TC = -3.91
+shared sigma_b = 0.000 km/s: TC 209.83 (log A 6.207; Nelder-Mead 209.83), LCDM 206.19 (log A 5.895; Nelder-Mead 206.19); LCDM - TC = -3.65
+   shared sigma_b is one parameter for both; each model has 1 of its own: dAIC = dBIC = -3.65; with P12: dAIC -5.65, dBIC -8.02 (positive favours TC)
+   LCDM - TC at fixed sigma_b: 0.0: -3.6, 0.1: -3.7, 0.5: -4.2, 0.9: -5.5, 1.0: -5.7, 1.1: -6.0, 1.5: -8.5, 1.9: -12.2, 2.0: -12.7
