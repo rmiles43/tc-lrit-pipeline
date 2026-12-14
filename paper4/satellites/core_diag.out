@@ -1,0 +1,38 @@
+
+CORE=cnfw (shared sigma_b 0.00, LCDM log A 5.757; cuspy: sigma_b 0.00, log A 5.892)
+  satellites: LCDM cuspy 173.9 -> cored 174.5; TC 166.5 -> 166.5
+  isolated: LCDM cuspy 37.1 -> cored 47.9; TC 51.1 -> 51.1
+  isolated dwarfs, LCDM cuspy -> cored (TC):
+    NGC 6822        14.26 ->  24.43   (TC   9.07)
+    IC 1613          5.24 ->   5.19   (TC  26.19)
+    VV 124           2.17 ->   1.86   (TC   0.31)
+    Pegasus dIrr     2.55 ->   2.72   (TC   3.64)
+    Leo A            1.22 ->   1.07   (TC   0.53)
+    Cetus            3.66 ->   3.84   (TC   1.05)
+    Aquarius         1.27 ->   1.24   (TC   2.02)
+    Phoenix          2.60 ->   2.90   (TC   3.32)
+    Leo T            0.97 ->   1.36   (TC   1.53)
+    Tucana           1.18 ->   1.28   (TC   0.81)
+    Eridanus II      1.44 ->   1.44   (TC   1.95)
+    And XXVIII       0.51 ->   0.55   (TC   0.64)
+  largest satellite changes: NGC 185 13.5->12.2, Draco 5.6->5.3, Fornax 7.9->8.2, Andromeda VII 3.6->3.9, Cassiopeia III 5.5->5.7, Andromeda II 4.2->4.4
+  totals: LCDM 210.98 -> 222.38; TC 217.55 -> 217.55; LCDM - TC +4.83
+
+CORE=dc14 (shared sigma_b 0.72, LCDM log A 5.757; cuspy: sigma_b 0.00, log A 5.892)
+  satellites: LCDM cuspy 173.9 -> cored 198.6; TC 166.5 -> 167.2
+  isolated: LCDM cuspy 37.1 -> cored 52.7; TC 51.1 -> 51.2
+  isolated dwarfs, LCDM cuspy -> cored (TC):
+    NGC 6822        14.26 ->  29.13   (TC   9.26)
+    IC 1613          5.24 ->   4.10   (TC  26.28)
+    VV 124           2.17 ->   1.33   (TC   0.32)
+    Pegasus dIrr     2.55 ->   3.97   (TC   3.69)
+    Leo A            1.22 ->   0.77   (TC   0.51)
+    Cetus            3.66 ->   1.91   (TC   1.00)
+    Aquarius         1.27 ->   1.51   (TC   1.98)
+    Phoenix          2.60 ->   4.36   (TC   3.33)
+    Leo T            0.97 ->   1.63   (TC   1.52)
+    Tucana           1.18 ->   1.32   (TC   0.76)
+    Eridanus II      1.44 ->   1.94   (TC   1.93)
+    And XXVIII       0.51 ->   0.72   (TC   0.62)
+  largest satellite changes: NGC 185 13.5->36.1, NGC 147 1.8->6.8, Fornax 7.9->3.5, Hercules 9.7->6.8, Andromeda VI 2.0->4.4, Leo II 3.2->5.4
+  totals: LCDM 210.98 -> 251.31; TC 217.55 -> 218.38; LCDM - TC +32.92

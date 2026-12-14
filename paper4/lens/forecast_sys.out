@@ -1,0 +1,21 @@
+two-halo DeltaSigma (b=1) at z=0.02, R = [ 100  300 1000 2000] kpc: Hankel [0.059 0.116 0.213 0.279] | direct projection [0.051 0.114 0.213 0.278] Msun/pc^2
+Tinker 2010 bias: M200c = 2e13 -> 1.26; 5e12 -> 0.97; 5e13 -> 1.58
+smooth LCDM 2e13 at z=0.02, bins 1,5,9,12: bin-averaged [113.69  58.79  14.87   3.56], model.dsig at bin centres [114.32  59.61  15.16   3.64]
+one-halo at 1-2 Mpc vs two-halo x b: [5.901 3.564] vs [0.288 0.33 ]
+mass conservation: M_p(<20 Mpc) / M(<20 Mpc) = 0.9999
+TC wall profile z=0.0235, f_b=0.005, 3D grid 1500: old projection [ 22.5  22.5  16.5   9.9 -12.4  36.3  28. ] | bin-averaged shells [23.9 20.3 15.8  8.5 -8.6 42.  30.6]
+TC wall profile z=0.0235, f_b=0.005, 3D grid 6000: old projection [ 40.   32.8 -12.1  28.6  -9.1  32.   25.8] | bin-averaged shells [23.8 20.3 15.8  8.5 -8.2 42.  30.6]
+Sigma_crit z_l=0.01 median z_s 0.7: single plane 38512, n(z)-averaged 38658 Msun/pc^2 (ratio 1.004); photo-z shift 0.02 -> 0.10% in DeltaSigma; peculiar velocity 300 km/s -> 10% in D_l
+Sigma_crit z_l=0.01 median z_s 0.9: single plane 38392, n(z)-averaged 38505 Msun/pc^2 (ratio 1.003); photo-z shift 0.002 -> 0.01% in DeltaSigma; peculiar velocity 300 km/s -> 10% in D_l
+Sigma_crit z_l=0.02 median z_s 0.7: single plane 19838, n(z)-averaged 19991 Msun/pc^2 (ratio 1.008); photo-z shift 0.02 -> 0.19% in DeltaSigma; peculiar velocity 300 km/s -> 5% in D_l
+Sigma_crit z_l=0.02 median z_s 0.9: single plane 19713, n(z)-averaged 19830 Msun/pc^2 (ratio 1.006); photo-z shift 0.002 -> 0.01% in DeltaSigma; peculiar velocity 300 km/s -> 5% in D_l
+Sigma_crit z_l=0.035 median z_s 0.7: single plane 11857, n(z)-averaged 12021 Msun/pc^2 (ratio 1.014); photo-z shift 0.02 -> 0.34% in DeltaSigma; peculiar velocity 300 km/s -> 3% in D_l
+Sigma_crit z_l=0.035 median z_s 0.9: single plane 11724, n(z)-averaged 11848 Msun/pc^2 (ratio 1.011); photo-z shift 0.002 -> 0.02% in DeltaSigma; peculiar velocity 300 km/s -> 3% in D_l
+current  f_b=0.035: no systematics (bin-averaged projection) vs LCDM 2.20 sigma, vs MOND 3.24 sigma
+current  N=147 f_b=0.035: no systematics 2.2 sigma | with systematics (priors) 1.7 sigma [LCDM best logM 13.25, f_mis 0.28, s_off 84, A_2h 1.00, m -0.000] | miscentring free 1.4 sigma [f_mis 0.58, s_off 77] | Monte Carlo (linearised): priors median 1.5 sigma (mean dchi2 2.0); free 0.8 sigma (mean 0.8)
+current  f_b=0.005: no systematics (bin-averaged projection) vs LCDM 3.05 sigma, vs MOND 4.89 sigma
+current  N=147 f_b=0.005: no systematics 3.1 sigma | with systematics (priors) 2.4 sigma [LCDM best logM 13.20, f_mis 0.29, s_off 84, A_2h 1.00, m -0.000] | miscentring free 1.9 sigma [f_mis 0.73, s_off 78] | Monte Carlo (linearised): priors median 2.3 sigma (mean dchi2 4.9); free 1.4 sigma (mean 2.6)
+Stage IV f_b=0.035: no systematics (bin-averaged projection) vs LCDM 4.66 sigma, vs MOND 6.36 sigma
+Stage IV N=221 f_b=0.035: no systematics 4.7 sigma | with systematics (priors) 3.5 sigma [LCDM best logM 13.25, f_mis 0.35, s_off 85, A_2h 1.00, m -0.000] | miscentring free 2.9 sigma [f_mis 0.57, s_off 74]
+Stage IV f_b=0.005: no systematics (bin-averaged projection) vs LCDM 6.41 sigma, vs MOND 9.09 sigma
+Stage IV N=221 f_b=0.005: no systematics 6.4 sigma | with systematics (priors) 4.8 sigma [LCDM best logM 13.25, f_mis 0.40, s_off 95, A_2h 1.00, m -0.000] | miscentring free 4.1 sigma [f_mis 0.72, s_off 74]

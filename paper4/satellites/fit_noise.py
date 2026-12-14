@@ -45,7 +45,7 @@ def pred_wolf(n, h, d, L, Re, Mp, mode):
     rt = 10.0
     for _ in range(30): rt = d*(nfw_M(rt, Mp, c)/(3*host_M(d, h)))**(1/3)
     r = np.logspace(-3, 3, 4000)*Re; x = r/Re
-    Mr = Mst*x**3/(1+x**2)**1.5; gN = G*Mr*Ms/(r*kpc)**2; Md = nfw_M(np.minimum(r, rt), Mp, c)
+    Mr = Mst*x**3/(1+x**2)**1.5; gN = G*Mr*Ms/(r*kpc)**2; Md = nfw_M(np.minimum(r, rt), Mp, c)*core_factor(np.minimum(r, rt), Mp, c, Mst, Re, n, mode)
     if mode == 'LCDM': g = gN + G*Md*Ms/(r*kpc)**2
     else:
         gT = J.g_own(gN); Mph = (gT-gN)*(r*kpc)**2/(G*Ms)
@@ -60,7 +60,7 @@ def pred_ap(n, h, d, L, Re, Mp, mode, apers=(1.0, 2.0, 3.0, 1e6)):
     rt = 10.0
     for _ in range(30): rt = d*(nfw_M(rt, Mp, c)/(3*host_M(d, h)))**(1/3)
     x = np.logspace(-3, 3, 4000); r = x*Re; rho = (1+x**2)**-2.5
-    Mr = Mst*x**3/(1+x**2)**1.5; gN = G*Mr*Ms/(r*kpc)**2; Md = nfw_M(np.minimum(r, rt), Mp, c)
+    Mr = Mst*x**3/(1+x**2)**1.5; gN = G*Mr*Ms/(r*kpc)**2; Md = nfw_M(np.minimum(r, rt), Mp, c)*core_factor(np.minimum(r, rt), Mp, c, Mst, Re, n, mode)
     if mode == 'LCDM': g = gN + G*Md*Ms/(r*kpc)**2
     else:
         gT = J.g_own(gN); Mph = (gT-gN)*(r*kpc)**2/(G*Ms)
@@ -72,10 +72,19 @@ def pred_ap(n, h, d, L, Re, Mp, mode, apers=(1.0, 2.0, 3.0, 1e6)):
         out.append(np.sqrt(np.trapezoid(Pp*r**2*w, r)/np.trapezoid(rho*r**2*w, r))/1e3)
     return out
 from scipy.integrate import cumulative_trapezoid as ctz
+sys.path.insert(0, HERE); from cores import core_factor, CORE, CORETC
 if EST.startswith('ap'):
-    tf = os.path.join(HERE, 'fit_noise_tab_ap.npz')
+    tf = os.path.join(HERE, 'fit_noise_tab_ap.npz' if CORE == 'none' else f'fit_noise_tab_ap_{CORE}{"_tc" if CORETC else ""}.npz')
     if os.path.exists(tf):
         T = np.load(tf)
+    elif CORE != 'none':
+        # cores change only the dwarfs' inner profile: tabulate where the halo-mass weights live (log M = 7.9-12.6)
+        # and keep the cuspy values outside, where every weight is negligible
+        t0 = time.time(); T = dict(np.load(os.path.join(HERE, 'fit_noise_tab_ap.npz'))); sel = np.where((MG >= 7.9) & (MG <= 12.6))[0]
+        for m in (('surv', 'LCDM') if CORETC else ('LCDM',)):
+            arr = np.array([[pred_ap(n, h, d, L, Re, 10**MG[j], m) for j in sel] for n, h, d, L, Re, s_, em, ep in GAL])
+            for k, lab in enumerate(('ap1', 'ap2', 'ap3', 'apinf')): T[f'{m}_{lab}'][:, sel] = arr[:, :, k]
+        np.savez(tf, **T); print(f"cored aperture tables ({CORE}) in {time.time()-t0:.0f} s")
     else:
         t0 = time.time(); T = {}
         for m in ('surv', 'LCDM'):
@@ -92,6 +101,7 @@ if EST.startswith('ap'):
             print(f"   aperture: {nm} at {float(a):.2f} R_e")
     else:
         P = {m: T[f'{m}_{EST}'] for m in ('surv', 'LCDM')}
+    if CORE != 'none': print(f"   cores: CORE={CORE} CORETC={CORETC}")
 if EST == 'wolf':
     tf = os.path.join(HERE, 'fit_noise_tab_wolf.npz')
     if os.path.exists(tf):

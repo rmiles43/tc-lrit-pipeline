@@ -1,0 +1,4 @@
+current  N=147 f_b=0.035: vs LCDM shape only 2.3; with LSS 2.1-2.2; vs MOND 2.9-3.2; R<=700 kpc 2.2
+current  N=147 f_b=0.005: vs LCDM shape only 3.3; with LSS 2.8-3.1; vs MOND 4.4-4.9; R<=700 kpc 3.0
+Stage IV N=221 f_b=0.035: vs LCDM shape only 6.0; with LSS 3.8-4.7; vs MOND 5.0-6.4; R<=700 kpc 4.6
+Stage IV N=221 f_b=0.005: vs LCDM shape only 8.3; with LSS 5.3-6.4; vs MOND 7.1-9.1; R<=700 kpc 6.4

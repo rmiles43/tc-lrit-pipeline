@@ -1,0 +1,31 @@
+STRIP=NONE PERI=1.0 STRIPTC=1
+corrected sample: 70 satellites; NGC 147/185 main body mc
+   aperture: Fornax at 1000000.00 R_e
+   aperture: Leo I at 1000000.00 R_e
+   aperture: NGC 147 at 1000000.00 R_e
+   aperture: NGC 185 at 1000000.00 R_e
+   aperture: Draco at 1000000.00 R_e
+   aperture: VV 124 at 1000000.00 R_e
+   aperture: Andromeda II at 2.34 R_e
+   aperture: IC 1613 at 1.09 R_e
+   aperture: NGC 6822 at 1.44 R_e
+   aperture: Cassiopeia III at 1.30 R_e
+   aperture: Andromeda VII at 1.59 R_e
+   aperture: Andromeda XXI at 1.59 R_e
+   aperture: Andromeda XXV at 2.01 R_e
+   cores: CORE=dc14 CORETC=0
+   rotation: Canes Venatici II sigma 5.3 -> 6.08 (-1.00/+1.21)
+   rotation: Draco sigma 9.6 -> 9.67 (-0.26/+0.27)
+   rotation: Andromeda II sigma 7.8 -> 10.22 (-0.98/+0.97)
+   rotation: Andromeda VII sigma 13.0 -> 13.47 (-1.04/+1.04)
+   rotation: NGC 147 sigma 16.0 -> 18.79 (-1.03/+1.01)
+   rotation: NGC 185 sigma 24.0 -> 24.77 (-1.03/+1.05)
+   rotation: NGC 6822 sigma 23.2 -> 23.82 (-1.25/+1.22)
+   rotation: IC 1613 sigma 10.8 -> 11.18 (-1.31/+1.13)
+   rotation: Pegasus dIrr sigma 12.3 -> 15.47 (-1.17/+1.31)
+   rotation: Leo A sigma 6.7 -> 9.20 (-2.11/+2.29)
+EST=apgal CUT=pace SCAT=elves ROT=1.0 ROTK=0.333 ROTALL=1 EXCL=['IC 1613']: n = 78
+separately: TC sigma_b 0.00 -> 191.31; LCDM sigma_b 1.50 -> 245.43; LCDM - TC = +54.12
+shared sigma_b = 0.785 km/s: TC 192.24 (log A 6.211; Nelder-Mead 192.24), LCDM 247.01 (log A 5.750; Nelder-Mead 247.01); LCDM - TC = +54.77
+   shared sigma_b is one parameter for both; each model has 1 of its own: dAIC = dBIC = +54.77; with P12: dAIC +52.77, dBIC +50.41 (positive favours TC)
+   LCDM - TC at fixed sigma_b: 0.0: +57.1, 0.1: +57.1, 0.5: +56.2, 0.9: +53.7, 1.0: +53.3, 1.1: +52.9, 1.5: +48.3, 1.9: +41.8, 2.0: +40.9
