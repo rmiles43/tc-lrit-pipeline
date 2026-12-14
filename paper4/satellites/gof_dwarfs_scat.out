@@ -1,0 +1,4 @@
+TC   (log A 6.904, sigma_b 1.81, intrinsic scatter 0.186): T_obs = 181.07 for 79 galaxies; predictive mean 185.9, 95% range 162.2-213.1; p = 6.3e-01 (Monte Carlo, 40000; 25044 exceed) | 6.0e-01 (exact); PIT KS p = 0.34; galaxies outside the central 98%: none
+     most discrepant: Hercules (u = 0.010), Andromeda XXVII (u = 0.979), IC 1613 (u = 0.038), Tucana V (u = 0.045), Eridanus IV (u = 0.951)
+LCDM (log A 6.596, sigma_b 1.81, intrinsic scatter 0.186): T_obs = 186.78 for 79 galaxies; predictive mean 191.3, 95% range 168.8-217.5; p = 6.3e-01 (Monte Carlo, 40000; 25013 exceed) | 6.0e-01 (exact); PIT KS p = 0.54; galaxies outside the central 98%: Hercules
+     most discrepant: Hercules (u = 0.010), Andromeda XXVII (u = 0.977), NGC 6822 (u = 0.977), Andromeda XXV (u = 0.025), NGC 185 (u = 0.960)

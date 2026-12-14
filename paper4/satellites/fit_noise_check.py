@@ -19,6 +19,7 @@ WROT = {'NGC 6822': (9.38, 2.77, 3.46, 3.30), 'IC 1613': (4.99, 3.96, 6.57, 1.46
         'Canes Venatici II': (5.21, 1.83, 1.91, 1.64), 'Draco': (2.62, 0.90, 0.86, 1.99), 'Andromeda II': (11.43, 1.31, 1.33, 70.13),
         'Andromeda VII': (6.11, 2.65, 2.59, 1.25), 'NGC 147': (17.05, 1.81, 1.91, 77.56), 'NGC 185': (10.62, 2.87, 2.48, 12.99)}
 ROTALL = int(os.environ.get('ROTALL', '0')); ISO = set(g[0] for g in FLD)
+FSC = float(os.environ.get('FSC', '0'))   # intrinsic scatter about the prediction
 def obs(n, s_, em, ep):
     if ROT > 0 and n in WROT and WROT[n][3] > ROT and (ROTALL or n in ISO):
         v, vp, vm, _ = WROT[n]; se = np.sqrt(s_**2 + ROTK*v**2)
@@ -63,7 +64,12 @@ for mode, la, sb in (('surv', args[0], args[1]), ('LCDM', args[2], args[3])):
             pr = np.sqrt(np.array([pred_ap_abel(n, h, d, L, Re, 10**m, mode, APG[n]) for m in ms[::10]])**2 + sb**2)
         else:
             pr = np.sqrt(np.array([predict(n, h, d, L, Re, 10**m, mode) for m in ms])**2 + sb**2)
-        tot += -2*np.log(max(np.mean(np.exp(-0.5*np.array([J.pull(p, s_, em, ep) for p in pr])**2)), 1e-300))
+        if FSC > 0:     # intrinsic scatter f about the prediction (SCATINT=pred), Gaussian normalisation included
+            emp = np.sqrt(em**2 + (FSC*pr)**2); epp = np.sqrt(ep**2 + (FSC*pr)**2)
+            pl = np.array([J.pull(p, s_, a_m, a_p) for p, a_m, a_p in zip(pr, emp, epp)])
+            tot += -2*np.log(max(np.mean(np.exp(-0.5*pl**2)*np.sqrt(em*ep)/np.sqrt(emp*epp)), 1e-300))
+        else:
+            tot += -2*np.log(max(np.mean(np.exp(-0.5*np.array([J.pull(p, s_, em, ep) for p in pr])**2)), 1e-300))
     out[mode] = tot
     print(f"{mode}: -2lnL {tot:.2f} (log A {la}, sigma_b {sb})", flush=True)
 print(f"LCDM - TC = {out['LCDM'] - out['surv']:+.2f}")

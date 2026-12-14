@@ -150,8 +150,13 @@ def weights(logA, sg):
     if SCAT == 'elves': w = w * (MG >= MMIN)[None, :]
     return w / np.trapezoid(w, MG, axis=1)[:, None]
 FL = [0.0]
+SCATINT = os.environ.get('SCATINT', 'obs')   # intrinsic scatter FL[0]: 'obs' = fractional floor on the observed dispersion,
+                                             # 'pred' = fractional scatter about the predicted dispersion (generative)
 def lk_table(mode, sb):
     po = np.sqrt(P[mode]**2 + sb**2); f = FL[0]
+    if SCATINT == 'pred':
+        em = np.sqrt(EM[:, None]**2 + (f*po)**2); ep = np.sqrt(EP[:, None]**2 + (f*po)**2)
+        return np.exp(-0.5*((po - S[:, None])/np.where(po > S[:, None], ep, em))**2) * np.sqrt(EM*EP)[:, None]/np.sqrt(em*ep)
     em = np.sqrt(EM**2 + (f*S)**2); ep = np.sqrt(EP**2 + (f*S)**2)
     return np.exp(-0.5*((po - S[:, None])/np.where(po > S[:, None], ep[:, None], em[:, None]))**2) * (np.sqrt(EM*EP)/np.sqrt(em*ep))[:, None]
 def m2lnL_each(mode, logA, sg, sb, method='trap'):

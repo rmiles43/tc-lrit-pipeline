@@ -10,7 +10,7 @@ Method B: estimator and halo profile are treated as discrete nuisances of each m
   so their Deltas are prior-averaged. Both are repeated with equal priors."""
 import json, os, itertools, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-R = json.load(open(os.path.join(HERE, 'syst_marg_runs.json')))
+R = json.load(open(os.path.join(HERE, os.environ.get('MARG_FILE', 'syst_marg_runs.json'))))
 EST = ('aperture', 'whole', 'wolf'); CORE = ('none', 'cnfw', 'dc14'); K = ('0.3333333', '0.5'); THR = ('1', '3')
 PRI = dict(est=dict(aperture=0.5, whole=0.3, wolf=0.2), core=dict(none=0.4, cnfw=0.4, dc14=0.2),
            k={'0.3333333': 0.5, '0.5': 0.5}, thr={'1': 0.7, '3': 0.3})
@@ -37,7 +37,7 @@ def summary(pri, lab):
     return d, w
 if __name__ == "__main__":
     d, w = summary(PRI, 'Stated priors'); summary(EQ, 'Equal priors ')
-    ad = R['aperture|none|0.3333333|1']; print(f"adopted row reproduced: TC {ad['TC']:.2f}, LCDM {ad['L']:.2f}, Delta {ad['L'] - ad['TC']:+.2f} (paper: -6.57)")
+    ad = R['aperture|none|0.3333333|1']; print(f"adopted row: TC {ad['TC']:.2f}, LCDM {ad['L']:.2f}, Delta {ad['L'] - ad['TC']:+.2f}" + (f", shared intrinsic scatter {ad['f']:.3f}" if 'f' in ad else ''))
     print("\nAll 36 combinations, Delta (positive favours TC):")
     for e in EST:
         for c in CORE:
