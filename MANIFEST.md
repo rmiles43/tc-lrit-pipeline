@@ -386,4 +386,5 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
 | Scatter sigma fitted with A, both models; profiles; exact-quadrature fixed-sigma rows; checks (A) 7-node Hermite, (C) Simpson 4x, (D) 2000 direct quantiles | `paper4/satellites/fit_scatter.py` (`STRIP=NONE PERI=1.0`) | `fit_scatter_NONE_1.0.out` |
 | Same, stripped subhalos (P08, EN21; pericentre 1.0, 0.5) | `paper4/satellites/fit_scatter_runs.sh` | `fit_scatter_{P08,EN21}_{1.0,0.5}.out` |
 | Sensitivity: scatter plus fractional error floor | `paper4/satellites/fit_scatter_floor.py` | `fit_scatter_floor_*.out` |
+| Fixed-sigma rows with the faint isolated subtotal; Harris NGC 147 variant (`CORR=harris`) | `paper4/satellites/fit_scatter_faint.py` | `fit_scatter_faint.out` |
 Tables `fit_scatter_tab_*.npz` are regenerated on first run (about 1.5 min each).

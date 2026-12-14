@@ -1,0 +1,14 @@
+STRIP=NONE PERI=1.0 CORR=mc; A on the 13-point grid as in lcdm_strip.py
+  0.0: TC 653 + 118.4 = 771.2 (Simpson 771.2), faint 44.8 | LCDM 817 + 96.4 = 913.7 (Simpson 913.7), faint 17.9
+  0.3: TC 338 + 84.4 = 422.8 (Simpson 422.8), faint 16.7 | LCDM 428 + 77.2 = 505.2 (Simpson 505.2), faint 13.0
+  0.6: TC 236 + 71.2 = 307.4 (Simpson 307.4), faint 11.0 | LCDM 274 + 51.2 = 325.5 (Simpson 325.5), faint 7.9
+  1.0: TC 204 + 55.1 = 258.6 (Simpson 258.6), faint 7.8 | LCDM 209 + 35.5 = 244.0 (Simpson 244.0), faint 7.2
+  fitted TC: -2lnL 244.77 at logA 5.830, sigma 1.663; Simpson 244.77
+  fitted LCDM: -2lnL 211.22 at logA 5.094, sigma 1.867; Simpson 211.22
+STRIP=NONE PERI=1.0 CORR=harris; A on the 13-point grid as in lcdm_strip.py
+  0.0: TC 710 + 118.4 = 828.2 (Simpson 828.2), faint 44.8 | LCDM 829 + 96.4 = 925.7 (Simpson 925.7), faint 17.9
+  0.3: TC 395 + 84.4 = 479.4 (Simpson 479.4), faint 16.7 | LCDM 440 + 77.2 = 517.3 (Simpson 517.3), faint 13.0
+  0.6: TC 293 + 71.2 = 364.1 (Simpson 364.1), faint 11.0 | LCDM 285 + 51.2 = 336.1 (Simpson 336.1), faint 7.9
+  1.0: TC 260 + 55.1 = 315.4 (Simpson 315.4), faint 7.8 | LCDM 215 + 35.5 = 250.6 (Simpson 250.6), faint 7.2
+  fitted TC: -2lnL 301.62 at logA 5.837, sigma 1.660; Simpson 301.63
+  fitted LCDM: -2lnL 213.94 at logA 4.904, sigma 1.939; Simpson 213.94

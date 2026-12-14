@@ -31,7 +31,7 @@ ALPHA = 2.4
 MG = np.round(np.arange(3.0, 16.0001, 0.01), 4)
 
 # ---- stage 1: tables of predicted dispersion against log halo mass
-tag = f"{STRIPv}_{PERIv}"
+tag = f"{STRIPv}_{PERIv}" + ('_' + os.environ['CORR'] if os.environ.get('CORR', 'mc') != 'mc' else '')
 tab_file = os.path.join(HERE, f'fit_scatter_tab_{tag}.npz')
 if os.path.exists(tab_file):
     T = np.load(tab_file); P = {'surv': T['surv'], 'LCDM': T['LCDM']}
