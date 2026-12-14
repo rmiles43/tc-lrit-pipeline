@@ -1,0 +1,9 @@
+corrected sample: 70 satellites; NGC 147/185 main body mc
+r = 60 arcsec = 0.471 kpc; M* = 5.46e+05 Msun
+gas/stars 1, R_e 0.15: M_b(<r) 9.44e+05 | TC (A) baryons only  10.4, with survivors  10.4 (10.4-10.4); (B) deep-MOND bound  10.6 | LCDM  14.0 (10.9-17.7) km/s
+gas/stars 1, R_e 0.25: M_b(<r) 7.52e+05 | TC (A) baryons only   9.8, with survivors   9.8 (9.8-9.8); (B) deep-MOND bound  10.6 | LCDM  14.0 (10.8-17.7) km/s
+gas/stars 1, R_e 0.34: M_b(<r) 5.82e+05 | TC (A) baryons only   9.2, with survivors   9.2 (9.2-9.2); (B) deep-MOND bound  10.6 | LCDM  13.9 (10.8-17.7) km/s
+gas/stars 2, R_e 0.15: M_b(<r) 1.42e+06 | TC (A) baryons only  11.6, with survivors  11.6 (11.6-11.6); (B) deep-MOND bound  11.7 | LCDM  14.2 (11.1-17.9) km/s
+gas/stars 2, R_e 0.25: M_b(<r) 1.13e+06 | TC (A) baryons only  10.9, with survivors  10.9 (10.9-10.9); (B) deep-MOND bound  11.7 | LCDM  14.1 (11.0-17.8) km/s
+gas/stars 2, R_e 0.34: M_b(<r) 8.73e+05 | TC (A) baryons only  10.2, with survivors  10.2 (10.2-10.2); (B) deep-MOND bound  11.7 | LCDM  14.0 (10.9-17.7) km/s
+observed: V_c = 15 +- 5 km/s (Bernstein-Cooper et al. 2014)

@@ -1,0 +1,21 @@
+corrected sample: 70 satellites; NGC 147/185 main body mc
+FIT=scat: sigma_b = 1.811 km/s, intrinsic scatter 0.186; Delta = summed Delta(-2 ln L) between the models for N galaxies of one template
+template          truth   eps | 2KL/gal (A)  mean (B) | N (A, mean) N (B, 50%) N (B, 84%)
+Tucana B          TC     0.05 |        1.11      1.11 |           9          8         16
+Tucana B          LCDM   0.05 |        1.00      1.00 |          10          9         16
+Tucana B          TC     0.10 |        0.94      0.96 |          10         10         18
+Tucana B          LCDM   0.10 |        0.88      0.89 |          11         10         19
+Tucana B          TC     0.20 |        0.61      0.60 |          15         15         29
+Tucana B          LCDM   0.20 |        0.62      0.63 |          15         15         28
+Pegasus W         TC     0.05 |        0.05      0.06 |         178        149        276
+Pegasus W         LCDM   0.05 |        0.05      0.05 |         197        192        359
+Pegasus W         TC     0.10 |        0.04      0.04 |         224        221       >400
+Pegasus W         LCDM   0.10 |        0.04      0.04 |         243        226       >400
+Pegasus W         TC     0.20 |        0.02      0.02 |         421       >400       >400
+Pegasus W         LCDM   0.20 |        0.02      0.02 |         435       >400       >400
+Leo P (R_e 0.25)  TC     0.05 |        1.76      1.78 |           6          5          9
+Leo P (R_e 0.25)  LCDM   0.05 |        2.25      2.26 |           5          4          8
+Leo P (R_e 0.25)  TC     0.10 |        1.58      1.58 |           6          6         10
+Leo P (R_e 0.25)  LCDM   0.10 |        2.08      2.06 |           5          5          9
+Leo P (R_e 0.25)  TC     0.20 |        1.15      1.13 |           8          8         14
+Leo P (R_e 0.25)  LCDM   0.20 |        1.62      1.64 |           6          6         12

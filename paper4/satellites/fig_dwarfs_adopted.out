@@ -1,5 +1,18 @@
 STRIP=NONE PERI=1.0 STRIPTC=1
 corrected sample: 70 satellites; NGC 147/185 main body mc
+   aperture: Fornax at 1000000.00 R_e
+   aperture: Leo I at 1000000.00 R_e
+   aperture: NGC 147 at 1000000.00 R_e
+   aperture: NGC 185 at 1000000.00 R_e
+   aperture: Draco at 1000000.00 R_e
+   aperture: VV 124 at 1000000.00 R_e
+   aperture: Andromeda II at 2.34 R_e
+   aperture: IC 1613 at 1.09 R_e
+   aperture: NGC 6822 at 1.44 R_e
+   aperture: Cassiopeia III at 1.30 R_e
+   aperture: Andromeda VII at 1.59 R_e
+   aperture: Andromeda XXI at 1.59 R_e
+   aperture: Andromeda XXV at 2.01 R_e
    rotation: Canes Venatici II sigma 5.3 -> 6.08 (-1.00/+1.21)
    rotation: Draco sigma 9.6 -> 9.67 (-0.26/+0.27)
    rotation: Andromeda II sigma 7.8 -> 10.22 (-0.98/+0.97)
@@ -11,6 +24,6 @@ corrected sample: 70 satellites; NGC 147/185 main body mc
    rotation: Pegasus dIrr sigma 12.3 -> 15.47 (-1.17/+1.31)
    rotation: Leo A sigma 6.7 -> 9.20 (-2.11/+2.29)
 check: direct-quantile medians agree with the table medians to 0.5% (worst of 2 x 14 galaxies)
-surv: median pred/obs satellites 1.01, isolated 0.82
-LCDM: median pred/obs satellites 1.02, isolated 1.13
+surv: median pred/obs satellites 0.98, isolated 0.83
+LCDM: median pred/obs satellites 1.00, isolated 1.00
 saved fig_dwarfs_adopted.npz

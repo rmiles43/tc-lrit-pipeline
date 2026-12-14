@@ -19,12 +19,13 @@ def samples(n, L, Re, U, h, d):
     sT = np.array([predict(n, h, d, L, Re, Mp, 'surv') for Mp in masses(L, U, laT, None)])
     sL = np.array([predict(n, h, d, L, Re, Mp, 'LCDM') for Mp in masses(L, U, laL, None)])
     return sT, sL
-SB = 0.9
+SB = SBF if FIT == 'scat' else 0.9
+FINT = SCATF          # intrinsic scatter, in quadrature with the measurement error eps
 def dens(x, s, eps):          # p(sigma_obs = x | model samples s)
-    mu = np.sqrt(s**2 + SB**2)[None, :]; sd = eps*mu
+    mu = np.sqrt(s**2 + SB**2)[None, :]; sd = np.sqrt(eps**2 + FINT**2)*mu
     return np.mean(np.exp(-0.5*((x[:, None] - mu)/sd)**2)/(np.sqrt(2*np.pi)*sd), axis=1)
 TEMPL = [t for t in NEW if t[0] in ('Tucana B', 'Pegasus W', 'Leo P (R_e 0.25)')]
-print(f"sigma_b = {SB} km/s; Delta = summed Delta(-2 ln L) between the models for N galaxies of one template")
+print(f"FIT={FIT}: sigma_b = {SB} km/s, intrinsic scatter {FINT}; Delta = summed Delta(-2 ln L) between the models for N galaxies of one template")
 print(f"{'template':17s} {'truth':5s} {'eps':>5s} | {'2KL/gal (A)':>11s} {'mean (B)':>9s} | {'N (A, mean)':>11s} {'N (B, 50%)':>10s} {'N (B, 84%)':>10s}")
 for n, L, Re, U, h, d in TEMPL:
     sT, sL = samples(n, L, Re, U, h, d)
@@ -35,7 +36,7 @@ for n, L, Re, U, h, d in TEMPL:
             m = pa > 1e-300
             kl2 = 2*np.trapezoid(pa[m]*np.log(pa[m]/np.maximum(pb[m], 1e-300)), x[m])
             # Monte Carlo: draw truth galaxies, observe, score
-            st = rng.choice(sa, 20000); obs = np.sqrt(st**2 + SB**2)*(1 + eps*rng.standard_normal(20000))
+            st = rng.choice(sa, 20000); obs = np.sqrt(st**2 + SB**2)*(1 + np.sqrt(eps**2 + FINT**2)*rng.standard_normal(20000))
             obs = np.clip(obs, 0.31, 24.9)
             la_, lb_ = np.log(np.maximum(np.interp(obs, x, pa), 1e-300)), np.log(np.maximum(np.interp(obs, x, pb), 1e-300))
             dper = 2*(la_ - lb_)

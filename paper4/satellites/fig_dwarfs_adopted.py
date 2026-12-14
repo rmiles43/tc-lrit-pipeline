@@ -1,17 +1,22 @@
-"""TC-LRIT II Figure 4 data at the adopted model (fit_noise.py: ELVES scatter at slope 2.39, binaries, Pace et al. tidal cut,
-rotation of every dwarf with ln B_rot > 1, k = 1/3, one binary dispersion shared by both models). For every galaxy and model: the median predicted observed dispersion,
+"""TC-LRIT II Figure 4 data at the adopted model (fit_noise.py: ELVES scatter at slope 2.39, Pace et al. tidal cut, each galaxy's
+spectroscopic aperture, rotation of every dwarf with ln B_rot > 1, k = 1/3, and one binary dispersion and one intrinsic scatter
+shared by both models). For every galaxy and model: the median predicted observed dispersion,
 sqrt(sigma_pred^2 + sigma_b^2), over the halo-mass distribution p(m | M*), and its 16-84% range; the observed dispersion
 (rotation-corrected where the rule applies) and its errors. Two medians are computed (weighted on the 0.01-dex table;
 1000 direct halo-mass quantiles with predict() for a 10-galaxy subset) as a check. Writes fig_dwarfs_adopted.npz."""
 import os, sys, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-os.environ.update(EST='jeans', BIN='fit', CUT='none', SCAT='elves', MMIN='8.0', ROT='1', ROTALL='1')
+AP = ("Fornax:1000000;Leo I:1000000;NGC 147:1000000;NGC 185:1000000;Draco:1000000;VV 124:1000000;Andromeda II:2.34;"
+      "IC 1613:1.09;NGC 6822:1.44;Cassiopeia III:1.30;Andromeda VII:1.59;Andromeda XXI:1.59;Andromeda XXV:2.01")
+os.environ.update(EST='apgal', APGAL=AP, BIN='fit', CUT='none', SCAT='elves', MMIN='8.0', ROT='1', ROTALL='1', SCATINT='pred')
 s = open(os.path.join(HERE, 'fit_noise.py')).read(); s = s[:s.index('print(f"EST=')]
 __file__ = os.path.join(HERE, 'fit_noise.py'); exec(s)
-PAR = {'surv': (6.207, 0.00), 'LCDM': (5.895, 0.00)}          # fit_shared_all.out: rotation of every dwarf, shared sigma_b = 0
+PAR = {'surv': (6.904, 1.811), 'LCDM': (6.596, 1.811)}        # fit_shared_scat_apgal_pred.out: per-galaxy apertures, shared
+FSC = 0.186                                                    # intrinsic scatter f = 0.186 and sigma_b = 1.811 km/s (adopted)
 TIDAL = {'Antlia II', 'Bootes III', 'Crater II'}
+APD = {it.rsplit(':', 1)[0]: float(it.rsplit(':', 1)[1]) for it in AP.split(';')}
 out = {'name': np.array([g[0] for g in GAL]), 'L': np.array([g[3] for g in GAL]), 'iso': np.array([i >= NS for i in range(len(GAL))]),
-       'tidal': np.array([g[0] in TIDAL for g in GAL]), 'obs': S.copy(), 'em': EM.copy(), 'ep': EP.copy()}
+       'tidal': np.array([g[0] in TIDAL for g in GAL]), 'obs': S.copy(), 'em': EM.copy(), 'ep': EP.copy(), 'f': FSC}
 def wq(v, w, q): o = np.argsort(v); c = np.cumsum(w[o]); c /= c[-1]; return np.interp(q, c, v[o])
 for mode, (la, sb) in PAR.items():
     w = weights(la, 0.0); po = np.sqrt(P[mode]**2 + sb**2)
@@ -26,6 +31,7 @@ for i in list(range(0, NS, 9)) + list(range(NS, len(GAL), 2)):
     for mode, (la, sb) in PAR.items():
         ww = 10**(-0.9*mg)*np.exp(-0.5*((LOGUL[i] - la - ALPHA*(mg - 10))/sig)**2)/sig
         c = np.cumsum(ww); c /= c[-1]; ms = np.interp(qq, c, mg)
+        if n in APD and APD[n] < 100: continue        # aperture galaxies: the table route only (checked in fit_noise_check.py)
         med = np.median(np.sqrt(np.array([predict(n, h, d, L, Re, 10**m, mode) for m in ms])**2 + sb**2))
         maxd = max(maxd, abs(med/out[f'{mode}_med'][i] - 1))
 print(f"check: direct-quantile medians agree with the table medians to {100*maxd:.1f}% (worst of 2 x {len(range(0,NS,9))+len(range(NS,len(GAL),2))} galaxies)")

@@ -1,0 +1,25 @@
+corrected sample: 70 satellites; NGC 147/185 main body mc
+FIT=scat ({'TC': (6.904, None), 'LCDM': (6.596, None)}); NQ=400; dispersions in km/s, median (16-84%) over each model's halo distribution
+Galaxy            P(surv)  E[f] |    TC, P12 (Jeans)  TC, P12 (4/3 R_e) TC alone               LCDM
+-- advance
+Tucana B             0.29  0.11 |      2.8 (2.8-4.3)      2.9 (2.9-3.8)      2.8      4.3 (3.7-5.2)
+                  observable, with binaries (1.811 km/s) and intrinsic scatter (0.186): TC   3.6 (2.8-4.8), LCDM   4.7 (3.7-5.9)
+Pegasus W            0.99  0.55 |      4.6 (3.5-5.8)      4.5 (3.6-5.5)      3.0      4.7 (4.0-5.7)
+                  observable, with binaries (1.811 km/s) and intrinsic scatter (0.186): TC   4.9 (3.7-6.4), LCDM   5.1 (4.0-6.4)
+Leo P (R_e 0.15)     0.10  0.03 |      4.3 (4.3-4.3)      4.5 (4.5-4.5)      4.3      5.8 (4.7-7.3)
+                  observable, with binaries (1.811 km/s) and intrinsic scatter (0.186): TC   4.8 (3.8-5.7), LCDM   6.1 (4.6-7.9)
+Leo P (R_e 0.25)     0.10  0.03 |      4.3 (4.3-4.3)      4.4 (4.4-4.4)      4.3      6.7 (5.2-8.7)
+                  observable, with binaries (1.811 km/s) and intrinsic scatter (0.186): TC   4.7 (3.8-5.7), LCDM   6.9 (5.1-9.2)
+Leo P (R_e 0.34)     0.10  0.03 |      4.2 (4.2-4.2)      4.4 (4.4-4.4)      4.2      7.2 (5.4-9.6)
+                  observable, with binaries (1.811 km/s) and intrinsic scatter (0.186): TC   4.7 (3.8-5.8), LCDM   7.3 (5.4-10.1)
+-- check
+Phoenix              0.48  0.23 |      5.2 (5.2-8.4)      5.4 (5.4-8.2)      5.2      6.9 (5.3-8.9) | observed 9.3
+                  observable, with binaries (1.811 km/s) and intrinsic scatter (0.186): TC   6.2 (4.9-8.7), LCDM   7.1 (5.3-9.5)
+Leo T                0.68  0.34 |      4.7 (3.6-6.8)      4.7 (3.7-6.5)      3.6      5.6 (4.6-7.1) | observed 7.5
+                  observable, with binaries (1.811 km/s) and intrinsic scatter (0.186): TC   5.0 (3.7-7.2), LCDM   5.9 (4.5-7.7)
+Tucana               0.22  0.07 |      5.1 (5.1-6.1)      5.4 (5.4-6.2)      5.1      6.7 (5.2-8.5) | observed 6.2
+                  observable, with binaries (1.811 km/s) and intrinsic scatter (0.186): TC   5.7 (4.6-7.1), LCDM   6.9 (5.1-9.1)
+Eridanus II          0.94  0.51 |      5.1 (3.4-7.0)      5.1 (3.5-6.7)      2.9      5.8 (4.7-7.3) | observed 6.9
+                  observable, with binaries (1.811 km/s) and intrinsic scatter (0.186): TC   5.3 (3.7-7.5), LCDM   6.1 (4.7-7.9)
+And XXVIII           0.60  0.31 |      5.6 (4.6-8.4)      5.7 (4.8-8.2)      4.6      6.8 (5.2-8.7) | observed 6.6
+                  observable, with binaries (1.811 km/s) and intrinsic scatter (0.186): TC   6.0 (4.6-8.8), LCDM   6.9 (5.2-9.3)

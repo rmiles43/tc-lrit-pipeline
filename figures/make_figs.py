@@ -257,8 +257,10 @@ if 'II4' in which:   # dwarfs at the adopted model (TC-LRIT II, Section 11): fig
         ax.errorbar(d['L'][iso],r[iso],yerr=[elo[iso],ehi[iso]],fmt='D',ms=5,mfc='white',mec=col,ecolor=col,mew=1.3,elinewidth=0.9,capsize=0,label='isolated dwarfs (12)')
         ax.plot(d['L'][tid],r[tid],'x',color=GR,ms=6,mew=1.3,label='tidally disrupting (cut)')
         k=list(d['name']).index('IC 1613'); ax.annotate('IC 1613',(d['L'][k],r[k]),(d['L'][k]*0.08,r[k]*1.35),fontsize=7,color='#444',arrowprops=dict(arrowstyle='-',color='#999',lw=0.7))
+        fs=float(d['f']) if 'f' in d.files else 0.0
+        if fs>0: ax.axhspan(1-fs,1+fs,color='#ececec',zorder=0,lw=0,label=f'shared intrinsic scatter (±{100*fs:.0f}%)')
         ax.axhline(1,color=GR,lw=1); ax.set_xscale('log'); ax.set_yscale('log'); ax.set_ylim(0.25,4.5)
         ax.set_yticks([0.25,0.5,1,2,4]); ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v,_: f'{v:g}')); ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
         ax.set_xlabel('L_V (L☉)'); ax.set_title(lab,fontsize=9)
     axs[0].set_ylabel('predicted / observed σ'); axs[0].legend(loc='lower right',fontsize=7,framealpha=0.9)
-    f.suptitle('Fig. 4  Local Group dwarfs at the adopted model: ELVES scatter, rotation of every dwarf, shared binaries, tidal cut; error bars: measurement errors',fontsize=8.5,x=0.01,ha='left'); save(f,'II4_dwarfs')
+    f.suptitle('Fig. 4  Local Group dwarfs at the adopted model: per-galaxy apertures, ELVES scatter, rotation, shared binaries and intrinsic scatter, tidal cut',fontsize=8.5,x=0.01,ha='left'); save(f,'II4_dwarfs')
