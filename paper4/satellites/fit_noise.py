@@ -103,9 +103,16 @@ if EST.startswith('ap'):
         P = {m: T[f'{m}_{EST}'] for m in ('surv', 'LCDM')}
     if CORE != 'none': print(f"   cores: CORE={CORE} CORETC={CORETC}")
 if EST == 'wolf':
-    tf = os.path.join(HERE, 'fit_noise_tab_wolf.npz')
+    tf = os.path.join(HERE, 'fit_noise_tab_wolf.npz' if CORE == 'none' else f'fit_noise_tab_wolf_{CORE}{"_tc" if CORETC else ""}.npz')
     if os.path.exists(tf):
         T = np.load(tf); P = {'surv': T['surv'], 'LCDM': T['LCDM']}
+    elif CORE != 'none':
+        # cores: recompute where the halo-mass weights live (log M = 7.9-12.6), keep the cuspy table outside
+        t0 = time.time(); T0 = np.load(os.path.join(HERE, 'fit_noise_tab_wolf.npz')); P = {'surv': T0['surv'].copy(), 'LCDM': T0['LCDM'].copy()}
+        sel = np.where((MG >= 7.9) & (MG <= 12.6))[0]
+        for m in (('surv', 'LCDM') if CORETC else ('LCDM',)):
+            P[m][:, sel] = np.array([[pred_wolf(n, h, d, L, Re, 10**MG[j], m) for j in sel] for n, h, d, L, Re, s_, em, ep in GAL])
+        np.savez(tf, **P); print(f"cored Wolf tables ({CORE}) in {time.time()-t0:.0f} s")
     else:
         t0 = time.time()
         P = {m: np.array([[pred_wolf(n, h, d, L, Re, 10**mm, m) for mm in MG] for n, h, d, L, Re, s_, em, ep in GAL]) for m in ('surv', 'LCDM')}

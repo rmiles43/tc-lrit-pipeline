@@ -1,0 +1,16 @@
+Stated priors: Method A (prior-weighted over 36 combinations): mean +0.3, median -2.7, 68% -17.5 to +20.8, 95% -41.4 to +56.0; prior weight favouring LCDM 0.56; full range -45.2 to +61.1
+   Method B (likelihood-marginalised over estimator and halo profile): k=0.33, lnB>1: -2.4, k=0.33, lnB>3: -10.7, k=0.50, lnB>1: +1.4, k=0.50, lnB>3: -11.6; prior-weighted -3.7
+Equal priors : Method A (prior-weighted over 36 combinations): mean -0.8, median -5.5, 68% -26.5 to +31.1, 95% -45.2 to +58.1; prior weight favouring LCDM 0.61; full range -45.2 to +61.1
+   Method B (likelihood-marginalised over estimator and halo profile): k=0.33, lnB>1: -2.1, k=0.33, lnB>3: -10.4, k=0.50, lnB>1: +1.7, k=0.50, lnB>3: -11.2; prior-weighted -5.5
+adopted row reproduced: TC 217.55, LCDM 210.98, Delta -6.57 (paper: -6.57)
+
+All 36 combinations, Delta (positive favours TC):
+  aperture  none : k=0.33,lnB>1:   -6.6  k=0.33,lnB>3:  -16.8  k=0.50,lnB>1:   -1.8  k=0.50,lnB>3:  -18.0
+  aperture  cnfw : k=0.33,lnB>1:   +4.8  k=0.33,lnB>3:   -5.1  k=0.50,lnB>1:   +9.2  k=0.50,lnB>3:   -6.7
+  aperture  dc14 : k=0.33,lnB>1:  +32.9  k=0.33,lnB>3:  +23.3  k=0.50,lnB>1:  +41.7  k=0.50,lnB>3:  +26.1
+  whole     none : k=0.33,lnB>1:   -3.7  k=0.33,lnB>3:  -12.0  k=0.50,lnB>1:   +0.0  k=0.50,lnB>3:  -12.9
+  whole     cnfw : k=0.33,lnB>1:   +2.3  k=0.33,lnB>3:   -5.9  k=0.50,lnB>1:   +6.2  k=0.50,lnB>3:   -6.7
+  whole     dc14 : k=0.33,lnB>1:  +53.6  k=0.33,lnB>3:  +44.0  k=0.50,lnB>1:  +61.1  k=0.50,lnB>3:  +46.1
+  wolf      none : k=0.33,lnB>1:  -34.6  k=0.33,lnB>3:  -45.2  k=0.50,lnB>1:  -28.2  k=0.50,lnB>3:  -45.1
+  wolf      cnfw : k=0.33,lnB>1:  -21.8  k=0.33,lnB>3:  -32.4  k=0.50,lnB>1:  -15.1  k=0.50,lnB>3:  -32.0
+  wolf      dc14 : k=0.33,lnB>1:   -4.2  k=0.33,lnB>3:  -15.3  k=0.50,lnB>1:   +3.8  k=0.50,lnB>3:  -13.6

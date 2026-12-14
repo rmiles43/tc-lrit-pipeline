@@ -1,0 +1,32 @@
+1. Tensor modes: delta G^x_x - delta G^y_y, numerical Einstein tensor vs +(h'' + 3H h' + k^2 h/a^2)
+   de Sitter, H = 0.4         k=2.0 omega=1.300: numerical -0.922899, analytic -0.922900, difference +9.3e-07
+   de Sitter, H = 0.4         k=3.0 omega=2.011: numerical -2.162486, analytic -2.162486, difference +3.7e-08
+   de Sitter, H = 0.4         k=5.0 omega=0.700: numerical +8.087455, analytic +8.087455, difference -2.5e-07
+   matter era, a ~ t^(2/3)    k=2.0 omega=1.300: numerical +0.091821, analytic +0.091819, difference +1.1e-06
+   matter era, a ~ t^(2/3)    k=3.0 omega=3.000: numerical -5.179256, analytic -5.179256, difference -2.8e-07
+   matter era, a ~ t^(2/3)    k=5.0 omega=0.700: numerical +18.080580, analytic +18.080580, difference -3.4e-07
+   The equation is h'' + 3H h' - lap h/a^2 = 0 for every isotropic-stress source: c_T = 1 exactly, no graviton mass.
+
+2. Anisotropic stress: even if the phantom's support stress (P/rho c^2 <= 2.3e-6) acted as a shear modulus at
+   1 Msun/pc^3, the tensor mass would be m^2 = 5.2e-34 s^-2 and |c_T - 1| = m^2/2omega^2 = 6.6e-40 at 100 Hz,
+   against GW170817's -3e-15 < c_T - 1 < 7e-16 (and only inside galaxies).
+
+3. PPN. Metric sector = GR: gamma = beta = 1, xi = alpha_1,2,3 = zeta_1..4 = 0. Extra components act as matter.
+   phantom density at R0 = 8.2 kpc, a0 = 1.0e-10: single-triangle law 0.0070 Msun/pc^3, plateau s_m = 0.8 0.0111 Msun/pc^3
+   phantom density at R0 = 8.2 kpc, a0 = 1.2e-10: single-triangle law 0.0078 Msun/pc^3, plateau s_m = 0.8 0.0134 Msun/pc^3
+   cross-check: the phantom replaces the local dark matter, measured at 0.008-0.013 Msun/pc^3; adopted bound 0.013
+   = 9.0e-25 g/cm^3; ephemeris bounds (Pitjev & Pitjeva 2013): < 1.4e-20 (Mars), < 1.1e-20 (Saturn): margin 1e+04
+   Mars  : perihelion shift -2.3e-09 arcsec/century (EPM error 5e-04); phantom mass inside the orbit 2.3e-17 Msun
+   Saturn: perihelion shift -3.6e-08 arcsec/century; phantom mass inside the orbit 5.5e-15 Msun
+   preferred-frame terms: the phantom rests in the Galaxy's frame and the Sun moves through it at ~240 km/s; a moving
+   background enters g_0i in proportion to its enclosed mass, so the effective alpha_1, alpha_2 are of order
+   M_ph(<a)/M_sun = 6e-15 at Saturn, against |alpha_1| < 1e-4 and |alpha_2| < 4e-7 (solar system; 1.6e-9 pulsars)
+   no external-field or fifth-force term: the capacity is set by the sphere-averaged field about the Galaxy's centre;
+   the Sun changes that average by M_sun/M_b(<R0) = 2e-11, and the centre's reaction acceleration is the same
+   for every body (Appendix C.1), so it cancels in solar-system orbits
+   closed-phase quanta: none survive in the Milky Way (Section 5), and the condensate has zero background energy at its
+   attractor, P(X0) = 0 and P_X(X0) = 0 (TC-LRIT I); with c1 = 0 its mixing with gravity is ordinary Jeans clustering (TC-LRIT I, App. D)
+
+4. Second method for the perihelion formula:
+   orbit integration, rho a^3/M = 1e-04, e = 0.3: advance -3.7456e-03 rad/rev; formula -3.7660e-03
+   orbit integration, rho a^3/M = 3e-04, e = 0.3: advance -1.1198e-02 rad/rev; formula -1.1298e-02
