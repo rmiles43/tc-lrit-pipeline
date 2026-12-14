@@ -1,10 +1,16 @@
 STRIP=NONE PERI=1.0 STRIPTC=1
 corrected sample: 70 satellites; NGC 147/185 main body mc
+   rotation: Canes Venatici II sigma 5.3 -> 6.08 (-1.00/+1.21)
+   rotation: Draco sigma 9.6 -> 9.67 (-0.26/+0.27)
+   rotation: Andromeda II sigma 7.8 -> 10.22 (-0.98/+0.97)
+   rotation: Andromeda VII sigma 13.0 -> 13.47 (-1.04/+1.04)
+   rotation: NGC 147 sigma 16.0 -> 18.79 (-1.03/+1.01)
+   rotation: NGC 185 sigma 24.0 -> 24.77 (-1.03/+1.05)
    rotation: NGC 6822 sigma 23.2 -> 23.82 (-1.25/+1.22)
    rotation: IC 1613 sigma 10.8 -> 11.18 (-1.31/+1.13)
    rotation: Pegasus dIrr sigma 12.3 -> 15.47 (-1.17/+1.31)
    rotation: Leo A sigma 6.7 -> 9.20 (-2.11/+2.29)
 check: direct-quantile medians agree with the table medians to 0.5% (worst of 2 x 14 galaxies)
 surv: median pred/obs satellites 1.01, isolated 0.82
-LCDM: median pred/obs satellites 1.02, isolated 1.10
+LCDM: median pred/obs satellites 1.02, isolated 1.13
 saved fig_dwarfs_adopted.npz

@@ -406,3 +406,4 @@ Wolf tables `fit_noise_tab_wolf.npz` are regenerated on first run.
 | Rotation rule applied to every dwarf (ROTALL=1; satellites from the same Wheeler et al. table) and one shared binary dispersion | `paper4/satellites/fit_shared.py` (with fit_noise.py env) | `fit_shared_*.out` |
 | Table splits for Section 11; Wolf estimator under the adopted rules | `paper4/satellites/table_splits.py`; `fit_shared.py` (EST=wolf) | `table_splits.out`; `fit_shared_all_wolf.out` |
 | Direct checks | `fit_noise_check.py` (ROTALL) | `fit_noise_check_rotall.out`, `fit_noise_check_rotall_noIC1613.out` |
+| Advance predictions, sample size, Leo P HI and Figure 4 at the adopted model (rotation of every dwarf, shared sigma_b) | `p12_predictions_fit.py` (FIT=adopted), `a5_sample_size.py`, `leoP_hi.py`, `fig_dwarfs_adopted.py` | `p12_predictions_adopted.out`, `a5_sample_size.out`, `leoP_hi.out`, `fig_dwarfs_adopted.out` |

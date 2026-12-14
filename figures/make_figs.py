@@ -261,4 +261,4 @@ if 'II4' in which:   # dwarfs at the adopted model (TC-LRIT II, Section 11): fig
         ax.set_yticks([0.25,0.5,1,2,4]); ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v,_: f'{v:g}')); ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
         ax.set_xlabel('L_V (L☉)'); ax.set_title(lab,fontsize=9)
     axs[0].set_ylabel('predicted / observed σ'); axs[0].legend(loc='lower right',fontsize=7,framealpha=0.9)
-    f.suptitle('Fig. 4  Local Group dwarfs at the adopted model: ELVES scatter, binaries, rotation, tidal cut; error bars are the measurement errors',fontsize=8.5,x=0.01,ha='left'); save(f,'II4_dwarfs')
+    f.suptitle('Fig. 4  Local Group dwarfs at the adopted model: ELVES scatter, rotation of every dwarf, shared binaries, tidal cut; error bars: measurement errors',fontsize=8.5,x=0.01,ha='left'); save(f,'II4_dwarfs')

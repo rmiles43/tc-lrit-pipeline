@@ -1,14 +1,14 @@
 """TC-LRIT II Figure 4 data at the adopted model (fit_noise.py: ELVES scatter at slope 2.39, binaries, Pace et al. tidal cut,
-rotation of the isolated dwarfs, k = 1/3). For every galaxy and model: the median predicted observed dispersion,
+rotation of every dwarf with ln B_rot > 1, k = 1/3, one binary dispersion shared by both models). For every galaxy and model: the median predicted observed dispersion,
 sqrt(sigma_pred^2 + sigma_b^2), over the halo-mass distribution p(m | M*), and its 16-84% range; the observed dispersion
 (rotation-corrected where the rule applies) and its errors. Two medians are computed (weighted on the 0.01-dex table;
 1000 direct halo-mass quantiles with predict() for a 10-galaxy subset) as a check. Writes fig_dwarfs_adopted.npz."""
 import os, sys, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-os.environ.update(EST='jeans', BIN='fit', CUT='none', SCAT='elves', MMIN='8.0', ROT='1')
+os.environ.update(EST='jeans', BIN='fit', CUT='none', SCAT='elves', MMIN='8.0', ROT='1', ROTALL='1')
 s = open(os.path.join(HERE, 'fit_noise.py')).read(); s = s[:s.index('print(f"EST=')]
 __file__ = os.path.join(HERE, 'fit_noise.py'); exec(s)
-PAR = {'surv': (6.267, 0.00), 'LCDM': (6.043, 0.85)}          # fit_noise_R_rot1.out
+PAR = {'surv': (6.207, 0.00), 'LCDM': (5.895, 0.00)}          # fit_shared_all.out: rotation of every dwarf, shared sigma_b = 0
 TIDAL = {'Antlia II', 'Bootes III', 'Crater II'}
 out = {'name': np.array([g[0] for g in GAL]), 'L': np.array([g[3] for g in GAL]), 'iso': np.array([i >= NS for i in range(len(GAL))]),
        'tidal': np.array([g[0] in TIDAL for g in GAL]), 'obs': S.copy(), 'em': EM.copy(), 'ep': EP.copy()}

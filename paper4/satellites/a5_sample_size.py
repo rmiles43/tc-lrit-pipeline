@@ -10,7 +10,7 @@ Delta(-2 ln L) reaches 9 (A: in expectation; B: in half and in 84% of 4000 mock 
 Usage: python3 a5_sample_size.py"""
 import os, sys, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-os.environ['FIT'] = 'elves'; os.environ['NQ'] = '400'
+os.environ.setdefault('FIT', 'adopted'); os.environ['NQ'] = '400'
 src = open(os.path.join(HERE, 'p12_predictions_fit.py')).read(); src = src[:src.index('print(f"FIT={FIT}')]
 sys.argv = ['x']; exec(compile(src, 'p12fit', 'exec'))
 rng = np.random.default_rng(1)

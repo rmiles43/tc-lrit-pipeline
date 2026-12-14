@@ -7,7 +7,7 @@ distribution); (B) the deep-MOND asymptote v^4 = G M_b a0 as an upper bound for 
 LCDM: v^2 = G [M_b(<r) + M_NFW(<r)] / r over its halo distribution. Usage: python3 leoP_hi.py"""
 import os, sys, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-os.environ['FIT'] = 'elves'; os.environ['NQ'] = '400'
+os.environ.setdefault('FIT', 'adopted'); os.environ['NQ'] = '400'
 src = open(os.path.join(HERE, 'p12_predictions_fit.py')).read(); src = src[:src.index('print(f"FIT={FIT}')]
 sys.argv = ['x']; exec(compile(src, 'p12fit', 'exec'))
 D = 1620.0; r0 = 60/3600*np.pi/180*D; Lv_ = Lv(-9.27); Mst = 1.25*Lv_; GK = G*Ms/kpc/1e6   # km^2/s^2 per Msun/kpc
