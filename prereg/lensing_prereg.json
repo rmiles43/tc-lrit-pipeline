@@ -48,7 +48,21 @@
   },
   "peculiar_velocity_kms": 300.0,
   "bias_model": "Tinker et al. 2010",
-  "Sigma_crit": "averaged over a Smail n(z), median z_s 0.7 (current) / 0.9 (Stage IV)"
+  "Sigma_crit": "averaged over a Smail n(z), median z_s 0.7 (current) / 0.9 (Stage IV)",
+  "halo_to_halo": "per-group mass from the Tinker et al. 2008 mass function over the bin, concentration 5 (M/2e13)^-0.1 with 0.15 dex scatter; covariance added",
+  "stack_concentration_lnc": [
+   0.0,
+   0.1
+  ],
+  "misclassified_gas_rich_fraction": [
+   0.2,
+   0.1
+  ],
+  "dilution_and_alignment_beta_at_100kpc": [
+   0.0,
+   0.022
+  ],
+  "dilution_shape": "(100 kpc / R)"
  },
  "cosmology": "Planck 2018; group epoch z_T = 0.037",
  "surveys": {
@@ -58,6 +72,11 @@
    "median_zs": 0.7,
    "typical": {
     "significance_sigma": 1.7129998517476372,
+    "significance_all_systematics": {
+     "all_systematics_sigma": 1.38,
+     "fc03_sigma": 1.21,
+     "covariance_method_sigma": 1.41
+    },
     "LCDM_best": {
      "log10M200": 13.25,
      "f_mis": 0.28301875217921896,
@@ -2606,6 +2625,11 @@
    },
    "baryon-poor": {
     "significance_sigma": 2.386299874191168,
+    "significance_all_systematics": {
+     "all_systematics_sigma": 1.88,
+     "fc03_sigma": 1.63,
+     "covariance_method_sigma": 1.92
+    },
     "LCDM_best": {
      "log10M200": 13.2,
      "f_mis": 0.2870567518432733,
@@ -5159,6 +5183,11 @@
    "median_zs": 0.9,
    "typical": {
     "significance_sigma": 3.4758505196536262,
+    "significance_all_systematics": {
+     "all_systematics_sigma": 2.73,
+     "fc03_sigma": 2.39,
+     "covariance_method_sigma": 2.84
+    },
     "LCDM_best": {
      "log10M200": 13.25,
      "f_mis": 0.3544040910609456,
@@ -7707,6 +7736,11 @@
    },
    "baryon-poor": {
     "significance_sigma": 4.822436920660928,
+    "significance_all_systematics": {
+     "all_systematics_sigma": 3.73,
+     "fc03_sigma": 3.23,
+     "covariance_method_sigma": 3.88
+    },
     "LCDM_best": {
      "log10M200": 13.25,
      "f_mis": 0.3960765011863918,
