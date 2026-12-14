@@ -2,7 +2,8 @@
 The same model is applied to TC (P12 survivors) and Lambda-CDM; slope 2.4, population M*/L, main-body photometry.
 
 Components (environment switches):
-  EST = jeans | wolf   predicted dispersion from the isotropic Jeans equation (as before) or from the mass inside the
+  EST = jeans | wolf | ap1 | ap2 | ap3 | apinf   (apN: projected dispersion inside N half-light radii; apinf reproduces jeans)
+                        predicted dispersion from the isotropic Jeans equation (as before) or from the mass inside the
                        3D half-light radius r_1/2 = 4/3 R_e, sigma^2 = G M(<r_1/2) / (3 r_1/2) (Wolf et al. 2010), which is
                        insensitive to the velocity anisotropy.
   BIN  = fit | 0       unresolved binary stars: sigma_obs^2 = sigma_pred^2 + sigma_b^2 with one global sigma_b (km/s) fitted
@@ -51,6 +52,36 @@ def pred_wolf(n, h, d, L, Re, Mp, mode):
     r12 = 4/3*Re
     return np.sqrt(np.interp(r12, r, g)*r12*kpc/3)/1e3
 
+def pred_ap(n, h, d, L, Re, Mp, mode, apers=(1.0, 2.0, 3.0, 1e6)):
+    """Projected, luminosity-weighted line-of-sight dispersion inside apertures R_ap = a x R_e (isotropic Jeans):
+    sigma_ap^2 = int P(r) r^2 w(r) dr / int rho(r) r^2 w(r) dr, w = 1 for r < R_ap, 1 - sqrt(1 - R_ap^2/r^2) outside."""
+    U = UL.get(n, 2.0); Mst = U*L; c = cDM(Mp)
+    rt = 10.0
+    for _ in range(30): rt = d*(nfw_M(rt, Mp, c)/(3*host_M(d, h)))**(1/3)
+    x = np.logspace(-3, 3, 4000); r = x*Re; rho = (1+x**2)**-2.5
+    Mr = Mst*x**3/(1+x**2)**1.5; gN = G*Mr*Ms/(r*kpc)**2; Md = nfw_M(np.minimum(r, rt), Mp, c)
+    if mode == 'LCDM': g = gN + G*Md*Ms/(r*kpc)**2
+    else:
+        gT = J.g_own(gN); Mph = (gT-gN)*(r*kpc)**2/(G*Ms)
+        f = max(0.0, 1-np.interp(rt, r, Mph)/nfw_M(rt, Mp, c)); g = gT + G*f*Md*Ms/(r*kpc)**2
+    Pp = ctz((rho*g)[::-1], -(r*kpc)[::-1], initial=0)[::-1]
+    out = []
+    for a in apers:
+        w = np.where(x < a, 1.0, 1 - np.sqrt(np.clip(1 - (a/x)**2, 0, 1)))
+        out.append(np.sqrt(np.trapezoid(Pp*r**2*w, r)/np.trapezoid(rho*r**2*w, r))/1e3)
+    return out
+from scipy.integrate import cumulative_trapezoid as ctz
+if EST.startswith('ap'):
+    tf = os.path.join(HERE, 'fit_noise_tab_ap.npz')
+    if os.path.exists(tf):
+        T = np.load(tf)
+    else:
+        t0 = time.time(); T = {}
+        for m in ('surv', 'LCDM'):
+            arr = np.array([[pred_ap(n, h, d, L, Re, 10**mm, m) for mm in MG] for n, h, d, L, Re, s_, em, ep in GAL])
+            for k, lab in enumerate(('ap1', 'ap2', 'ap3', 'apinf')): T[f'{m}_{lab}'] = arr[:, :, k]
+        np.savez(tf, **T); print(f"aperture tables in {time.time()-t0:.0f} s")
+    P = {m: T[f'{m}_{EST}'] for m in ('surv', 'LCDM')}
 if EST == 'wolf':
     tf = os.path.join(HERE, 'fit_noise_tab_wolf.npz')
     if os.path.exists(tf):

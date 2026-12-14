@@ -1,0 +1,7 @@
+time to 50 kpc: v_f 59.3 Myr; 0.971 v_f 61.0 Myr
+time to 50 kpc: v_f 59.3 Myr; 0.979 v_f 60.5 Myr
+M200=1.0e+12: wall today, seed 4 / 7: v_f 58.7 / 60.4 | 0.971 v_f 58.7 / 60.4 | 0.979 v_f 58.7 / 60.4 kpc
+M200=1.2e+12: wall today, seed 4 / 7: v_f 74.0 / 77.2 | 0.971 v_f 74.0 / 77.2 | 0.979 v_f 74.0 / 77.2 kpc
+M200=1.5e+12: wall today, seed 4 / 7: v_f 103.0 / 104.5 | 0.971 v_f 103.0 / 104.5 | 0.979 v_f 103.0 / 104.5 kpc
+MW fit at 1.0 v_f: best chi2 = 14.62, Md = 7.0e+10, M200 = 1.20e+12, wall = 74 kpc
+MW fit at 0.971 v_f: best chi2 = 14.62, Md = 7.0e+10, M200 = 1.20e+12, wall = 74 kpc

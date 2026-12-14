@@ -407,3 +407,6 @@ Wolf tables `fit_noise_tab_wolf.npz` are regenerated on first run.
 | Table splits for Section 11; Wolf estimator under the adopted rules | `paper4/satellites/table_splits.py`; `fit_shared.py` (EST=wolf) | `table_splits.out`; `fit_shared_all_wolf.out` |
 | Direct checks | `fit_noise_check.py` (ROTALL) | `fit_noise_check_rotall.out`, `fit_noise_check_rotall_noIC1613.out` |
 | Advance predictions, sample size, Leo P HI and Figure 4 at the adopted model (rotation of every dwarf, shared sigma_b) | `p12_predictions_fit.py` (FIT=adopted), `a5_sample_size.py`, `leoP_hi.py`, `fig_dwarfs_adopted.py` | `p12_predictions_adopted.out`, `a5_sample_size.out`, `leoP_hi.out`, `fig_dwarfs_adopted.out` |
+| Aperture-limited dispersions (1, 2, 3 R_e and global; isotropic projection) and fits under the adopted rules | `paper4/satellites/fit_noise.py` (EST=ap1/ap2/ap3/apinf), `fit_shared.py` | `fit_shared_ap*.out` (apinf reproduces jeans exactly) |
+| Kirby comparison with population mass-to-light ratios | `paper4/satellites/kirby_pop.py` | `kirby_pop.out` |
+| Milky Way walls with V = 0.971 and 0.979 v_f (two seeds; fit) | `paper4/mw/walls_v097.py` | `walls_v097.out` |

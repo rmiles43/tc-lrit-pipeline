@@ -1,0 +1,5 @@
+EST=ap1 CUT=pace SCAT=elves ROT=1.0 ROTK=0.333 ROTALL=1 EXCL=[]: n = 79
+separately: TC sigma_b 0.00 -> 245.80; LCDM sigma_b 1.35 -> 215.85; LCDM - TC = -29.95
+shared sigma_b = 0.714 km/s: TC 246.63 (log A 6.190; Nelder-Mead 246.63), LCDM 217.24 (log A 5.661; Nelder-Mead 217.24); LCDM - TC = -29.39
+   shared sigma_b is one parameter for both; each model has 1 of its own: dAIC = dBIC = -29.39; with P12: dAIC -31.39, dBIC -33.76 (positive favours TC)
+   LCDM - TC at fixed sigma_b: 0.0: -27.3, 0.1: -27.3, 0.5: -28.3, 0.9: -31.0, 1.0: -31.4, 1.1: -31.9, 1.5: -36.7, 1.9: -43.4, 2.0: -44.2
