@@ -429,3 +429,5 @@ Wolf tables `fit_noise_tab_wolf.npz` are regenerated on first run.
 | eRASS1 feasibility of classifying gas-poor groups (two luminosity methods; r500 and r2500; 1x and 4x exposure) | `paper4/lens/erass_feasibility.py` | `erass_feasibility.out` |
 | Milky Way outer mass with correlated DESI errors (generalised chi^2; one DESI point at a time) | `paper4/mw/mw_cov.py` | `mw_cov.out` |
 | Dwarf pre-registration (advance predictions, scoring rule, sample sizes) | `prereg/make_dwarf_prereg.py` | `prereg/dwarf_prereg.json` |
+| Figure 5 (stacked ΔΣ and ratio to ΛCDM) from the frozen pre-registration | `paper4/lens/fig5_plot.py` (reads `prereg/lensing_prereg.json` from `fig_prereg.py`) | `figures/II5_lensing.png` |
+| Companion note: readings motivated by Chain Theory (cited by TC-LRIT II, Section 7) | `notes/chain_theory_readings.md` | — |

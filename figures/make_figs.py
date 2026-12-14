@@ -249,7 +249,7 @@ if 'II3' in which:   # the switch barrier F(n) near the critical nucleus (TC-LRI
     ax.set_title('Fig. 3  Nucleation barrier of open plate in closed plate, exact contractions and shape counts',fontsize=9,loc='left'); save(f,'II3_barrier')
 if 'II4' in which:   # dwarfs at the adopted model (TC-LRIT II, Section 11): fig_dwarfs_adopted.py
     d=np.load(os.path.join(_tclrit_repo(),'paper4','satellites','fig_dwarfs_adopted.npz'))
-    f,axs=plt.subplots(1,2,figsize=(8.4,3.9),sharey=True)
+    f,axs=plt.subplots(1,2,figsize=(8.4,4.3),sharey=True)
     sat=~d['iso']&~d['tidal']; tid=d['tidal']; iso=d['iso']
     for ax,(mode,col,lab) in zip(axs,(('surv',K1,'TC (P12)'),('LCDM',K2,'ΛCDM'))):
         r=d[f'{mode}_med']/d['obs']; elo=r*d['ep']/d['obs']; ehi=r*d['em']/d['obs']   # ratio errors from the measured dispersion
@@ -266,5 +266,5 @@ if 'II4' in which:   # dwarfs at the adopted model (TC-LRIT II, Section 11): fig
         ax.axhline(1,color=GR,lw=1); ax.set_xscale('log'); ax.set_yscale('log'); ax.set_ylim(0.25,4.5)
         ax.set_yticks([0.25,0.5,1,2,4]); ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v,_: f'{v:g}')); ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
         ax.set_xlabel('L_V (L☉)'); ax.set_title(lab,fontsize=9)
-    axs[0].set_ylabel('predicted / observed σ'); axs[0].legend(loc='lower right',fontsize=7,framealpha=0.9)
-    f.suptitle('Fig. 4  Local Group dwarfs at the adopted model: per-galaxy apertures, ELVES scatter, rotation, shared binaries and intrinsic scatter, tidal cut',fontsize=8.5,x=0.01,ha='left'); save(f,'II4_dwarfs')
+    axs[0].set_ylabel('predicted / observed σ'); _h,_l=axs[0].get_legend_handles_labels(); f.legend(_h,_l,loc='lower center',ncol=4,fontsize=7.5,bbox_to_anchor=(0.5,0.0))
+    f.suptitle('Fig. 4  Local Group dwarfs at the adopted model: per-galaxy apertures, ELVES scatter, rotation, shared binaries and intrinsic scatter, tidal cut',fontsize=8.5,x=0.01,ha='left'); f.tight_layout(rect=(0,0.07,1,1)); f.savefig(f'{OUT}/II4_dwarfs.png'); plt.close(f); print('saved II4_dwarfs')
