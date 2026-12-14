@@ -1,0 +1,5 @@
+current  typical    : N = 147; significance with nuisances marginalised 1.71 sigma; with the systematic covariance at LCDM's best fit: slice by slice 1.67, stacked 1.03 (stacked <= slice by slice: True); walls 26-292 kpc
+current  baryon-poor: N = 147; significance with nuisances marginalised 2.39 sigma; with the systematic covariance at LCDM's best fit: slice by slice 2.35, stacked 1.45 (stacked <= slice by slice: True); walls 26-292 kpc
+Stage IV typical    : N = 221; significance with nuisances marginalised 3.48 sigma; with the systematic covariance at LCDM's best fit: slice by slice 3.26, stacked 1.74 (stacked <= slice by slice: True); walls 26-292 kpc
+Stage IV baryon-poor: N = 221; significance with nuisances marginalised 4.82 sigma; with the systematic covariance at LCDM's best fit: slice by slice 4.52, stacked 2.39 (stacked <= slice by slice: True); walls 26-292 kpc
+saved figures/II5_lensing.png and prereg/lensing_prereg.json

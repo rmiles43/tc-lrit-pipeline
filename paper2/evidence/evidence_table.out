@@ -1,0 +1,13 @@
+term                                                       ln B (AIC) ln B (BIC)  source
+Local Group dwarfs, adopted model (shared intrinsic scatter)      +2.86      +2.86  Section 11: LCDM - TC = +5.72
+P12 (tidal boundary), one TC parameter                          -1.00      -2.18  Section 12; ln 79 / 2
+Milky Way outer mass, 20-100 kpc                                -3.45      -3.45  Section 9 table: chi2 14.6 (TC, wall) vs 7.7 (LCDM)
+'Why now': observer within 0.44 Gyr of the switch               -2.80      -2.80  Section 9: probability 0.06
+P11 look-elsewhere (1 of 7 cosmic-field laws)                   -1.95      -1.95  Section 12: factor about 7
+Nucleon clock P10 (1 of 3 clocks)                               -1.10      -1.10  Section 12: three clocks tried
+Wall-vertex reading (1 of 13 candidate rules)                   -2.56      -2.56  Section 12: thirteen candidates
+Total (positive favours TC)                                    -10.00     -11.18
+check: data -0.59 nats, penalties -9.41 (AIC) / -10.59 (BIC); totals -10.00 / -11.18
+Not charged here (their data are fitted in TC-LRIT IV): deficit cap, spherical capacity, barycentre.
+Without the intrinsic scatter the dwarf term is -3.30 (LCDM by 6.6), and the totals fall by 6.16 nats.
+The lensing test is not in the table: current data are forecast at about 1.7 sigma (ln B ~ 1.4) and Stage IV at 3.5 sigma (ln B ~ 6) if TC is right.

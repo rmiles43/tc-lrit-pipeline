@@ -35,6 +35,13 @@ for i in list(range(0, NS, 9)) + list(range(NS, len(GAL), 2)):
         med = np.median(np.sqrt(np.array([predict(n, h, d, L, Re, 10**m, mode) for m in ms])**2 + sb**2))
         maxd = max(maxd, abs(med/out[f'{mode}_med'][i] - 1))
 print(f"check: direct-quantile medians agree with the table medians to {100*maxd:.1f}% (worst of 2 x {len(range(0,NS,9))+len(range(NS,len(GAL),2))} galaxies)")
+# goodness-of-fit outliers (outside the central 98% of the predictive distribution) from gof_dwarfs_scat.out
+import re
+for line in open(os.path.join(HERE, 'gof_dwarfs_scat.out')):
+    m = re.match(r"(TC|LCDM)\s.*galaxies outside the central 98%: (.*)$", line.strip())
+    if m:
+        key = 'surv' if m.group(1) == 'TC' else 'LCDM'
+        out[f'{key}_out'] = np.array([x.strip() for x in m.group(2).split(',') if x.strip() and x.strip() != 'none'] or [''])
 np.savez(os.path.join(HERE, 'fig_dwarfs_adopted.npz'), **out)
 r = {m: out[f'{m}_med']/out['obs'] for m in PAR}
 for m in PAR:

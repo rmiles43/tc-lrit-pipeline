@@ -256,6 +256,10 @@ if 'II4' in which:   # dwarfs at the adopted model (TC-LRIT II, Section 11): fig
         ax.errorbar(d['L'][sat],r[sat],yerr=[elo[sat],ehi[sat]],fmt='o',ms=3.5,color=col,alpha=0.6,elinewidth=0.7,capsize=0,label='satellites (67)')
         ax.errorbar(d['L'][iso],r[iso],yerr=[elo[iso],ehi[iso]],fmt='D',ms=5,mfc='white',mec=col,ecolor=col,mew=1.3,elinewidth=0.9,capsize=0,label='isolated dwarfs (12)')
         ax.plot(d['L'][tid],r[tid],'x',color=GR,ms=6,mew=1.3,label='tidally disrupting (cut)')
+        for nm in (d[f'{mode}_out'] if f'{mode}_out' in d.files else []):
+            if nm and nm in list(d['name']):
+                j=list(d['name']).index(nm); ax.plot(d['L'][j],r[j],'o',ms=11,mfc='none',mec='k',mew=1.1,label='outside central 98% (goodness of fit)')
+                ax.annotate(nm,(d['L'][j],r[j]),(d['L'][j]*2.5,r[j]*1.5),fontsize=7,color='#444',arrowprops=dict(arrowstyle='-',color='#999',lw=0.7))
         k=list(d['name']).index('IC 1613'); ax.annotate('IC 1613',(d['L'][k],r[k]),(d['L'][k]*0.08,r[k]*1.35),fontsize=7,color='#444',arrowprops=dict(arrowstyle='-',color='#999',lw=0.7))
         fs=float(d['f']) if 'f' in d.files else 0.0
         if fs>0: ax.axhspan(1-fs,1+fs,color='#ececec',zorder=0,lw=0,label=f'shared intrinsic scatter (±{100*fs:.0f}%)')
