@@ -1,0 +1,6 @@
+STRIP=NONE PERI=1.0 STRIPTC=1
+corrected sample: 70 satellites; NGC 147/185 main body mc
+EST=wolf BIN=fit CUT=pace SCAT=elves ALPHA=2.39 MMIN=8.0: 67 satellites + 12 isolated dwarfs
+TC   : -2lnL 270.61 (grid 270.61; Simpson 270.83) at log A 6.283, sigma ELVES, sigma_b 0.00 km/s | satellites 207.8, isolated 62.8, faint isolated 7.6
+LCDM : -2lnL 211.56 (grid 211.58; Simpson 211.77) at log A 5.928, sigma ELVES, sigma_b 1.55 km/s | satellites 176.4, isolated 35.1, faint isolated 5.7
+LCDM - TC = -59.05 (2 parameters each, n = 79); with P12 as an extra TC parameter: dAIC -61.05, dBIC -63.42 (positive favours TC)

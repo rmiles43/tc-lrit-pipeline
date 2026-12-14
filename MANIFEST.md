@@ -389,3 +389,12 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
 | Fixed-sigma rows with the faint isolated subtotal; Harris NGC 147 variant (`CORR=harris`) | `paper4/satellites/fit_scatter_faint.py` | `fit_scatter_faint.out` |
 Tables `fit_scatter_tab_*.npz` are regenerated on first run (about 1.5 min each).
 | Advance predictions of P12 at each model's fitted normalisation and scatter (FIT=floor adopted, FIT=scatter alternative); 2000-quantile convergence check | `paper4/satellites/p12_predictions_fit.py` | `p12_predictions_fit.out`, `p12_predictions_fit_check2000.out` |
+
+## Physical noise model (Paper II Section 11, referee point A2)
+| Result | Script | Output |
+|---|---|---|
+| ELVES growing scatter (slope 2.39), binaries, Pace et al. 2022 tidal cut, Jeans or Wolf estimator; variants | `paper4/satellites/fit_noise.py` (env EST, BIN, CUT, SCAT, MMIN, FLOOR, SBFIX, ALPHA) | `fit_noise_*.out` (adopted: `fit_noise_E_jeans_bin_cut.out`) |
+| Validation: reproduces fit_scatter.py at constant scatter | `fit_noise.py` (EST=jeans BIN=0 CUT=none SCAT=free) | `fit_noise_validate.out` |
+| Direct check of the adopted fit: 1000 halo masses per galaxy, predict() directly, no table | `paper4/satellites/fit_noise_check.py` | `fit_noise_check.out` |
+| Advance predictions under the adopted model (FIT=elves) | `paper4/satellites/p12_predictions_fit.py` | `p12_predictions_elves.out` |
+Wolf tables `fit_noise_tab_wolf.npz` are regenerated on first run.

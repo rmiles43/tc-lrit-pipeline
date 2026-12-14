@@ -1,0 +1,12 @@
+STRIP=NONE PERI=1.0 STRIPTC=1
+corrected sample: 70 satellites; NGC 147/185 main body mc
+EST=jeans BIN=fit CUT=pace SCAT=elves ALPHA=2.39 MMIN=8.0: 67 satellites + 12 isolated dwarfs
+/home/claude/work/pipeline/paper4/satellites/fit_noise.py:70: RuntimeWarning: invalid value encountered in divide
+  return w / np.trapezoid(w, MG, axis=1)[:, None]
+/home/claude/work/pipeline/paper4/satellites/fit_noise.py:70: RuntimeWarning: divide by zero encountered in divide
+  return w / np.trapezoid(w, MG, axis=1)[:, None]
+   floor fitted: 0.200
+TC   : -2lnL 177.20 (grid 177.20; Simpson 177.53) at log A 7.568, sigma ELVES, sigma_b 1.02 km/s | satellites 145.5, isolated 31.7, faint isolated 10.7
+   floor fitted: 0.200
+LCDM : -2lnL 180.23 (grid 180.24; Simpson 180.53) at log A 7.335, sigma ELVES, sigma_b 1.23 km/s | satellites 152.3, isolated 27.9, faint isolated 8.3
+LCDM - TC = +3.03 (3 parameters each, n = 79); with P12 as an extra TC parameter: dAIC +1.03, dBIC -1.34 (positive favours TC)

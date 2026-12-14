@@ -1,0 +1,5 @@
+Wolf tables in 44 s
+EST=wolf BIN=fit CUT=pace SCAT=free: 67 satellites + 12 isolated dwarfs
+TC   : -2lnL 268.98 (grid 268.98; Simpson 268.97) at log A 5.635, sigma 1.699, sigma_b 1.04 km/s | satellites 207.3, isolated 61.6, faint isolated 7.7
+LCDM : -2lnL 181.85 (grid 181.85; Simpson 181.85) at log A 4.338, sigma 2.218, sigma_b 2.52 km/s | satellites 152.6, isolated 29.2, faint isolated 7.4
+LCDM - TC = -87.13 (3 parameters each, n = 79); with P12 as an extra TC parameter: dAIC -89.13, dBIC -91.50 (positive favours TC)

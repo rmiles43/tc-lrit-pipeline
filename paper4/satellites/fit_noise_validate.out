@@ -1,0 +1,4 @@
+EST=jeans BIN=0 CUT=none SCAT=free: 70 satellites + 12 isolated dwarfs
+TC   : -2lnL 244.77 (grid 244.79; Simpson 244.77) at log A 5.830, sigma 1.663, sigma_b 0.00 km/s | satellites 191.0, isolated 53.8, faint isolated 8.9
+LCDM : -2lnL 211.22 (grid 211.24; Simpson 211.22) at log A 5.094, sigma 1.867, sigma_b 0.00 km/s | satellites 181.5, isolated 29.8, faint isolated 7.8
+LCDM - TC = -33.55 (2 parameters each, n = 82); with P12 as an extra TC parameter: dAIC -35.55, dBIC -37.96 (positive favours TC)
