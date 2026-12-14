@@ -403,3 +403,5 @@ Wolf tables `fit_noise_tab_wolf.npz` are regenerated on first run.
 | Figure 4 at the adopted model (data; direct-quantile check of the medians) | `paper4/satellites/fig_dwarfs_adopted.py`; `figures/make_figs.py II4` | `fig_dwarfs_adopted.npz`, `.out`; `figures/II4_dwarfs.png` |
 | Sample size for the P12 test at 3 sigma (2 KL by integration and Monte Carlo) | `paper4/satellites/a5_sample_size.py` | `a5_sample_size.out` |
 | Leo P HI rotation against both models (TC law and deep-MOND bound) | `paper4/satellites/leoP_hi.py` | `leoP_hi.out` |
+| Rotation rule applied to every dwarf (ROTALL=1; satellites from the same Wheeler et al. table) and one shared binary dispersion | `paper4/satellites/fit_shared.py` (with fit_noise.py env) | `fit_shared_*.out` |
+| Direct checks | `fit_noise_check.py` (ROTALL) | `fit_noise_check_rotall.out`, `fit_noise_check_rotall_noIC1613.out` |

@@ -1,0 +1,5 @@
+STRIP=NONE PERI=1.0 STRIPTC=1
+corrected sample: 70 satellites; NGC 147/185 main body mc
+surv: -2lnL 188.91 (log A 6.159, sigma_b 0.0)
+LCDM: -2lnL 200.80 (log A 5.838, sigma_b 0.0)
+LCDM - TC = +11.89

@@ -15,9 +15,12 @@ TIDAL = {'Antlia II', 'Bootes III', 'Crater II'}
 ROT = float(os.environ.get('ROT', '0')); ROTK = float(os.environ.get('ROTK', '0.3333333'))
 EXCL = [x for x in os.environ.get('EXCL', '').split(',') if x]
 WROT = {'NGC 6822': (9.38, 2.77, 3.46, 3.30), 'IC 1613': (4.99, 3.96, 6.57, 1.46), 'Pegasus dIrr': (16.25, 2.56, 2.24, 29.09),
-        'Leo A': (10.93, 5.17, 4.85, 1.50), 'Aquarius': (10.47, 5.68, 5.66, 0.62)}
+        'Leo A': (10.93, 5.17, 4.85, 1.50), 'Aquarius': (10.47, 5.68, 5.66, 0.62),
+        'Canes Venatici II': (5.21, 1.83, 1.91, 1.64), 'Draco': (2.62, 0.90, 0.86, 1.99), 'Andromeda II': (11.43, 1.31, 1.33, 70.13),
+        'Andromeda VII': (6.11, 2.65, 2.59, 1.25), 'NGC 147': (17.05, 1.81, 1.91, 77.56), 'NGC 185': (10.62, 2.87, 2.48, 12.99)}
+ROTALL = int(os.environ.get('ROTALL', '0')); ISO = set(g[0] for g in FLD)
 def obs(n, s_, em, ep):
-    if ROT > 0 and n in WROT and WROT[n][3] > ROT:
+    if ROT > 0 and n in WROT and WROT[n][3] > ROT and (ROTALL or n in ISO):
         v, vp, vm, _ = WROT[n]; se = np.sqrt(s_**2 + ROTK*v**2)
         return se, np.sqrt((s_*em)**2 + (ROTK*v*vm)**2)/se, np.sqrt((s_*ep)**2 + (ROTK*v*vp)**2)/se
     return s_, em, ep

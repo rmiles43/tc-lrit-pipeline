@@ -1,0 +1,5 @@
+EST=jeans CUT=pace SCAT=elves ROT=1.0 ROTK=0.500 ROTALL=1 EXCL=[]: n = 79
+separately: TC sigma_b 0.00 -> 206.51; LCDM sigma_b 0.70 -> 206.37; LCDM - TC = -0.14
+shared sigma_b = 0.000 km/s: TC 206.51 (log A 6.139; Nelder-Mead 206.51), LCDM 206.53 (log A 5.805; Nelder-Mead 206.53); LCDM - TC = +0.02
+   shared sigma_b is one parameter for both; each model has 1 of its own: dAIC = dBIC = +0.02; with P12: dAIC -1.98, dBIC -4.35 (positive favours TC)
+   LCDM - TC at fixed sigma_b: 0.0: +0.0, 0.1: +0.0, 0.5: -0.5, 0.9: -1.8, 1.0: -2.0, 1.1: -2.2, 1.5: -4.7, 1.9: -8.3, 2.0: -8.8

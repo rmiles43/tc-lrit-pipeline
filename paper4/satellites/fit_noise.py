@@ -20,6 +20,7 @@ integrated on log M = 3-16 in steps of 0.01 (trapezoid); with constant sigma thi
   ROT  = <ln B>        rotation support of the isolated dwarfs, as for NGC 147: sigma_eff^2 = sigma^2 + k v_rot^2 (ROTK = k,
                        default 1/3), applied where Wheeler et al. (2017) find rotation favoured with ln B_rot > ROT
                        (0 = off; 1 = at least weak; 3 = at least moderate). v_rot from their Table 1; errors propagated.
+  ROTALL = 1           apply the same rule to the satellites as well (default: isolated dwarfs only).
   EXCL = name,...      drop named galaxies (sensitivity only).
 Usage: EST=wolf BIN=fit CUT=pace SCAT=free python3 fit_noise.py
 """
@@ -62,10 +63,14 @@ if EST == 'wolf':
 # Wheeler et al. 2017, Table 1: v_rot (km/s, +err, -err) and ln B_rot for the isolated dwarfs
 WROT = {'NGC 6822': (9.38, 2.77, 3.46, 3.30), 'IC 1613': (4.99, 3.96, 6.57, 1.46), 'VV 124': (5.22, 8.98, 5.25, -0.47),
         'Pegasus dIrr': (16.25, 2.56, 2.24, 29.09), 'Leo A': (10.93, 5.17, 4.85, 1.50), 'Cetus': (0.15, 2.75, 4.65, -1.46),
-        'Aquarius': (10.47, 5.68, 5.66, 0.62), 'Leo T': (0.66, 8.20, 7.13, -0.64), 'Tucana': (4.79, 8.99, 8.64, -0.25)}
+        'Aquarius': (10.47, 5.68, 5.66, 0.62), 'Leo T': (0.66, 8.20, 7.13, -0.64), 'Tucana': (4.79, 8.99, 8.64, -0.25),
+        # satellites with ln B_rot > 1 in the same table (ROTALL=1); the others have ln B_rot < 1 and are unchanged
+        'Canes Venatici II': (5.21, 1.83, 1.91, 1.64), 'Draco': (2.62, 0.90, 0.86, 1.99), 'Andromeda II': (11.43, 1.31, 1.33, 70.13),
+        'Andromeda VII': (6.11, 2.65, 2.59, 1.25), 'NGC 147': (17.05, 1.81, 1.91, 77.56), 'NGC 185': (10.62, 2.87, 2.48, 12.99)}
+ROTALL = int(os.environ.get('ROTALL', '0'))
 if ROT > 0:
     S0, EM0_, EP0_ = S.copy(), EM.copy(), EP.copy()
-    for i in range(NS, len(GAL)):
+    for i in range(0 if ROTALL else NS, len(GAL)):
         n = GAL[i][0]
         if n in WROT and WROT[n][3] > ROT:
             v, vp, vm, _ = WROT[n]; se = np.sqrt(S0[i]**2 + ROTK*v**2)
