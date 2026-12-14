@@ -1,0 +1,4 @@
+TC   (log A 6.226, sigma_b 0.00): T_obs = 217.55 for 79 galaxies; predictive mean 162.9, 95% range 141.2-187.8; p = 2.5e-05 (Monte Carlo, 40000; 1 exceed) | 4.1e-05 (exact); PIT KS p = 0.50; galaxies outside the central 98%: Fornax, Hercules, Cassiopeia III, NGC 6822, IC 1613
+     most discrepant: IC 1613 (u = 0.000), Fornax (u = 0.000), Cassiopeia III (u = 0.001), Hercules (u = 0.001), NGC 6822 (u = 0.998)
+LCDM (log A 5.892, sigma_b 0.00): T_obs = 210.98 for 79 galaxies; predictive mean 170.9, 95% range 150.3-194.8; p = 1.3e-03 (Monte Carlo, 40000; 51 exceed) | 9.3e-04 (exact); PIT KS p = 0.78; galaxies outside the central 98%: Eridanus IV, Hercules, Andromeda XXV, NGC 185, NGC 6822
+     most discrepant: NGC 6822 (u = 1.000), NGC 185 (u = 1.000), Hercules (u = 0.001), Andromeda XXV (u = 0.009), Eridanus IV (u = 0.990)

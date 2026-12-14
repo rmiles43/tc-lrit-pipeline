@@ -51,7 +51,7 @@ for mode in ('surv', 'LCDM'):
     dT = 0.02; NT = int(4000/dT); pdfT = np.zeros(NT); pdfT[0] = 1.0; u = []
     for i in idx:
         w = w_all[i]; scale = max(EP[i], EM[i])
-        Sg = np.linspace(max(0.0, po_all[i].min() - 8*scale), po_all[i].max() + 8*scale, 3000)
+        Sg = np.linspace(po_all[i].min() - 8*scale, po_all[i].max() + 8*scale, 3000)   # untruncated: the likelihood's error model
         e = np.where(Sg[:, None] < po_all[i][None, :], EP[i], EM[i])      # residual below the prediction uses EP
         dens = np.trapezoid(w[None, :]*np.exp(-0.5*((Sg[:, None] - po_all[i][None, :])/e)**2)*np.sqrt(2/np.pi)/(EP[i] + EM[i]), MG, axis=1)
         dens /= np.trapezoid(dens, Sg)
