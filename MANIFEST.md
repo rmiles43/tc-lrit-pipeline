@@ -404,4 +404,5 @@ Wolf tables `fit_noise_tab_wolf.npz` are regenerated on first run.
 | Sample size for the P12 test at 3 sigma (2 KL by integration and Monte Carlo) | `paper4/satellites/a5_sample_size.py` | `a5_sample_size.out` |
 | Leo P HI rotation against both models (TC law and deep-MOND bound) | `paper4/satellites/leoP_hi.py` | `leoP_hi.out` |
 | Rotation rule applied to every dwarf (ROTALL=1; satellites from the same Wheeler et al. table) and one shared binary dispersion | `paper4/satellites/fit_shared.py` (with fit_noise.py env) | `fit_shared_*.out` |
+| Table splits for Section 11; Wolf estimator under the adopted rules | `paper4/satellites/table_splits.py`; `fit_shared.py` (EST=wolf) | `table_splits.out`; `fit_shared_all_wolf.out` |
 | Direct checks | `fit_noise_check.py` (ROTALL) | `fit_noise_check_rotall.out`, `fit_noise_check_rotall_noIC1613.out` |
