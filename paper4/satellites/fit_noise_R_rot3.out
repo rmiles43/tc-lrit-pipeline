@@ -1,0 +1,8 @@
+STRIP=NONE PERI=1.0 STRIPTC=1
+corrected sample: 70 satellites; NGC 147/185 main body mc
+   rotation: NGC 6822 sigma 23.2 -> 23.82 (-1.25/+1.22)
+   rotation: Pegasus dIrr sigma 12.3 -> 15.47 (-1.17/+1.31)
+EST=jeans BIN=fit CUT=pace SCAT=elves ALPHA=2.39 ROT=3.0 ROTK=0.333 EXCL=[] MMIN=8.0: 67 satellites + 12 isolated dwarfs
+TC   : -2lnL 221.89 (grid 221.89; Simpson 222.13) at log A 6.280, sigma ELVES, sigma_b 0.00 km/s | satellites 165.3, isolated 56.6, faint isolated 8.3
+LCDM : -2lnL 203.83 (grid 203.85; Simpson 204.04) at log A 6.060, sigma ELVES, sigma_b 0.86 km/s | satellites 168.7, isolated 35.1, faint isolated 6.6
+LCDM - TC = -18.06 (2 parameters each, n = 79); with P12 as an extra TC parameter: dAIC -20.06, dBIC -22.43 (positive favours TC)

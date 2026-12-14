@@ -398,3 +398,5 @@ Tables `fit_scatter_tab_*.npz` are regenerated on first run (about 1.5 min each)
 | Direct check of the adopted fit: 1000 halo masses per galaxy, predict() directly, no table | `paper4/satellites/fit_noise_check.py` | `fit_noise_check.out` |
 | Advance predictions under the adopted model (FIT=elves) | `paper4/satellites/p12_predictions_fit.py` | `p12_predictions_elves.out` |
 Wolf tables `fit_noise_tab_wolf.npz` are regenerated on first run.
+| Rotation support of the isolated dwarfs (Wheeler et al. 2017 v_rot, ln B_rot > 1 or > 3, k = 1/3 or 1/2) and IC 1613 excluded (sensitivity) | `fit_noise.py` (env ROT, ROTK, EXCL) | `fit_noise_R_*.out` |
+| Direct checks of those | `fit_noise_check.py` (env ROT, EXCL) | `fit_noise_check_rot1.out`, `fit_noise_check_noIC1613.out` |
