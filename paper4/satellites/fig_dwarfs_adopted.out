@@ -1,0 +1,10 @@
+STRIP=NONE PERI=1.0 STRIPTC=1
+corrected sample: 70 satellites; NGC 147/185 main body mc
+   rotation: NGC 6822 sigma 23.2 -> 23.82 (-1.25/+1.22)
+   rotation: IC 1613 sigma 10.8 -> 11.18 (-1.31/+1.13)
+   rotation: Pegasus dIrr sigma 12.3 -> 15.47 (-1.17/+1.31)
+   rotation: Leo A sigma 6.7 -> 9.20 (-2.11/+2.29)
+check: direct-quantile medians agree with the table medians to 0.5% (worst of 2 x 14 galaxies)
+surv: median pred/obs satellites 1.01, isolated 0.82
+LCDM: median pred/obs satellites 1.02, isolated 1.10
+saved fig_dwarfs_adopted.npz

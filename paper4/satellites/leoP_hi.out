@@ -1,0 +1,8 @@
+r = 60 arcsec = 0.471 kpc; M* = 5.46e+05 Msun
+gas/stars 1, R_e 0.15: M_b(<r) 9.44e+05 | TC (A) baryons only  10.4, with survivors  10.4 (10.4-12.4); (B) deep-MOND bound  10.6 | LCDM  14.9 (11.2-18.9) km/s
+gas/stars 1, R_e 0.25: M_b(<r) 7.52e+05 | TC (A) baryons only   9.8, with survivors   9.8 (9.8-11.1); (B) deep-MOND bound  10.6 | LCDM  14.9 (11.1-18.8) km/s
+gas/stars 1, R_e 0.34: M_b(<r) 5.82e+05 | TC (A) baryons only   9.2, with survivors   9.2 (9.2-10.5); (B) deep-MOND bound  10.6 | LCDM  14.8 (11.1-18.8) km/s
+gas/stars 2, R_e 0.15: M_b(<r) 1.42e+06 | TC (A) baryons only  11.6, with survivors  11.6 (11.6-13.4); (B) deep-MOND bound  11.7 | LCDM  15.1 (11.4-19.0) km/s
+gas/stars 2, R_e 0.25: M_b(<r) 1.13e+06 | TC (A) baryons only  10.9, with survivors  10.9 (10.9-12.1); (B) deep-MOND bound  11.7 | LCDM  15.0 (11.3-18.9) km/s
+gas/stars 2, R_e 0.34: M_b(<r) 8.73e+05 | TC (A) baryons only  10.2, with survivors  10.2 (10.2-11.4); (B) deep-MOND bound  11.7 | LCDM  14.9 (11.2-18.9) km/s
+observed: V_c = 15 +- 5 km/s (Bernstein-Cooper et al. 2014)

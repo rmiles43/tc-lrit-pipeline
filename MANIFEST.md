@@ -400,3 +400,6 @@ Tables `fit_scatter_tab_*.npz` are regenerated on first run (about 1.5 min each)
 Wolf tables `fit_noise_tab_wolf.npz` are regenerated on first run.
 | Rotation support of the isolated dwarfs (Wheeler et al. 2017 v_rot, ln B_rot > 1 or > 3, k = 1/3 or 1/2) and IC 1613 excluded (sensitivity) | `fit_noise.py` (env ROT, ROTK, EXCL) | `fit_noise_R_*.out` |
 | Direct checks of those | `fit_noise_check.py` (env ROT, EXCL) | `fit_noise_check_rot1.out`, `fit_noise_check_noIC1613.out` |
+| Figure 4 at the adopted model (data; direct-quantile check of the medians) | `paper4/satellites/fig_dwarfs_adopted.py`; `figures/make_figs.py II4` | `fig_dwarfs_adopted.npz`, `.out`; `figures/II4_dwarfs.png` |
+| Sample size for the P12 test at 3 sigma (2 KL by integration and Monte Carlo) | `paper4/satellites/a5_sample_size.py` | `a5_sample_size.out` |
+| Leo P HI rotation against both models (TC law and deep-MOND bound) | `paper4/satellites/leoP_hi.py` | `leoP_hi.out` |
