@@ -1,0 +1,38 @@
+"""TC-LRIT II Section 11: advance predictions of P12 at each model's fitted normalisation and scatter (fit_scatter.py,
+fit_scatter_floor.py), instead of the shared A = 1e8 and 0.6 dex of p12_predictions.py.
+FIT=floor : scatter + 22% error floor fitted (adopted):  TC log A 7.698, sigma 1.128; LCDM log A 7.436, sigma 1.255
+FIT=scatter: scatter alone fitted:                       TC log A 5.830, sigma 1.663; LCDM log A 5.094, sigma 1.867
+The floor describes measurement noise, so it widens what a measurement would show but not the model's spread; the ranges
+below are the model's (halo-mass) 16-84% range only. Halo masses: NQ stratified quantiles of the log-normal (default 400).
+Usage: FIT=floor NQ=400 python3 p12_predictions_fit.py"""
+import os, sys, numpy as np
+from scipy.stats import norm
+HERE = os.path.dirname(os.path.abspath(__file__))
+src = open(os.path.join(HERE, 'p12_predictions.py')).read()
+src = src[:src.index('print(f"Adopted model')]
+exec(compile(src, 'p12_core', 'exec'))
+FIT = os.environ.get('FIT', 'floor'); NQ = int(os.environ.get('NQ', '400'))
+PAR = {'floor': {'TC': (7.698, 1.128), 'LCDM': (7.436, 1.255)}, 'scatter': {'TC': (5.830, 1.663), 'LCDM': (5.094, 1.867)}}[FIT]
+q = norm.ppf((np.arange(NQ) + 0.5) / NQ)
+def masses(L, U, la, sg):
+    m0 = 10 + np.log10(U*L/10**la)/ALPHA; sm = sg/ALPHA; return 10**(m0 - 0.9*np.log(10)*sm**2 + sm*q)
+def pct(v): return np.percentile(v, [50, 16, 84])
+def run(n, L, Re, U, h, d):
+    UL[n] = U
+    laT, sT = PAR['TC']; laL, sL = PAR['LCDM']
+    p12 = []; tca = []; B = []; surv = []; fs = []
+    for Mp in masses(L, U, laT, sT):
+        c = cDM(Mp); rt = rjac(Mp, c, d, h); f, sB, rf = methodB_U(L, U, Re, rt, Mp, c)
+        surv.append(f > 0); fs.append(f); B.append(sB); p12.append(predict(n, h, d, L, Re, Mp, 'surv'))
+    tca = predict(n, h, d, L, Re, 1e10, 'TC')
+    lc = [predict(n, h, d, L, Re, Mp, 'LCDM') for Mp in masses(L, U, laL, sL)]
+    return np.mean(surv), np.mean(fs), pct(p12), pct(B), tca, pct(lc)
+print(f"FIT={FIT} ({PAR}); NQ={NQ}; dispersions in km/s, median (16-84%) over each model's halo distribution")
+print(f"{'Galaxy':17s} {'P(surv)':>7s} {'E[f]':>5s} | {'TC, P12 (Jeans)':>18s} {'TC, P12 (4/3 R_e)':>18s} {'TC alone':>8s} {'LCDM':>18s}")
+f3 = lambda t: f"{t[0]:5.1f} ({t[1]:.1f}-{t[2]:.1f})"
+for lab, rows_ in (('advance', NEW), ('check', [(n, L, Re, U, h, d) for n, L, Re, U, h, d, s in CHECK])):
+    print(f"-- {lab}")
+    for n, L, Re, U, h, d in rows_:
+        ps, fs, a, b, t, l = run(n, L, Re, U, h, d)
+        extra = f" | observed {[x for x in CHECK if x[0] == n][0][6]:.1f}" if lab == 'check' else ''
+        print(f"{n:17s} {ps:7.2f} {fs:5.2f} | {f3(a):>18s} {f3(b):>18s} {t:8.1f} {f3(l):>18s}{extra}", flush=True)

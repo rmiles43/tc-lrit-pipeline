@@ -388,3 +388,4 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
 | Sensitivity: scatter plus fractional error floor | `paper4/satellites/fit_scatter_floor.py` | `fit_scatter_floor_*.out` |
 | Fixed-sigma rows with the faint isolated subtotal; Harris NGC 147 variant (`CORR=harris`) | `paper4/satellites/fit_scatter_faint.py` | `fit_scatter_faint.out` |
 Tables `fit_scatter_tab_*.npz` are regenerated on first run (about 1.5 min each).
+| Advance predictions of P12 at each model's fitted normalisation and scatter (FIT=floor adopted, FIT=scatter alternative); 2000-quantile convergence check | `paper4/satellites/p12_predictions_fit.py` | `p12_predictions_fit.out`, `p12_predictions_fit_check2000.out` |
