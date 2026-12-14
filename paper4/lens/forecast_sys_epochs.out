@@ -1,0 +1,11 @@
+Planck 2018      z_T=0.037 f_b=0.035 current  N=147: vs LCDM 2.2 sigma, vs MOND 3.2 sigma | Monte Carlo 400: median 2.0 sigma, mean dchi2 3.7, P(dchi2>9) 0.13
+Planck 2018      z_T=0.037 f_b=0.035 Stage IV N=221: vs LCDM 4.7 sigma, vs MOND 6.4 sigma
+Planck 2018      z_T=0.037 f_b=0.005 current  N=147: vs LCDM 3.1 sigma, vs MOND 4.9 sigma | Monte Carlo 400: median 2.9 sigma, mean dchi2 8.1, P(dchi2>9) 0.46
+Planck 2018      z_T=0.037 f_b=0.005 Stage IV N=221: vs LCDM 6.4 sigma, vs MOND 9.1 sigma
+Planck -1 sigma  z_T=0.049 f_b=0.035 current  N=342: vs LCDM 3.7 sigma, vs MOND 4.7 sigma
+Planck -1 sigma  z_T=0.049 f_b=0.035 Stage IV N=513: vs LCDM 7.9 sigma, vs MOND 9.6 sigma
+Planck -1 sigma  z_T=0.049 f_b=0.005 current  N=342: vs LCDM 5.1 sigma, vs MOND 7.2 sigma
+Planck -1 sigma  z_T=0.049 f_b=0.005 Stage IV N=513: vs LCDM 11.0 sigma, vs MOND 14.0 sigma
+Planck +1 sigma  z_T=0.026 f_b=0.035 current  N=50: vs LCDM 1.1 sigma, vs MOND 2.0 sigma
+Planck +1 sigma  z_T=0.026 f_b=0.035 Stage IV N=74: vs LCDM 2.4 sigma, vs MOND 3.6 sigma
+Planck +1 sigma  z_T=0.026 f_b=0.005 current  N=50: vs LCDM 1.5 sigma, vs MOND 2.9 sigma
