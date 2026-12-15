@@ -7,13 +7,14 @@ barycentre: group lensing) are charged in TC-LRIT IV with those data, not here. 
 import numpy as np
 n_dw, n_mw = 79, 10
 rows = [  # (term, d(-2lnL) LCDM - TC or None, AIC nats, BIC nats, source)
-    ("Local Group dwarfs, adopted model (shared intrinsic scatter)", 5.72, 0.0, 0.0, "Section 11: LCDM - TC = +5.72"),
-    ("P12 (tidal boundary), one TC parameter", None, -1.0, -0.5*np.log(n_dw), "Section 12; ln 79 / 2"),
-    ("Milky Way outer mass, 20-100 kpc", -(14.6 - 7.7), 0.0, 0.0, "Section 9 table: chi2 14.6 (TC, wall) vs 7.7 (LCDM)"),
-    ("'Why now': observer within 0.44 Gyr of the switch", None, -2.8, -2.8, "Section 9: probability 0.06"),
-    ("P11 look-elsewhere (1 of 7 cosmic-field laws)", None, -np.log(7), -np.log(7), "Section 12: factor about 7"),
-    ("Nucleon clock P10 (1 of 3 clocks)", None, -np.log(3), -np.log(3), "Section 12: three clocks tried"),
-    ("Wall-vertex reading (1 of 13 candidate rules)", None, -np.log(13), -np.log(13), "Section 12: thirteen candidates"),
+    ("Local Group dwarfs, adopted model (shared intrinsic scatter)", 5.72, 0.0, 0.0, "Section 10: LCDM - TC = +5.72 (exploratory)"),
+    ("P12 (tidal boundary), one TC parameter", None, -1.0, -0.5*np.log(n_dw), "Section 10; ln 79 / 2"),
+    ("P12 look-elsewhere (1 of 7 responses to the faint dwarfs)", None, -np.log(7), -np.log(7), "Section 11: three boundaries + four other responses (bounding.py, dwarf_alternatives.py); ln 3 if boundaries only"),
+    ("Milky Way outer mass, 20-100 kpc", -(14.6 - 7.7), 0.0, 0.0, "Section 10 table: chi2 14.6 (TC, wall) vs 7.7 (LCDM)"),
+    ("'Why now': observer within 0.44 Gyr of the switch", None, -2.8, -2.8, "Section 8: probability 0.06"),
+    ("P11 look-elsewhere (1 of 7 cosmic-field laws)", None, -np.log(7), -np.log(7), "Section 11: factor about 7"),
+    ("Nucleon clock P10 (1 of 3 clocks)", None, -np.log(3), -np.log(3), "Section 11: three clocks tried"),
+    ("Wall-vertex reading (1 of 13 candidate rules)", None, -np.log(13), -np.log(13), "Section 11: thirteen candidates"),
 ]
 print(f"{'term':58s} {'ln B (AIC)':>10s} {'ln B (BIC)':>10s}  source")
 tA = tB = 0.0
@@ -26,5 +27,7 @@ data = sum(d for _, d, _, _, _ in rows if d is not None)/2
 penA = sum(a for _, d, a, _, _ in rows); penB = sum(b for _, d, _, b, _ in rows)
 print(f"check: data {data:+.2f} nats, penalties {penA:+.2f} (AIC) / {penB:+.2f} (BIC); totals {data + penA:+.2f} / {data + penB:+.2f}")
 print("Not charged here (their data are fitted in TC-LRIT IV): deficit cap, spherical capacity, barycentre.")
+d0 = rows[0][1]/2
+print(f"Without the exploratory dwarf term (pre-registered dwarf test confirmatory): {tA - d0:+.2f} (AIC) / {tB - d0:+.2f} (BIC)")
 print(f"Without the intrinsic scatter the dwarf term is -3.30 (LCDM by 6.6), and the totals fall by 6.16 nats.")
-print(f"The lensing test is not in the table: current data are forecast at about 1.7 sigma (ln B ~ 1.4) and Stage IV at 3.5 sigma (ln B ~ 6) if TC is right.")
+print(f"The lensing test is not in the table: current data are forecast at 1.4 sigma with all systematics (ln B ~ 1) and Stage IV at 2.7-3.7 sigma (ln B ~ 4-7) if TC is right.")
