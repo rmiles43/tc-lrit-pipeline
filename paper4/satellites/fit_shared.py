@@ -1,4 +1,4 @@
-"""TC-LRIT II Section 11, referee point A2: one binary dispersion sigma_b shared by TC and Lambda-CDM.
+"""TC-LRIT II Section 10 and Appendix C, referee point A2: one binary dispersion sigma_b shared by TC and Lambda-CDM.
 For each sigma_b on a grid (0-3 km/s, step 0.05) each model refits its normalisation; the shared value maximises the summed
 likelihood of the two models (binaries are a property of the stars, so one value serves both); the comparison is quoted there and
 across 0-2 km/s. Two optimisers for the normalisation (bounded scalar search; grid + Nelder-Mead). Environment as fit_noise.py

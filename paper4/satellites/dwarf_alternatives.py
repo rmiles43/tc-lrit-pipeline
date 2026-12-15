@@ -1,4 +1,4 @@
-"""TC-LRIT II, Section 11: ways to give faint dwarfs more effective mass under TC, each tested.
+"""TC-LRIT II, Section 10 and Appendix C: ways to give faint dwarfs more effective mass under TC, each tested.
 1. Later switch for low-mass systems (P10): switch epochs by baryonic mass.            -> all switched 0.15-0.21 Gyr ago
 2. Non-equilibrium after conversion: central mass before/after, removal time vs t_dyn.  -> removal ~0.3 Myr, 4-7 t_dyn since
 3. A background acceleration floor (from the cosmic field of P11): SPARC chi2.          -> excluded

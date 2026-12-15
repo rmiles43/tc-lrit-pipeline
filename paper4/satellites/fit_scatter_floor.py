@@ -1,4 +1,4 @@
-"""TC-LRIT II Section 11, sensitivity: fit the stellar-to-halo scatter sigma together with a fractional error floor f
+"""TC-LRIT II Section 10 and Appendix C, sensitivity: fit the stellar-to-halo scatter sigma together with a fractional error floor f
 on each measured dispersion (errors -> sqrt(err^2 + (f s)^2)), normalisation A refitted; Gaussian normalisation included.
 Same tables and integral as fit_scatter.py (trapezoid on log M_h step 0.01). Two optimisers: grid then Nelder-Mead.
 Usage: STRIP=NONE PERI=1.0 python3 fit_scatter_floor.py   (needs fit_scatter_tab_<STRIP>_<PERI>.npz)"""

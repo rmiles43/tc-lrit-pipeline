@@ -1,4 +1,4 @@
-"""Group-lensing forecast at the current switch epoch (TC-LRIT II Section 11, TC-LRIT IV Section 7).
+"""Group-lensing forecast at the current switch epoch (TC-LRIT II Section 10, TC-LRIT IV Section 7).
 
 Updates forecast2.py, which used z_T = 0.062 and an assumed 140 gas-poor groups over 0.01 < z < 0.05:
   * the switch epoch is an input (group epoch 0.037 for Planck 2018; 0.049 / 0.026 at Planck -/+1 sigma in Omega_m);

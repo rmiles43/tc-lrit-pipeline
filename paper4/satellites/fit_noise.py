@@ -1,4 +1,4 @@
-"""TC-LRIT II Section 11, referee point A2: a physical noise model in place of the flat 22% error floor.
+"""TC-LRIT II Section 10 and Appendix C, referee point A2: a physical noise model in place of the flat 22% error floor.
 The same model is applied to TC (P12 survivors) and Lambda-CDM; slope 2.4, population M*/L, main-body photometry.
 
 Components (environment switches):

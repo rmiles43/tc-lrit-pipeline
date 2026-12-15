@@ -235,7 +235,7 @@ if 'I7' in which:
     ax.legend(loc='upper left',bbox_to_anchor=(0.1,1.0),fontsize=8)
     ax.set_title('Planck and DESI allow the plate to form any time before a ≈ 5 × 10⁻⁶',fontsize=9,loc='left'); save(f,'I7_planck_profile')
 
-if 'II3' in which:   # the switch barrier F(n) near the critical nucleus (TC-LRIT II, Section 9)
+if 'II3' in which:   # the switch barrier F(n) near the critical nucleus (TC-LRIT II, Section 8)
     _here=os.path.join(_tclrit_repo(),'paper3','switch'); _src=open(os.path.join(_here,'switch_exact.py')).read()
     _src=_src.split('print("1. Strip convergence')[0]+_src[_src.index('Ds=[1.7'):_src.index('print("2. W = 9')]+_src[_src.index('coef=lambda'):_src.index('Om,OL=0.315')]
     _g={'__file__':os.path.join(_here,'switch_exact.py')}; exec(_src,_g)
@@ -247,7 +247,7 @@ if 'II3' in which:   # the switch barrier F(n) near the critical nucleus (TC-LRI
     ax.set_xlabel('nucleus size n (triangles)'); ax.set_ylabel('F(n) = G(n, w_min) − ln g(n)  (nats)'); ax.set_xlim(80,200)
     ax.legend(loc='lower right',fontsize=8)
     ax.set_title('Fig. 3  Nucleation barrier of open plate in closed plate, exact contractions and shape counts',fontsize=9,loc='left'); save(f,'II3_barrier')
-if 'II4' in which:   # dwarfs at the adopted model (TC-LRIT II, Section 11): fig_dwarfs_adopted.py
+if 'II4' in which:   # dwarfs at the adopted model (TC-LRIT II, Section 10): fig_dwarfs_adopted.py
     d=np.load(os.path.join(_tclrit_repo(),'paper4','satellites','fig_dwarfs_adopted.npz'))
     f,axs=plt.subplots(1,2,figsize=(8.4,4.3),sharey=True)
     sat=~d['iso']&~d['tidal']; tid=d['tidal']; iso=d['iso']

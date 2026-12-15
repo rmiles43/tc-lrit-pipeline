@@ -1,4 +1,4 @@
-"""TC-LRIT II, Section 11: why halo scatter helps ΛCDM more than TC. For each galaxy, the response of the predicted
+"""TC-LRIT II, Section 10 and Appendix C: why halo scatter helps ΛCDM more than TC. For each galaxy, the response of the predicted
 dispersion to its halo mass, d ln sigma / d log10 M_peak (finite difference over +-0.2 dex about the median halo at
 the slope-2.4 relation, each model at its own best normalization for 0.6 dex scatter), and the range of sigma that
 a +-2 sigma spread in halo mass (+-0.5 dex at 0.6 dex in M*) allows. Check: the same with +-0.1 dex steps."""

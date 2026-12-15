@@ -1,4 +1,4 @@
-"""TC-LRIT II, Section 11: halo model with log-normal scatter sigma* (dex) in M* at fixed M_peak.
+"""TC-LRIT II, Section 10 and Appendix C: halo model with log-normal scatter sigma* (dex) in M* at fixed M_peak.
 Median relation M* = A (M_peak/1e10)^alpha. For an observed M*, log M_peak given M* is Gaussian about
 m0 = 10 + log(M*/A)/alpha with width sigma*/alpha, shifted by the subhalo mass function dN/dlnM ~ M^-0.9 by
 -0.9 ln10 (sigma*/alpha)^2. Each galaxy's likelihood is marginalized over log M_peak (Gauss-Hermite, NODES nodes);

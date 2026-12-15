@@ -1,4 +1,4 @@
-"""TC-LRIT II Section 11: the Kirby et al. (2014) comparison with population mass-to-light ratios (irregulars 1.0: NGC 6822,
+"""TC-LRIT II Section 10 and Appendix C: the Kirby et al. (2014) comparison with population mass-to-light ratios (irregulars 1.0: NGC 6822,
 IC 1613, Pegasus dIrr, Leo A, Aquarius; transition 1.5: VV 124, Phoenix, Leo T; old 2.0: Cetus, Tucana, Eridanus II,
 And XXVIII; satellites 2.0), as in the fits, in place of M*/L_V = 2 for all. TC alone, stars only; Jeans and Wolf estimators
 (field_dwarfs.py's sigma_TC). Usage: python3 kirby_pop.py"""

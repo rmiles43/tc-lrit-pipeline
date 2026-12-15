@@ -1,4 +1,4 @@
-"""TC-LRIT II, Section 11: candidate boundaries that would bound the open domain of every dwarf, satellite or field.
+"""TC-LRIT II, Section 10 and Appendix C: candidate boundaries that would bound the open domain of every dwarf, satellite or field.
 A domain keeps survivors only if its boundary r_bound lies inside r_fill, the radius within which the TC capacity
 can hold the whole closed-phase halo (beyond r_fill there is always room, Proposition 2).
 Candidates:

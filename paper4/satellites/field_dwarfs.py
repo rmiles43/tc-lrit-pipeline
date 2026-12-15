@@ -1,4 +1,4 @@
-"""TC-LRIT II, Section 11: the field-dwarf test of Proposition 4.
+"""TC-LRIT II, Section 10 and Appendix C: the field-dwarf test of Proposition 4.
 Field dwarfs have unbounded open domains, so all closed charge converts (no survivors): the prediction is TC alone
 (mode 'TC' of .work/rev6/sat_surv.py: adopted law, a0 = 0.862e-10, Plummer stars with M*/L_V = 2, isotropic Jeans),
 exactly the machinery used for the satellites, where TC alone gives a median pred/obs of 0.54.

@@ -1,4 +1,4 @@
-"""TC-LRIT II Section 11: fit the scatter of the stellar-to-halo relation instead of tabulating it.
+"""TC-LRIT II Section 10 and Appendix C: fit the scatter of the stellar-to-halo relation instead of tabulating it.
 
 sigma (dex) is the scatter of log M* at fixed halo mass, the parameter called SG in ml_efe.py / lcdm_strip.py:
 the halo mass at fixed M* is log-normal with width sigma/2.4 and the Eddington shift -0.9 ln10 (sigma/2.4)^2.

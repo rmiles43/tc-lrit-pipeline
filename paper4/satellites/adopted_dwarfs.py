@@ -1,4 +1,4 @@
-"""TC-LRIT II, Section 11: field dwarfs and satellites at the adopted halo model (alpha = 2.4, scatter 0.6 dex in M* at
+"""TC-LRIT II, Section 10 and Appendix C: field dwarfs and satellites at the adopted halo model (alpha = 2.4, scatter 0.6 dex in M* at
 fixed M_peak, A fitted: 1e8), every dwarf's open domain ending at its Jacobi radius about the nearest giant.
 Per galaxy: expected pred/obs (average over the halo-mass distribution), probability that the Jacobi radius lies inside
 r_fill (survivors), expected survivor fraction (bounding.py method B; method A, the satellites' predict(), gives the dispersions; the two were checked against each other in bounding.py)."""

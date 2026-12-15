@@ -70,13 +70,13 @@ Run `./setup_paths.sh` once (it builds `<repo>/.work`, or `$TCLRIT_WORK` if set;
 | Satellites: survivors, outer-first test, 72 and 69 samples | paper4/satellites/sat_local.py | `cd .work/emerge && python3 ../../paper4/satellites/sat_local.py` |
 | Why-now probability | paper4/whynow/whynow36.py → whynow36_0.031.out (and _0.070) | `python3 whynow36.py 0.031` (default 0.036) |
 | Group lensing ratios, ring, edge shell | paper4/lens/wall_ratios.py → wall_ratios_0.037.out (group epoch), _0.035, _0.031, _0.070 | `python3 lens/wall_ratios.py 0.037` (from .work) |
-| ΛCDM with tidally stripped subhalos (Peñarrubia et al. 2008 and Errani & Navarro 2021 tracks; pericentre = 1 or 0.5 × present distance; TC survivors stripped alike; isolated dwarfs never stripped), 0–1 dex, wide normalisation grid; unstripped baseline (NONE) and Harris bracket (TC-LRIT II Section 11) | paper4/satellites/lcdm_strip.py → strip_runs/*.out, strip_runs/summary.out | `STRIP=P08 PERI=0.5 python3 paper4/satellites/lcdm_strip.py 0.6`; `strip_runs/run_all.sh` |
+| ΛCDM with tidally stripped subhalos (Peñarrubia et al. 2008 and Errani & Navarro 2021 tracks; pericentre = 1 or 0.5 × present distance; TC survivors stripped alike; isolated dwarfs never stripped), 0–1 dex, wide normalisation grid; unstripped baseline (NONE) and Harris bracket (TC-LRIT II Section 10 and Appendix C) | paper4/satellites/lcdm_strip.py → strip_runs/*.out, strip_runs/summary.out | `STRIP=P08 PERI=0.5 python3 paper4/satellites/lcdm_strip.py 0.6`; `strip_runs/run_all.sh` |
 | TC-LRIT IV satellite table at the stellar-to-peak-mass slope of TC-LRIT II (2.4) and the original 1.8 | paper4/satellites/sat_local_slope.py → sat_local_slope24.out, sat_local_slope18.out | `cd .work/emerge && SLOPE=2.4 python3 ../../paper4/satellites/sat_local_slope.py` |
 | P12 advance predictions (Tucana B, Pegasus W, Leo P) with a check on the measured faint dwarfs; two TC methods | paper4/satellites/p12_predictions.py → p12_predictions.out | `python3 paper4/satellites/p12_predictions.py` |
 | TC-LRIT II Figures 3 (barrier) and 4 (dwarfs) | figures/make_figs.py II3, II4; data paper4/satellites/fig_dwarfs_data.py → fig_dwarfs_data.npz, .out | `python3 figures/make_figs.py II3 II4` |
 | Milky Way outer-mass fit at z_T = 0.031 for a0 = 0.862 / 0.90 / 1.00 (TC-LRIT IV Section 5) | paper4/mw/zt031_a0.py → zt031_a0.out | `python3 paper4/mw/zt031_a0.py` |
 | Dwarf wall bound below the dwarf switch (TC-LRIT IV Section 7) | paper4/lens/dwarf_walls.py → dwarf_walls.out | `python3 paper4/lens/dwarf_walls.py` |
-| Lensing forecast at the switch epoch (z_T = 0.037 and Planck ±1σ), group counts from Sheth–Tormen and Tinker 2008, Monte Carlo check (TC-LRIT II Section 11, TC-LRIT IV Section 7) | paper4/lens/forecast_zt.py → forecast_zt.out; forecast_zt_table.py → forecast_zt_table.out (TC-LRIT IV table); epoch_checks.py → epoch_checks.out (shell fractions, slope, ratio across Planck ±1σ); forecast2.py at z_T = 0.062 → forecast2_zT0.062.out | `python3 lens/forecast_zt.py` (from .work) |
+| Lensing forecast at the switch epoch (z_T = 0.037 and Planck ±1σ), group counts from Sheth–Tormen and Tinker 2008, Monte Carlo check (TC-LRIT II Section 10, TC-LRIT IV Section 7) | paper4/lens/forecast_zt.py → forecast_zt.out; forecast_zt_table.py → forecast_zt_table.out (TC-LRIT IV table); epoch_checks.py → epoch_checks.out (shell fractions, slope, ratio across Planck ±1σ); forecast2.py at z_T = 0.062 → forecast2_zT0.062.out | `python3 lens/forecast_zt.py` (from .work) |
 | Lensing forecast with LSS covariance | paper4/lens/forecast2.py (+ lss.py, forecast.py) | `python3 lens/forecast2.py` |
 | ATLAS3D Jeans models | paper4/atlas3d/ | see scripts |
 | DiskMass phantom geometry | paper4/diskmass/ | see scripts |
@@ -380,7 +380,7 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
   Paper I scripts; 8 figures), 1177 s. Paper I code paragraph and the cover letter cite this tag and DOI.
 
 
-## Fitted stellar-to-halo scatter (Paper II Section 11, referee point 1)
+## Fitted stellar-to-halo scatter (Paper II Section 10 and Appendix C, referee point 1)
 | Result | Script | Output |
 |---|---|---|
 | Scatter sigma fitted with A, both models; profiles; exact-quadrature fixed-sigma rows; checks (A) 7-node Hermite, (C) Simpson 4x, (D) 2000 direct quantiles | `paper4/satellites/fit_scatter.py` (`STRIP=NONE PERI=1.0`) | `fit_scatter_NONE_1.0.out` |
@@ -390,7 +390,7 @@ c2_coherence.py (by transfer_pheno.py; its numbers still agree).
 Tables `fit_scatter_tab_*.npz` are regenerated on first run (about 1.5 min each).
 | Advance predictions of P12 at each model's fitted normalisation and scatter (FIT=floor adopted, FIT=scatter alternative); 2000-quantile convergence check | `paper4/satellites/p12_predictions_fit.py` | `p12_predictions_fit.out`, `p12_predictions_fit_check2000.out` |
 
-## Physical noise model (Paper II Section 11, referee point A2)
+## Physical noise model (Paper II Section 10 and Appendix C, referee point A2)
 | Result | Script | Output |
 |---|---|---|
 | ELVES growing scatter (slope 2.39), binaries, Pace et al. 2022 tidal cut, Jeans or Wolf estimator; variants | `paper4/satellites/fit_noise.py` (env EST, BIN, CUT, SCAT, MMIN, FLOOR, SBFIX, ALPHA) | `fit_noise_*.out` (adopted: `fit_noise_E_jeans_bin_cut.out`) |

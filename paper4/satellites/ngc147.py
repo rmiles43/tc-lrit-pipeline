@@ -1,4 +1,4 @@
-"""TC-LRIT II, Section 11: NGC 147. The pipeline takes M_V = -16.57 and R_e = 1.05 kpc (circularized) from
+"""TC-LRIT II, Section 10 and Appendix C: NGC 147. The pipeline takes M_V = -16.57 and R_e = 1.05 kpc (circularized) from
 Crnojevic et al. 2014, whose photometry reaches mu_g ~ 32 and includes the symmetric tidal tails; the dispersion
 (16 +- 1 km/s, Geha et al. 2010) is measured on the main body (r_eff ~ 1.75'). Main-body alternatives:
 M_V = -14.6 (McConnachie 2012) or -15.46 (Harris et al. 2013); R_e = 623 pc semi-major (McConnachie 2012) or

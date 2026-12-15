@@ -1,4 +1,4 @@
-"""TC-LRIT II Section 11: advance predictions of P12 at each model's fitted normalisation and scatter (fit_scatter.py,
+"""TC-LRIT II Section 10 and Appendix C: advance predictions of P12 at each model's fitted normalisation and scatter (fit_scatter.py,
 fit_scatter_floor.py), instead of the shared A = 1e8 and 0.6 dex of p12_predictions.py.
 FIT=floor : scatter + 22% error floor fitted (adopted):  TC log A 7.698, sigma 1.128; LCDM log A 7.436, sigma 1.255
 FIT=scatter: scatter alone fitted:                       TC log A 5.830, sigma 1.663; LCDM log A 5.094, sigma 1.867

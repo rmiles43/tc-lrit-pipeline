@@ -1,4 +1,4 @@
-"""Group-lensing forecast with observational systematics (TC-LRIT II Section 11, TC-LRIT IV Section 7; referee point
+"""Group-lensing forecast with observational systematics (TC-LRIT II Section 10, TC-LRIT IV Section 7; referee point
 on miscentring, the two-halo term, photometric redshifts and Sigma_crit at z = 0.01-0.04).
 
 Builds on forecast_zt.py (same profiles, group counts, shape noise and LSS covariance, switch at the group epoch 0.037) and

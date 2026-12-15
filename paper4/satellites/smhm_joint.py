@@ -1,4 +1,4 @@
-"""TC-LRIT II, Section 11: halo adjustment. The closed-phase halo of a dwarf is an NFW halo of peak mass
+"""TC-LRIT II, Section 10 and Appendix C: halo adjustment. The closed-phase halo of a dwarf is an NFW halo of peak mass
 M_peak = 1e10 Msun (M*/A)^(1/alpha), M* = 2 L_V (abundance matching), concentration c(M) of Dutton & Maccio (2014),
 non-baryonic share 0.843, truncated at the Jacobi radius about the host. TC-LRIT IV fits A with alpha = 1.8.
 Here alpha is freed and fitted jointly: 72 satellites (survivors) + 12 field dwarfs, the field dwarfs either

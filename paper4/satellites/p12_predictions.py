@@ -1,4 +1,4 @@
-"""TC-LRIT II, Section 11: advance predictions of P12 for faint isolated dwarfs with no measured stellar dispersion.
+"""TC-LRIT II, Section 10 and Appendix C: advance predictions of P12 for faint isolated dwarfs with no measured stellar dispersion.
 Model as in the corrected comparison (ml_efe.py: slope 2.4, population M*/L, normalisation of the 0.6 dex fit A = 1e8),
 halo masses drawn from the 0.6 dex log-normal scatter (Gauss-Hermite, 9 nodes).
 Per dwarf: probability that its Jacobi radius about the nearest giant lies inside r_fill (survivors), the expected survivor

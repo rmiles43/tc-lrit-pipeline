@@ -1,4 +1,4 @@
-"""TC-LRIT II, Section 11: two checks on the galaxies TC over-predicts.
+"""TC-LRIT II, Section 10 and Appendix C: two checks on the galaxies TC over-predicts.
 (1) Population-dependent stellar mass-to-light ratios for the field dwarfs (both models; also enters abundance matching):
     star-forming dIrr (NGC 6822, IC 1613, Pegasus dIrr, Leo A, Aquarius) M*/L_V = 1.0 (variant 0.6);
     transition types (VV 124, Phoenix, Leo T) 1.5; dSph (Cetus, Tucana, Eridanus II, And XXVIII) 2.0.

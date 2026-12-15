@@ -1,4 +1,4 @@
-"""Covariant checks of the conversion sector (TC-LRIT II, Appendix C.3; referee point A3).
+"""Covariant checks of the conversion sector (TC-LRIT II, Appendix A.3; referee point A3).
 
 The field equations are Einstein's, G_mu^nu = 8 pi G (T_m + T_d + T_phi + T_ph)_mu^nu, with every sector minimally coupled
 and containing at most first derivatives of its fields and no derivatives of the metric (Appendix C.4; TC-LRIT I).

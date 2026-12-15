@@ -1,4 +1,4 @@
-"""TC-LRIT II, Section 9: look-elsewhere table for P11. The barrier (lnN.py) fixes the switch field strength D_sw for
+"""TC-LRIT II, Section 8: look-elsewhere table for P11. The barrier (lnN.py) fixes the switch field strength D_sw for
 each system; the cosmic law y_H(D) then fixes Omega_Lambda at the switch, and the cosmology fixes z_T.
 Laws (y = Q(D) D = D minus the deficit; deficits as in shared/sparc_data/hyb.py, lawH):
   single triangle (P11):  y = D Q_s,  Q_s = 1 - 1/(1 + D + D^6/729)

@@ -1,4 +1,4 @@
-"""TC-LRIT II Section 11: Lambda-CDM with tidally stripped subhalos, against TC, across halo scatter.
+"""TC-LRIT II Section 10 and Appendix C: Lambda-CDM with tidally stripped subhalos, against TC, across halo scatter.
 
 The baseline (ml_efe.py) truncates an unstripped NFW subhalo at today's Jacobi radius. Here the subhalo is first stripped
 along a tidal track, which lowers its inner mass as well:

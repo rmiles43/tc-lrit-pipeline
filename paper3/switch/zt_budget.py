@@ -1,4 +1,4 @@
-"""TC-LRIT II, Section 9: error budget of the switch epoch (Milky Way mass, Planck 2018 unless stated).
+"""TC-LRIT II, Section 8: error budget of the switch epoch (Milky Way mass, Planck 2018 unless stated).
 Each item is the shift in z_T, in Omega_Lambda(z_T) and in D_sw from the adopted calculation (Becker-Doring sum over
 minimal-wall shapes, W = 9 coefficients across D, ln N = 244, P11 single-triangle D_H, Planck 2018).
 Inputs: lnN.py (barrier), scan_W{9..13}_D2.2.pkl (strip widths), extra_walls_*.pkl (shapes above the minimum:

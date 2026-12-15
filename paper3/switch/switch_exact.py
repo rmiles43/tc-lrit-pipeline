@@ -1,4 +1,4 @@
-"""TC-LRIT II, Section 9: the switch epoch from the exact barrier of open bubbles in closed plate.
+"""TC-LRIT II, Section 8: the switch epoch from the exact barrier of open bubbles in closed plate.
 Inputs: scan_W*_D*.pkl (scan.py), ../a0/shapecount_exact_240.pkl, ../a0/lat_fopen.npy, extra_walls_146-150.pkl.
 Barrier: G(n, walls) = a walls - b n + c fitted to exact strip contractions; F(n) = G(n, w_min(n)) - ln g(n);
 switch rate by the Becker-Doring sum J^-1 = sum_n e^F(n)/walls(n); condition ln N (P10, lnN.py; 244 for the Milky Way).

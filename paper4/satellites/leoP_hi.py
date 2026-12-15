@@ -1,4 +1,4 @@
-"""TC-LRIT II Section 11: Leo P's HI rotation (Bernstein-Cooper et al. 2014: V_c = 15 +- 5 km/s at 60 arcsec; gas : stars ~ 2 : 1
+"""TC-LRIT II Section 10 and Appendix C: Leo P's HI rotation (Bernstein-Cooper et al. 2014: V_c = 15 +- 5 km/s at 60 arcsec; gas : stars ~ 2 : 1
 inside the HI radius) against the circular speed each model predicts at r = 60" = 0.471 kpc (D = 1.62 Mpc).
 Baryons: stars M* = 1.25 x 4.4e5 (Plummer, R_e = 0.15 / 0.25 / 0.34 kpc) plus gas of 1x or 2x the stellar mass inside r, with the
 gas spread like the stars. Models at the adopted parameters (ELVES scatter, slope 2.39; TC log A 6.267, LCDM 6.043; fit_noise_R_rot1).

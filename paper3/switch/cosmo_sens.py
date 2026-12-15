@@ -1,4 +1,4 @@
-"""TC-LRIT II, Section 9: the switch as a fixed Omega_Lambda, and z_T carried through the measured Omega_m.
+"""TC-LRIT II, Section 8: the switch as a fixed Omega_Lambda, and z_T carried through the measured Omega_m.
 The switch condition fixes D_H, hence y_H = pi(1 - Omega_L(z))/sqrt(Omega_L(z)), hence Omega_L(z_T).
 z_T then follows from Omega_L(z) = Omega_L,sw for the assumed cosmology:
     method A (analytic): (1 + z_T)^3 = (Omega_L0/Omega_m0) (1 - Omega_L,sw)/Omega_L,sw

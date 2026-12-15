@@ -1,4 +1,4 @@
-"""TC-LRIT II Section 11, referee point A5: how many faint dwarfs far from any giant, measured to what precision, separate TC (P12)
+"""TC-LRIT II Section 10 and Appendix C, referee point A5: how many faint dwarfs far from any giant, measured to what precision, separate TC (P12)
 from Lambda-CDM at 3 sigma, under the adopted model (ELVES scatter at slope 2.39, each model's fitted normalisation, fit_noise.py).
 Templates: Tucana B and Leo P (R_e = 0.25 kpc) as in p12_predictions_fit.py; Pegasus W, near M31, as a control.
 For each model the intrinsic dispersion is sampled over the halo distribution (400 quantiles, P12 survivors included for TC);

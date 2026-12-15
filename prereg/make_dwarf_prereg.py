@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); SAT = os.path.join(HERE, '..'
 t = open(os.path.join(SAT, 'p12_predictions_scat.out')).read().split('-- check')[0]
 q = r"([\d.]+) \(([\d.]+)-([\d.]+)\)"
 out = {"description": "TC-LRIT advance predictions for faint isolated dwarfs, frozen before their dispersions are measured",
-       "model": {"fit": "adopted model of TC-LRIT II Section 11: per-galaxy apertures, ELVES scatter at slope 2.39, rotation (k = 1/3, ln B > 1), tidal cut, shared binary dispersion and intrinsic scatter",
+       "model": {"fit": "adopted model of TC-LRIT II Section 10: per-galaxy apertures, ELVES scatter at slope 2.39, rotation (k = 1/3, ln B > 1), tidal cut, shared binary dispersion and intrinsic scatter",
                  "TC_logA": 6.904, "LCDM_logA": 6.596, "sigma_b_kms": 1.811, "intrinsic_scatter_f": 0.186,
                  "code": "paper4/satellites/p12_predictions_fit.py (FIT=scat)"},
        "decision_rule": "for each measured galaxy, the log ratio of the observable predictive densities (TC with P12 against LCDM) at the measured dispersion with its error; summed over galaxies; |sum| > 2.3 (factor 10) is decisive",
