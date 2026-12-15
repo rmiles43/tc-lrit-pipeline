@@ -1,4 +1,4 @@
-"""Referee point B3 (third round): freeze the advance dwarf predictions beside the lensing test.
+"""Referee points B3 (third round) and A2 (fourth round: selection rule and candidates): freeze the advance dwarf predictions beside the lensing test.
 Reads paper4/satellites/p12_predictions_scat.out (adopted model, shared intrinsic scatter) and a5_sample_size_scat.out and
 writes prereg/dwarf_prereg.json.  Usage: python3 prereg/make_dwarf_prereg.py"""
 import re, json, os
@@ -10,6 +10,14 @@ out = {"description": "TC-LRIT advance predictions for faint isolated dwarfs, fr
                  "TC_logA": 6.904, "LCDM_logA": 6.596, "sigma_b_kms": 1.811, "intrinsic_scatter_f": 0.186,
                  "code": "paper4/satellites/p12_predictions_fit.py (FIT=scat)"},
        "decision_rule": "for each measured galaxy, the log ratio of the observable predictive densities (TC with P12 against LCDM) at the measured dispersion with its error; summed over galaxies; |sum| > 2.3 (factor 10) is decisive",
+       "selection": {"frozen": "2026-12-15",
+                     "rule": "a galaxy enters the confirmatory test if (i) L_V < 1e6 Lsun (M_V fainter than -10.2), the faint regime of TC-LRIT II Section 10; (ii) its tidal (Jacobi) radius about the nearest giant (M* > 1e10 Msun) exceeds its capacity radius, so that TC with P12 predicts TC alone; (iii) no stellar velocity dispersion from resolved-star spectroscopy was published before the freeze date. Galaxies without a frozen prediction below are predicted with the frozen model and code from their published photometry before their dispersion is read.",
+                     "candidates_at_freeze": {"Tucana B": "Sand et al. 2022, ApJL 935, L17 (D = 1.4 Mpc, nearest galaxy ~500 kpc)",
+                                              "Leo P": "McQuinn et al. 2015 (D = 1.6 Mpc, M_V = -9.27)",
+                                              "Antlia B": "Sand et al. 2015, ApJL 812, L13 (D = 1.29 Mpc, M_V = -9.7, NGC 3109 association)",
+                                              "Hedgehog (dw1322m2053)": "Li et al. 2024, ApJL 975, L23 (D = 2.4 Mpc, M* ~ 10^5.8 Msun, no galaxy within 1 Mpc)"},
+                     "just_outside_the_cut": {"Pavo": "Mutlu-Pakdil et al. 2026, ApJ 997, 271 (M_V = -10.62), reported as a sensitivity only"},
+                     "control_near_a_giant": "Pegasus W keeps survivors under P12; there the models agree"},
        "galaxies": {}}
 for blk in re.split(r"\n(?=\S)", t):
     m = re.match(r"(Tucana B|Pegasus W|Leo P \(R_e [\d.]+\))\s+([\d.]+)\s+([\d.]+) \|\s+" + q + r"\s+" + q + r"\s+([\d.]+)\s+" + q, blk)
